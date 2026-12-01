@@ -17,7 +17,7 @@ manim/
 | Video type | Tool | Starter |
 |---|---|---|
 | Math lecture, equations | Manim `MathTex` + `TransformMatchingTex` (needs LaTeX) | `examples/math_lecture.py` |
-| Lecture you click through live | **manim-slides** | `manim-slides render math_lecture.py Pythagoras && manim-slides Pythagoras` |
+| Lecture you click through live | **manim-slides** (separate env, see below) | `from manim_slides import Slide`, then `self.next_slide()` between steps |
 | Physics (real simulation, fields, waves, optics) | **manim-physics** | `examples/physics_demo.py` |
 | Chemistry (atoms, molecules, periodic table) | **manim-chemistry** | `examples/chemistry_demo.py` |
 | History (timelines, maps) | Manim + **geopandas** for map outlines | `examples/history_timeline.py` |
@@ -39,6 +39,16 @@ python3 -m venv .venv && .venv/bin/pip install -U pip setuptools wheel
 ```
 
 On macOS: `brew install py3cairo pango ffmpeg` and MacTeX instead of the apt lines.
+
+**Slides (optional, separate environment):** manim-slides doesn't work with Manim 0.22 yet,
+so give it its own environment on Manim 0.21:
+
+```bash
+python3 -m venv .venv-slides && .venv-slides/bin/pip install -r requirements-slides.txt
+.venv-slides/bin/manim-slides render my_lecture.py Lecture   # scene class inherits from Slide
+.venv-slides/bin/manim-slides Lecture                        # present full-screen, arrow keys to advance
+.venv-slides/bin/manim-slides convert Lecture lecture.html   # or a shareable HTML deck
+```
 
 ## Typical workflow
 

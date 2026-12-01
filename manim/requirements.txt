@@ -2,7 +2,6 @@
 manim==0.22.1
 # Manim add-ons
 manim-voiceover[pyttsx3]   # narration synced to animation; extras: [elevenlabs] [gtts] [azure] [openai]
-manim-slides               # turn scenes into click-through lecture slides / HTML
 manim-chemistry            # atoms, molecules, periodic table, orbitals
 # manim-physics pins Shapely<2 (won't build on Python 3.13); install with:
 #   pip install --no-deps manim-physics pymunk
