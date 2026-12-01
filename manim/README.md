@@ -1,34 +1,69 @@
-# Manim animations (3Blue1Brown-style)
+# Animation & video toolkit
 
-Animated scenes made with [Manim Community](https://www.manim.community/), the
-community edition of the engine 3Blue1Brown created. `manim.cfg` matches the
-channel's shorts: **1080×1920, 30 fps, vertical**.
+Code-driven animation for The Science Lantern, built on
+[Manim Community](https://www.manim.community/), the community edition of the
+engine 3Blue1Brown created. Every `manim.cfg` here renders the channel's
+shorts format: **1080×1920, 30 fps, vertical**.
+
+```
+manim/
+├── manim.cfg, sky_blue.py     first demo (Rayleigh scattering)
+├── examples/                  one starter scene per video style
+└── tools/                     post-production scripts (captions, audio, subtitles)
+```
+
+## What to use for which kind of video
+
+| Video type | Tool | Starter |
+|---|---|---|
+| Math lecture, equations | Manim `MathTex` + `TransformMatchingTex` (needs LaTeX) | `examples/math_lecture.py` |
+| Lecture you click through live | **manim-slides** | `manim-slides render math_lecture.py Pythagoras && manim-slides Pythagoras` |
+| Physics (real simulation, fields, waves, optics) | **manim-physics** | `examples/physics_demo.py` |
+| Chemistry (atoms, molecules, periodic table) | **manim-chemistry** | `examples/chemistry_demo.py` |
+| History (timelines, maps) | Manim + **geopandas** for map outlines | `examples/history_timeline.py` |
+| Funny / meme shorts | Manim easing (squash & stretch, `Wiggle`, `Flash`) + SFX | `examples/funny_meme.py` |
+| Narration in sync with animation | **manim-voiceover** (ElevenLabs, gTTS, Azure, OpenAI, offline) | `examples/voiceover_demo.py` |
+| Auto-subtitles from a voice-over | **faster-whisper** | `tools/transcribe.py` |
+| Final edit: join clips, music, SFX, burned-in captions | **MoviePy** | `tools/finish_video.py` |
 
 ## Setup (Debian/Ubuntu)
 
 ```bash
-sudo apt-get install -y libpango1.0-dev libcairo2-dev pkg-config ffmpeg
+sudo apt-get install -y libpango1.0-dev libcairo2-dev pkg-config ffmpeg espeak-ng
+# LaTeX for equations (MathTex):
+sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended \
+  texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm cm-super
 python3 -m venv .venv && .venv/bin/pip install -U pip setuptools wheel
 .venv/bin/pip install -r requirements.txt
+.venv/bin/pip install --no-deps manim-physics
 ```
 
-LaTeX is optional; scenes here use `Text` (Inter font) rather than `MathTex`.
+On macOS: `brew install py3cairo pango ffmpeg` and MacTeX instead of the apt lines.
 
-## Render
-
-Run from this folder so `manim.cfg` is picked up. Don't pass `-qh`/`-qm`;
-those override the vertical resolution.
+## Typical workflow
 
 ```bash
-.venv/bin/manim sky_blue.py SkyBlue          # final, 1080x1920
-.venv/bin/manim -ql sky_blue.py SkyBlue      # quick low-res preview (landscape)
+cd examples
+manim funny_meme.py Atom                                 # 1. animate (no -qh/-qm: they force landscape)
+python ../tools/transcribe.py voice.mp3 --lang en        # 2. voice.srt from your voice-over
+python ../tools/finish_video.py final.mp4 \
+    --clips media/videos/funny_meme/1920p30/Atom.mp4 \
+    --voice voice.mp3 --srt voice.srt --music bg.mp3 --sfx boing.wav@5.3   # 3. finish
+cp final.mp4 ../../videos/2026-12-10_atoms-joke_EN.mp4   # 4. publish
 ```
 
-Output lands in `media/videos/<file>/1920p30/`. Add voice-over with ffmpeg, then
-copy the result into `../videos/`.
+Or skip steps 2–3 for narration by using `VoiceoverScene` (see `voiceover_demo.py`):
+the animation automatically lasts as long as each spoken sentence.
 
-## Scenes
+`manim -ql file.py Scene` gives a fast low-res preview, in landscape.
 
-| File | Scene | Topic |
-|---|---|---|
-| `sky_blue.py` | `SkyBlue` | Rayleigh scattering, 1/λ⁴ |
+## Other tools worth knowing (not installed here)
+
+- **Blender**: 3D scenes (planets, molecules, historical buildings); scriptable in Python.
+- **Motion Canvas** / **Remotion**: code-driven animation in TypeScript, good for
+  kinetic typography and UI-style explainers.
+- **Rive** / **Lottie**: character animation for comedy; export and overlay.
+- **DaVinci Resolve** (free) or **CapCut**: manual final edit and colour.
+- **Free assets**: Wikimedia Commons (public-domain historical art and maps),
+  Natural Earth (map shapefiles for geopandas), Freesound (SFX),
+  YouTube Audio Library (music), Unsplash (photos).
