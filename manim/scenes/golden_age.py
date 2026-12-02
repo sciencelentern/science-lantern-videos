@@ -25,7 +25,7 @@ AR_UI = {
     # Ibn al-Haytham
     "c. 965 – c. 1040": "عاش بين 965 و1040 تقريبًا", "Basra → Cairo": "من البصرة إلى القاهرة", "How do we see?": "كيف نرى؟",
     "Cairo": "القاهرة", "Basra": "البصرة", "old idea: the eye sends out rays": "الفكرة القديمة: العين تُرسل الأشعة",
-    "Ibn al-Haytham: light enters the eye": "ابن الهيثم: الضوء يدخل العين", "…and he tested it.": "…واختبر ذلك بالتجربة.",
+    "Ibn al-Haytham: light enters the eye": "ابن الهيثم: الضوء يدخل العين", "…and he tested it.": "واختبر ذلك بالتجربة.",
     "camera obscura": "الحجرة المظلمة", "light travels in straight lines": "الضوء يسير في خطوط مستقيمة",
     "image: upside down": "الصورة مقلوبة", "observe": "ملاحظة", "hypothesis": "فرضية", "experiment": "تجربة", "conclude": "استنتاج",
     "Book of Optics, c. 1011–1021": "كتاب المناظر، بين 1011 و1021", "the scientific method": "المنهج العلمي",
