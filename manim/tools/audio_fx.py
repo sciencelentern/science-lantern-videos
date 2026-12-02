@@ -300,3 +300,57 @@ def render_all(out):
 
 if __name__ == "__main__":
     render_all(sys.argv[1] if len(sys.argv) > 1 else "audio")
+
+
+# ------------------------------------------------------------------ extra SFX for silent (text-only) videos; no music
+def tick(dur=0.12):
+    t = t_(dur)
+    return bandpass(rng.normal(0, 1, len(t)), 2500, 8000) * np.exp(-t * 90) + 0.4 * np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 70)
+
+
+def beep(f=1200, dur=0.18):
+    t = t_(dur)
+    return np.sin(2 * np.pi * f * t) * np.minimum(1, t / 0.005) * np.minimum(1, (dur - t) / 0.03) * 0.6
+
+
+def scan(dur=2.0):
+    t = t_(dur)
+    noise = bandpass(rng.normal(0, 1, len(t)), 300, 6000)
+    gate = (np.sin(2 * np.pi * 14 * t) > 0.6).astype(float)  # line-by-line raster ticks
+    sweep = np.sin(2 * np.pi * (400 * t + 300 * t ** 2)) * 0.15
+    fade = np.minimum(1, np.minimum(t / 0.15, (dur - t) / 0.3))
+    return (noise * (0.15 + 0.5 * gate) + sweep) * fade
+
+
+def shutter(dur=0.35):
+    t = t_(dur)
+    y = np.zeros(len(t))
+    for d in (0.0, 0.09):
+        i = int(d * SR)
+        tt = t[:len(t) - i]
+        y[i:] += bandpass(rng.normal(0, 1, len(tt)), 1000, 7000) * np.exp(-tt * 60)
+    return y
+
+
+def zap(dur=0.6):
+    t = t_(dur)
+    f = 3000 * np.exp(-t * 6) + 300
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * 0.6 + bandpass(rng.normal(0, 1, len(t)), 3000, 9000) * np.exp(-t * 25) * 0.3
+
+
+def room_tone(dur=95.0):
+    """Very soft, steady background texture (filtered noise, slowly breathing). Not music."""
+    t = t_(dur)
+    pink = lowpass_fast(rng.normal(0, 1, len(t)), 500) + 0.3 * lowpass_fast(rng.normal(0, 1, len(t)), 2500)
+    breath = 0.8 + 0.2 * np.sin(2 * np.pi * t / 9.0)
+    fade = np.minimum(1, np.minimum(t / 2.0, (dur - t) / 2.0))
+    return pink * breath * fade
+
+
+def render_silent_kit(out):
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
+    kit = dict(whoosh=whoosh(), tick=tick(), beep=beep(), scan=scan(), shutter=shutter(), zap=zap(), sparkle=sparkle(),
+               ding=ding(), page=page(), room=room_tone())
+    for k, v in kit.items():
+        write(out / f"sfx_{k}.wav", v)
+    print("silent kit ->", out)
