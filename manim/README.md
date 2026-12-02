@@ -9,6 +9,7 @@ shorts format: **1080×1920, 30 fps, vertical**.
 manim/
 ├── manim.cfg, sky_blue.py     first demo (Rayleigh scattering)
 ├── examples/                  one starter scene per video style
+├── scenes/                    full narrated videos (published to ../videos/)
 └── tools/                     post-production scripts (captions, audio, subtitles)
 ```
 
@@ -23,6 +24,7 @@ manim/
 | History (timelines, maps) | Manim + **geopandas** for map outlines | `examples/history_timeline.py` |
 | Funny / meme shorts | Manim easing (squash & stretch, `Wiggle`, `Flash`) + SFX | `examples/funny_meme.py` |
 | Narration in sync with animation | **manim-voiceover** (ElevenLabs, gTTS, Azure, OpenAI, offline) | `examples/voiceover_demo.py` |
+| Free offline narration voice | **Kokoro** TTS, plugged into manim-voiceover | `tools/kokoro_service.py` |
 | Auto-subtitles from a voice-over | **faster-whisper** | `tools/transcribe.py` |
 | Final edit: join clips, music, SFX, burned-in captions | **MoviePy** | `tools/finish_video.py` |
 
@@ -66,6 +68,22 @@ Or skip steps 2–3 for narration by using `VoiceoverScene` (see `voiceover_demo
 the animation automatically lasts as long as each spoken sentence.
 
 `manim -ql file.py Scene` gives a fast low-res preview, in landscape.
+
+## Finished videos
+
+| Scene | Output | Voice |
+|---|---|---|
+| `scenes/birthday_paradox.py` | `videos/2026-12-07_birthday-paradox_EN.mp4` (56 s) | Kokoro `af_heart` |
+
+Rebuild:
+```bash
+cd scenes
+manim birthday_paradox.py BirthdayParadox
+python ../tools/finish_video.py ../../videos/2026-12-07_birthday-paradox_EN.mp4 \
+  --clips media/videos/birthday_paradox/1920p30/BirthdayParadox.mp4 \
+  --srt  media/videos/birthday_paradox/1920p30/BirthdayParadox.srt
+```
+manim-voiceover writes the `.srt` itself from each block's `subcaption=`.
 
 ## Other tools worth knowing (not installed here)
 

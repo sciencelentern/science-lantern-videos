@@ -11,6 +11,8 @@ moviepy                    # cut/join clips, burn captions, mix music & SFX
 pydub                      # audio trimming, volume, fades
 faster-whisper             # auto-subtitles from voice-over
 edge-tts                   # free Microsoft neural voices (many languages incl. Arabic)
+kokoro-onnx                # free offline neural voice (see tools/kokoro_service.py for model download)
+soundfile
 # Data & maps
 matplotlib
 geopandas                  # historical maps from shapefiles
