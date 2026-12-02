@@ -111,6 +111,10 @@ class LinkedInScene(Scene):
                              for _ in range(n)]).arrange(RIGHT, buff=gap).move_to(DOWN * 5.15)
         self.cap = None
         self.persist = [self.hdr, self.cap_box, self.segs]
+        self.marks = []
+
+    def mark(self, kind):
+        self.marks.append((kind, round(self.renderer.time, 3)))
 
     def pace(self):
         left = self.deadline - self.renderer.time
@@ -148,9 +152,11 @@ class LinkedInScene(Scene):
         self.step_i += 1
         self.set_caption(text, color)
         self.play(seg.animate.set_fill(GOLD), run_time=0.25)
+        self.mark("start")
 
     def clear_stage(self, run_time=0.45):
         self.pace()
+        self.mark("end")
         mobs = [m for m in self.mobjects if m not in self.persist]
         for m in mobs:
             m.clear_updaters()
@@ -165,6 +171,7 @@ class LinkedInScene(Scene):
         txt = VGroup(kicker, q, sub).arrange(DOWN, buff=0.35).move_to(UP * 2.55)
         visual.move_to(DOWN * 1.9)
         self.add(self.hdr, txt, visual)        # first frame = cover
+        self.mark("cover")
         self.sfx("whoosh", -14)
         self.wait(1.4 + 0.3 * len(self.QUESTION.split()) + 1.0)
         self.play(FadeOut(txt), FadeOut(visual), FadeIn(self.cap_box), FadeIn(self.segs), run_time=0.6)
@@ -181,11 +188,14 @@ class LinkedInScene(Scene):
         self.play(FadeIn(box, scale=0.95), FadeIn(g), self.segs[-1].animate.set_fill(GOLD), run_time=0.6)
         nxt = f"Next: part {self.NUM + 1} · <g>{NEXT[self.NUM]}</g>" if self.NUM in NEXT else "That's the series · <g>thanks for watching</g>"
         self.set_caption(nxt, sound=False)
+        self.mark("start")
         self.deadline = self.renderer.time + 1.4 + 0.3 * len(text.split()) + 0.8
         self.pace()
 
     def end_card(self):
+        self.mark("end")
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=0.5)
+        self.mark("start")
         m = logo_mark(2.3)
         n1 = MarkupText('<span letter_spacing="2000">THE SCIENCE LANTERN</span>', font="Inter", weight=HEAVY, font_size=34, color=WHITE)
         n2 = MarkupText('<span letter_spacing="4000">O. DABOU, PhD</span>', font="Inter", weight=BOLD, font_size=26, color=GOLD)
@@ -199,6 +209,11 @@ class LinkedInScene(Scene):
         self.play(FadeIn(m, scale=0.7), run_time=0.7)
         self.play(LaggedStart(*[FadeIn(x, shift=UP * 0.15) for x in [*g[1:], srcg]], lag_ratio=0.25), run_time=1.4)
         self.wait(5.0)
+        self.mark("end")
+        import json
+        out = HERE / "media" / "marks"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{type(self).__name__}.json").write_text(json.dumps(self.marks))
 
 
 # ---- shared drawings ------------------------------------------------------------------------------
