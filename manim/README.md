@@ -111,6 +111,18 @@ manim-voiceover writes the `.srt` itself from each block's `subcaption=`.
 - Mixed text like "الميل: 23°" can render as "°23": build label and number as
   separate `Text` objects and place them right-to-left (see `tilt_label()`).
 
+## Branding, music and finishing (current workflow)
+
+- Every video ends with `self.outro()` (logo, name, sources). Scenes derive from
+  `tools/lecture_kit.LectureScene` and set `SOURCES`.
+- Music & sound effects: `tools/audio_fx.py` synthesizes original, royalty-free SFX and
+  maqam-style music beds; scenes place SFX with `add_sound()` and record chapter moods;
+  `tools/score_mix.py` lays the mood-following score under the video, ducked under the voice.
+- Captions + watermark, English: `finish_video.py OUT --clips X --srt X.srt --fast --watermark ../branding/watermark.png`.
+- Captions + watermark, Arabic: run `finish_video.py` **without** `--fast` (libass garbles some
+  Arabic letters), then overlay `branding/watermark.png` with ffmpeg `overlay=W-w-42:42`.
+- Thumbnails: `thumbnails/render_all.sh` → `../thumbnails/<video-name>.png`.
+
 ## The Lantern mascot
 
 ```python

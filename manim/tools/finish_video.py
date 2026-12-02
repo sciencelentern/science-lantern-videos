@@ -52,6 +52,9 @@ def main():
     ap.add_argument("--wm-opacity", type=float, default=0.85)
     a = ap.parse_args()
 
+    if a.fast and a.font_name.lower() in ("tajawal", "noto sans arabic", "noto kufi arabic", "almarai", "cairo"):
+        raise SystemExit("--fast (libass) garbles some Arabic letters; caption Arabic videos without --fast, "
+                         "then overlay the watermark with ffmpeg (see README)")
     if a.fast:
         import subprocess
         if len(a.clips) != 1 or a.music or a.sfx or a.voice or not a.srt:
