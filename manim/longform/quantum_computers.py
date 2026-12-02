@@ -159,7 +159,8 @@ class QuantumComputers(LectureScene):
             cnt = label(f"{2 ** n} combinations", 22, GREY_B)
             cols.add(VGroup(head, combos, cnt).arrange(DOWN, buff=0.25))
         cols.arrange(RIGHT, buff=1.0, aligned_edge=UP)
-        cols.scale_to_fit_height(min(cols.height, 5.0)).move_to(LEFT * 3.2 + DOWN * 0.3)
+        cols.scale_to_fit_height(min(cols.height, 5.0))
+        cols.scale_to_fit_width(min(cols.width, 6.4)).move_to(LEFT * 3.4 + DOWN * 0.3)
         growth = VGroup(MathTex(r"n \text{ qubits} \rightarrow 2^n", font_size=50, color=GOLD),
                         MathTex(r"2^{300} \approx 2\times10^{90}", font_size=44),
                         label("atoms in the observable universe ≈ 10⁸⁰", 24, GREY_A)).arrange(DOWN, buff=0.35).move_to(RIGHT * 3.5 + UP * 0.2)
