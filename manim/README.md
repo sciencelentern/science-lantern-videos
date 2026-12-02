@@ -77,6 +77,8 @@ the animation automatically lasts as long as each spoken sentence.
 | `scenes/birthday_paradox.py` | `videos/2026-12-07_birthday-paradox_EN.mp4` (56 s) | Kokoro `af_heart` |
 | `scenes/what_if_moon.py`: *What If…?* ep. 1 | `videos/2026-12-08_what-if-moon-disappeared_EN.mp4` (58 s) | narrator `af_heart`, Lantern `am_puck` |
 | `scenes/what_if_moon.py` → `WhatIfMoonAR` | `videos/2026-12-08_what-if-moon-disappeared_AR.mp4` (66 s) | Edge `ar-SA-ZariyahNeural`, Lantern `ar-EG-ShakirNeural` (pitched up) |
+| `scenes/resonance_bridge.py` | `videos/2026-12-09_bridge-resonance_EN.mp4` (76 s) | Kokoro `af_heart` |
+| `scenes/resonance_bridge.py` → `ResonanceBridgeAR` | `videos/2026-12-09_bridge-resonance_AR.mp4` (89 s) | Edge `ar-SA-HamedNeural` |
 
 Rebuild:
 ```bash
@@ -96,8 +98,16 @@ manim-voiceover writes the `.srt` itself from each block's `subcaption=`.
 - Voices: `tools/edge_service.py` (free Microsoft neural voices, 30+ Arabic
   voices and dialects; needs `speech.platform.bing.com`). Kokoro has no Arabic;
   ElevenLabs `eleven_multilingual_v2` is the paid alternative.
-- Fonts: `sudo apt-get install fonts-noto-core` gives Noto Sans Arabic / Noto Kufi Arabic.
-  Burn captions with `--font .../NotoSansArabic-Bold.ttf --caption-size 0.066`.
+- Fonts: the channel's Arabic font is **Tajawal** (Google Fonts, OFL). Install it with
+  ```bash
+  mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
+  for w in Medium Bold ExtraBold; do curl -LO https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-$w.ttf; done
+  fc-cache -f
+  ```
+  and burn captions with `--font ~/.local/share/fonts/Tajawal-Bold.ttf --caption-size 0.068`.
+  Alternatives that also work well: Almarai, IBM Plex Sans Arabic, Cairo.
+- Use `MarkupText`, not `Text`, for Arabic: Manim's `Text` silently drops some short
+  Arabic words (e.g. "رنين" renders empty). See `T()` in `scenes/resonance_bridge.py`.
 - Mixed text like "الميل: 23°" can render as "°23": build label and number as
   separate `Text` objects and place them right-to-left (see `tilt_label()`).
 
