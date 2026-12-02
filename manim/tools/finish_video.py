@@ -46,6 +46,10 @@ def main():
     ap.add_argument("--fast", action="store_true",
                     help="burn captions with ffmpeg/libass (much faster; single clip + --srt only, no music/sfx)")
     ap.add_argument("--font-name", default="Inter", help="font family for --fast mode")
+    ap.add_argument("--watermark", help="PNG (transparent) burned into a corner, --fast mode only")
+    ap.add_argument("--wm-pos", default="tr", choices=["tr", "tl", "br", "bl"], help="watermark corner")
+    ap.add_argument("--wm-width", type=float, default=0.2, help="watermark width as a fraction of video width")
+    ap.add_argument("--wm-opacity", type=float, default=0.85)
     a = ap.parse_args()
 
     if a.fast:
@@ -62,8 +66,19 @@ def main():
         style = (f"FontName={a.font_name},FontSize={fs},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
                  f"BorderStyle=1,Outline=2.2,Shadow=0,Alignment=2,MarginV={mv}")
         srt = a.srt.replace("\\", "/").replace(":", "\\:")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.clips[0], "-vf", f"subtitles={srt}:force_style='{style}'",
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "192k", a.output], check=True)
+        sub = f"subtitles={srt}:force_style='{style}'"
+        if a.watermark:
+            Wv = H * 16 // 9 if H < 1500 else H * 9 // 16
+            ww = int(Wv * a.wm_width)
+            m = int(Wv * 0.022)
+            pos = {"tr": f"W-w-{m}:{m}", "tl": f"{m}:{m}", "br": f"W-w-{m}:H-h-{m}", "bl": f"{m}:H-h-{m}"}[a.wm_pos]
+            fc = (f"[0:v]{sub}[s];[1:v]scale={ww}:-1,format=rgba,colorchannelmixer=aa={a.wm_opacity}[w];"
+                  f"[s][w]overlay={pos}[v]")
+            cmd = ["ffmpeg", "-v", "error", "-y", "-i", a.clips[0], "-i", a.watermark, "-filter_complex", fc,
+                   "-map", "[v]", "-map", "0:a?"]
+        else:
+            cmd = ["ffmpeg", "-v", "error", "-y", "-i", a.clips[0], "-vf", sub]
+        subprocess.run(cmd + ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "192k", a.output], check=True)
         print("wrote", a.output)
         return
 
