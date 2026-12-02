@@ -287,7 +287,7 @@ class ImagingTechniques(VoiceoverScene):
         with self.say("sem") as t:
             self.play(FadeOut(VGroup(axr, curve, status, formula, elec)), run_time=0.6)
             curve.clear_updaters(); status.clear_updaters()
-            self.set_chapter(2, "Scanning electron microscope")
+            self.set_chapter(2, "SEM")
             self.play(Create(chamber), FadeIn(VGroup(gun, anode, cond, scanc, obj, samp, etd)), run_time=1.2)
             self.play(LaggedStart(*[FadeIn(p) for p in plbls[:2]], lag_ratio=0.3), run_time=0.8)
             self.add(e_dots)
@@ -368,7 +368,7 @@ class ImagingTechniques(VoiceoverScene):
         # signals by depth
         se_band = Rectangle(width=3.6, height=0.12, fill_color=SE_C, fill_opacity=0.9, stroke_width=0).move_to([0, sy - 0.06, 0])
         zone_lbls = VGroup(
-            label("secondary electrons: top few nm", 26, SE_C, BOLD).move_to([-3.6, 2.6, 0]),
+            label("secondary electrons: top few nm", 26, SE_C, BOLD).move_to([-3.9, 2.35, 0]),
             label("backscattered electrons: deeper", 26, BSE_C, BOLD).move_to([3.6, 2.6, 0]),
             label("X-rays: whole volume", 26, XR_C, BOLD).move_to([-3.6, sy - 2.0, 0]),
         )
@@ -399,7 +399,7 @@ class ImagingTechniques(VoiceoverScene):
             self.play(FadeIn(se_band), FadeIn(zone_lbls[0]), *[Create(a) for a in se_arrows], run_time=1.0)
             self.wait(rt(t.duration * 0.3 - 1.0, 0))
             self.play(FadeOut(VGroup(mat, surf, inbeam, traj, pear, um, um_l, iv_l, se_band, se_arrows, zone_lbls[0])), run_time=0.6)
-            self.set_chapter(4, "Secondary electrons (SE)")
+            self.set_chapter(4, "Secondary electrons")
             self.play(FadeIn(prof_fill), Create(prof_m), Create(sig_ax), FadeIn(sig_l), run_time=1.0)
             self.add(trace, probe)
             self.play(xp.animate.set_value(5.4), run_time=rt(t.duration * 0.5 - 1.6), rate_func=linear)
@@ -450,7 +450,7 @@ class ImagingTechniques(VoiceoverScene):
         bse_l = VGroup(label("bright = heavy elements", 22, GOLD_, BOLD), label("dark = light elements", 22, GREY_B)).arrange(DOWN, buff=0.08).next_to(bse_img, DOWN, buff=0.12)
         with self.say("bse") as t:
             self.play(FadeOut(VGroup(prof_fill, prof_m, sig_ax, sig_l, trace, probe, strip2, edges_l)), run_time=0.6)
-            self.set_chapter(5, "Backscattered electrons (BSE)")
+            self.set_chapter(5, "Backscattered electrons")
             self.play(FadeIn(light_a), FadeIn(heavy_a), run_time=0.8)
             self.play(LaggedStart(*[Create(s) for s in sh_l], lag_ratio=0.15), LaggedStart(*[Create(s) for s in sh_h], lag_ratio=0.15),
                       run_time=rt(t.duration * 0.3))
@@ -476,7 +476,7 @@ class ImagingTechniques(VoiceoverScene):
         ka_l = label("Kα line: unique for each element", 28, WHITE, BOLD).next_to(xr_l, DOWN, buff=0.3)
         with self.say("eds") as t:
             self.play(FadeOut(VGroup(ax_z, eta_c, zl, yl, pts, bse_img, bse_l)), run_time=0.6)
-            self.set_chapter(6, "X-rays and EDS")
+            self.set_chapter(6, "X-rays & EDS")
             self.play(FadeIn(shells), FadeIn(shell_l), FadeIn(nuc), FadeIn(eK), FadeIn(eK2), FadeIn(eL), run_time=0.8)
             self.play(FadeIn(incoming), run_time=0.3)
             self.play(incoming.animate.move_to(eK.get_center()), run_time=rt(t.duration * 0.12), rate_func=rush_into)
@@ -556,7 +556,7 @@ class ImagingTechniques(VoiceoverScene):
         kik_l = label("Kikuchi pattern", 28, "#1ABC9C", BOLD).next_to(disc, DOWN, buff=0.15)
         with self.say("ebsd") as t:
             self.play(FadeOut(VGroup(maps, map_note)), run_time=0.5)
-            self.set_chapter(7, "EBSD: crystal orientation")
+            self.set_chapter(7, "EBSD")
             self.play(FadeIn(tilted), Create(e_beam), FadeIn(tilt_l), run_time=0.9)
             self.play(Create(screen), FadeIn(scr_l), FadeIn(cone), run_time=0.9)
             self.wait(rt(t.duration * 0.3 - 1.8, 0))
@@ -626,7 +626,7 @@ class ImagingTechniques(VoiceoverScene):
         xl_ = VGroup(label("X-ray tube", 24, XR_C).move_to(LEFT * 5.2 + UP * 2.6), label("detector", 24, BEAM).move_to(RIGHT * 5.2 + UP * 2.6))
         with self.say("xrd") as t:
             self.play(FadeOut(VGroup(ipf, tri, tri_lbl, legend)), run_time=0.6)
-            self.set_chapter(8, "X-ray diffraction (XRD)")
+            self.set_chapter(8, "XRD")
             self.play(FadeIn(stage_x), Create(circ), FadeIn(dif), FadeIn(xl_), run_time=1.0)
             self.play(th.animate.set_value(55), run_time=rt(t.duration * 0.45), rate_func=there_and_back_with_pause)
             self.play(th.animate.set_value(32), run_time=rt(t.duration * 0.35))

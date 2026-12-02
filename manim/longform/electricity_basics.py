@@ -255,7 +255,7 @@ class ElectricityBasics(VoiceoverScene):
         elec.clear_updaters()
 
         # ---- 2. Rubbing a balloon ------------------------------------------------------------------------
-        head_c = LEFT * 3.2 + DOWN * 0.6
+        head_c = LEFT * 3.2 + DOWN * 1.15
         head = Circle(1.15, fill_color="#F5CBA7", fill_opacity=1, stroke_width=0).move_to(head_c)
         eyes = VGroup(Dot(head_c + LEFT * 0.38 + UP * 0.1, radius=0.08, color="#1B2631"), Dot(head_c + RIGHT * 0.38 + UP * 0.1, radius=0.08, color="#1B2631"))
         smile = Arc(radius=0.35, start_angle=PI + 0.6, angle=PI - 1.2, color="#1B2631", stroke_width=4).move_to(head_c + DOWN * 0.35)
@@ -272,13 +272,14 @@ class ElectricityBasics(VoiceoverScene):
             return g
 
         hair0 = hair()
-        bal_c = head_c + UP * 2.15 + RIGHT * 0.2
+        bal_c = head_c + UP * 2.0 + RIGHT * 0.2
         balloon = VGroup(Ellipse(width=1.5, height=1.85, fill_color="#C0392B", fill_opacity=1, stroke_width=0),
                          Triangle(fill_color="#922B21", fill_opacity=1, stroke_width=0).scale(0.12).rotate(PI).shift(DOWN * 0.98),
                          CubicBezier(DOWN * 1.05, DOWN * 1.4 + RIGHT * 0.2, DOWN * 1.7 + LEFT * 0.2, DOWN * 2.1, stroke_color=GREY_B, stroke_width=2),
-                         Ellipse(width=0.35, height=0.5, fill_color=WHITE, fill_opacity=0.35, stroke_width=0).shift(UL * 0.35)).move_to(bal_c)
+                         Ellipse(width=0.35, height=0.5, fill_color=WHITE, fill_opacity=0.35, stroke_width=0).shift(UL * 0.35))
+        balloon.shift(bal_c - balloon[0].get_center() + UP * 0.35)
         hop = VGroup(*[charge(-1, 0.12).move_to(roots[k] + UP * 0.1) for k in (2, 5, 8, 11)])
-        bal_neg = VGroup(*[charge(-1, 0.13).move_to(bal_c + np.array([0.45 * np.cos(a), 0.6 * np.sin(a) - 0.05, 0])) for a in np.linspace(PI + 0.4, TAU - 0.4, 5)])
+        bal_neg = VGroup(*[charge(-1, 0.13).move_to(balloon[0].get_center() + np.array([0.45 * np.cos(a), 0.6 * np.sin(a) - 0.05, 0])) for a in np.linspace(PI + 0.4, TAU - 0.4, 5)])
         hair_pos = VGroup(*[charge(1, 0.13).move_to(roots[k] + (roots[k] - head_c) * 0.35) for k in (1, 4, 6, 9, 12)])
         neg_l = label("extra electrons: negative", 28, NEG, BOLD).move_to(RIGHT * 2.6 + UP * 2.0)
         pos_l = label("missing electrons: positive", 28, POS, BOLD).move_to(RIGHT * 2.6 + UP * 1.3)
@@ -378,19 +379,50 @@ class ElectricityBasics(VoiceoverScene):
                 v += q * d / n ** 3
             return v
 
-        stream = StreamLines(E, x_range=[-7, 7, 0.5], y_range=[-2.8, 2.8, 0.5], stroke_width=2.5, max_anchors_per_line=40,
-                             colors=[BLUE_E, BLUE_C, GOLD_], padding=1)
+        def trace_line(start, step=0.04, n=400):
+            pts = [start]
+            p = np.array(start, float)
+            for _ in range(n):
+                e = E(p)
+                m = np.linalg.norm(e)
+                if m < 1e-6:
+                    break
+                p = p + step * e / m
+                pts.append(p.copy())
+                if np.linalg.norm(p - p2) < 0.35 or abs(p[0]) > 7.3 or abs(p[1] + 0.1) > 3.0:
+                    break
+            return pts
+
+        flines = VGroup()
+        arrows_f = VGroup()
+        for ang in np.linspace(0, TAU, 17)[:-1]:
+            pts = trace_line(p1 + 0.45 * np.array([np.cos(ang), np.sin(ang), 0]))
+            if len(pts) < 4:
+                continue
+            ln = VMobject(stroke_color="#5DADE2", stroke_width=3, stroke_opacity=0.85).set_points_smoothly(pts[::3] + [pts[-1]])
+            flines.add(ln)
+            k = len(pts) // 2
+            d = pts[k + 1] - pts[k]
+            arrows_f.add(Arrow(pts[k] - d * 4, pts[k] + d * 4, buff=0, color="#5DADE2", stroke_width=4,
+                               max_tip_length_to_length_ratio=0.9, max_stroke_width_to_length_ratio=20))
         qp, qn = big_charge(1, 0.42).move_to(p1), big_charge(-1, 0.42).move_to(p2)
-        f_l = MathTex(r"\vec E = \frac{\vec F}{q}", font_size=48).move_to(RIGHT * 5.2 + UP * 2.6)
+        f_l = MathTex(r"\vec E = \frac{\vec F}{q}", font_size=48).move_to(RIGHT * 5.4 + UP * 2.4)
+        test_path = flines[4] if len(flines) > 4 else flines[0]
+        tq = charge(1, 0.14)
+        tq_t = ValueTracker(0)
+        tq_m = always_redraw(lambda: tq.copy().move_to(test_path.point_from_proportion(tq_t.get_value())))
+        tq_l = label("test charge", 22, POS).next_to(test_path.point_from_proportion(0.15), UP, buff=0.2)
         with self.say("field") as t:
             cp.clear_updaters(); fdot.clear_updaters()
             self.play(FadeOut(VGroup(cp, law, k_l, axf, fcur, fdot, axl, quarter)), run_time=0.6)
             self.set_chapter(4, "Electric field")
-            self.add(stream)
-            stream.start_animation(warm_up=True, flow_speed=1.4)
-            self.play(FadeIn(qp), FadeIn(qn), FadeIn(f_l), run_time=0.8)
-            self.wait(rt(t.duration - 0.8))
-        stream.clear_updaters()
+            self.play(FadeIn(qp), FadeIn(qn), run_time=0.6)
+            self.play(LaggedStart(*[Create(l) for l in flines], lag_ratio=0.08), run_time=rt(t.duration * 0.35))
+            self.play(FadeIn(arrows_f), FadeIn(f_l), run_time=0.7)
+            self.add(tq_m)
+            self.play(FadeIn(tq_l), tq_t.animate.set_value(0.95), run_time=rt(t.duration * 0.45), rate_func=smooth)
+        tq_m.clear_updaters()
+        stream = VGroup(flines, arrows_f, tq_m, tq_l)
 
         # ---- 5. Voltage ----------------------------------------------------------------------------------
         hill = VMobject(stroke_color=WHITE, stroke_width=4).set_points_smoothly([[-6, -2.2, 0], [-4, -2.1, 0], [-2, -0.5, 0], [-0.5, 1.2, 0], [0.6, 1.5, 0]])
@@ -423,7 +455,7 @@ class ElectricityBasics(VoiceoverScene):
         spark = VMobject(stroke_color=WHITE, stroke_width=7).set_points_as_corners(zz)
         glow = spark.copy().set_stroke("#AED6F1", width=18, opacity=0.5)
         facts = VGroup(label("you: thousands of volts", 28, POS, BOLD), label("air breaks down at ≈ 3 million V/m", 26, GREY_A),
-                       label("tiny charge → harmless", 26, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(RIGHT * 4.6 + DOWN * 1.6)
+                       label("tiny charge → harmless", 26, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.18).to_edge(RIGHT, buff=0.5).shift(DOWN * 1.7)
         with self.say("spark") as t:
             self.play(FadeOut(VGroup(hill, ball, hi_l, lo_l, vdef, vunit)), run_time=0.6)
             self.play(FadeIn(finger, shift=RIGHT), FadeIn(knob), run_time=0.8)
@@ -729,7 +761,7 @@ class ElectricityBasics(VoiceoverScene):
         lone_r = VGroup(resistor([-4.4, 0.4, 0], [-1.6, 0.4, 0]), label("470 Ω", 26, GREY_A).move_to([-3.0, 1.0, 0]))
         mm_o = multimeter(RIGHT * 3.6 + UP * 0.2, "470", "Ω", "Ω", scale=1.05)
         po = VGroup(probe_wire(mm_o.jacks[0].get_center(), [-1.6, 0.4, 0], RED_C), probe_wire(mm_o.jacks[1].get_center(), [-4.4, 0.4, 0], GREY_C))
-        om_l = VGroup(label("ohmmeter: component unpowered", 30, GOLD_, BOLD), MathTex(r"R = \frac{V_{\text{measured}}}{I_{\text{known}}}", font_size=40)).arrange(DOWN, buff=0.15).move_to(LEFT * 2.9 + UP * 2.4)
+        om_l = VGroup(label("ohmmeter: component unpowered", 30, GOLD_, BOLD), MathTex(r"R = \frac{V_{\text{measured}}}{I_{\text{known}}}", font_size=40)).arrange(DOWN, buff=0.15).move_to(LEFT * 2.6 + UP * 2.05)
         mm_c = multimeter(RIGHT * 3.6 + UP * 0.2, "10.0", "µF", "F", scale=1.05)
         cap_lone = VGroup(capacitor_sym([-3.0, 0.4, 0]), Line([-4.4, 0.4, 0], [-3.14, 0.4, 0]), Line([-2.86, 0.4, 0], [-1.6, 0.4, 0])).set_stroke(WIRE, 5)
         cap_l = label("capacitance: charge with known current, time the voltage rise", 24, GREY_A).move_to(DOWN * 2.3)
@@ -758,10 +790,12 @@ class ElectricityBasics(VoiceoverScene):
         cells = VGroup()
         for f, d in sheet:
             cells.add(VGroup(MathTex(f, font_size=40, color=GOLD_), label(d, 22, GREY_A)).arrange(DOWN, buff=0.12))
-        grid = VGroup(*cells).arrange_in_grid(rows=2, cols=5, buff=(0.5, 0.7)).move_to(UP * 0.4)
-        for cell in grid:
-            if cell.width > 2.6:
-                cell.scale_to_fit_width(2.6)
+        for cell in cells:
+            if cell.width > 2.3:
+                cell.scale_to_fit_width(2.3)
+        grid = VGroup(*cells).arrange_in_grid(rows=2, cols=5, buff=(0.35, 0.8)).move_to(UP * 0.5)
+        if grid.width > 13.4:
+            grid.scale_to_fit_width(13.4)
         brand = Text("The Science Lantern", font_size=36, weight=BOLD, color=GOLD_).move_to(DOWN * 2.3)
         with self.say("summary") as t:
             self.play(FadeOut(VGroup(mm_v, po, om_l, cap_lone, cap_l, self.chap)), run_time=0.6)
