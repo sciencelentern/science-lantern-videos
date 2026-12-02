@@ -298,14 +298,14 @@ class ElectricityBasics(VoiceoverScene):
             self.wait(rt(t.duration * 0.15, 0))
             self.play(FadeIn(hair_pos), FadeIn(pos_l), run_time=0.8)
 
-        pair_like = VGroup(big_charge(-1, 0.45).move_to(RIGHT * 1.6 + DOWN * 0.3), big_charge(-1, 0.45).move_to(RIGHT * 3.0 + DOWN * 0.3))
-        pair_op = VGroup(big_charge(-1, 0.45).move_to(RIGHT * 1.6 + DOWN * 2.0), big_charge(1, 0.45).move_to(RIGHT * 3.6 + DOWN * 2.0))
+        pair_like = VGroup(big_charge(-1, 0.45).move_to(RIGHT * 2.0 + UP * 1.4), big_charge(-1, 0.45).move_to(RIGHT * 3.6 + UP * 1.4))
+        pair_op = VGroup(big_charge(-1, 0.45).move_to(RIGHT * 1.8 + DOWN * 0.9), big_charge(1, 0.45).move_to(RIGHT * 3.8 + DOWN * 0.9))
         rep = VGroup(Arrow(pair_like[0].get_left(), pair_like[0].get_left() + LEFT * 0.8, buff=0, color=WHITE),
                      Arrow(pair_like[1].get_right(), pair_like[1].get_right() + RIGHT * 0.8, buff=0, color=WHITE))
         att = VGroup(Arrow(pair_op[0].get_right(), pair_op[0].get_right() + RIGHT * 0.6, buff=0, color=GOLD_),
                      Arrow(pair_op[1].get_left(), pair_op[1].get_left() + LEFT * 0.6, buff=0, color=GOLD_))
-        like_l = label("like charges repel", 28, WHITE, BOLD).next_to(pair_like, RIGHT, buff=0.9)
-        op_l = label("opposites attract", 28, GOLD_, BOLD).next_to(pair_op, RIGHT, buff=0.4)
+        like_l = label("like charges repel", 28, WHITE, BOLD).next_to(pair_like, DOWN, buff=0.15).shift(UP * 0.0)
+        op_l = label("opposites attract", 28, GOLD_, BOLD).next_to(pair_op, DOWN, buff=0.15)
         hair_up = hair(1.0, bal_c)
         with self.say("forces") as t:
             self.play(FadeOut(neg_l), FadeOut(pos_l), run_time=0.4)
@@ -777,22 +777,22 @@ class ElectricityBasics(VoiceoverScene):
         # ---- Summary ------------------------------------------------------------------------------------------
         sheet = [
             (r"F = k\frac{q_1 q_2}{r^2}", "Coulomb's law"),
-            (r"V = \frac{W}{q}", "voltage: energy per charge"),
-            (r"I = \frac{Q}{t}", "current: charge per second"),
+            (r"V = \frac{W}{q}", "voltage:\nenergy per charge"),
+            (r"I = \frac{Q}{t}", "current:\ncharge per second"),
             (r"V = I R", "Ohm's law"),
-            (r"R = \rho\frac{L}{A}", "resistance from material & shape"),
+            (r"R = \rho\frac{L}{A}", "resistance from\nmaterial & shape"),
             (r"P = V I", "power"),
             (r"Q = C V", "capacitor charge"),
-            (r"C = \varepsilon\frac{A}{d}", "parallel-plate capacitance"),
-            (r"\tau = R C", "charging time constant"),
+            (r"C = \varepsilon\frac{A}{d}", "parallel-plate\ncapacitance"),
+            (r"\tau = R C", "charging\ntime constant"),
             (r"R_s = R_1 + R_2", "series resistors"),
         ]
         cells = VGroup()
         for f, d in sheet:
-            cells.add(VGroup(MathTex(f, font_size=40, color=GOLD_), label(d, 22, GREY_A)).arrange(DOWN, buff=0.12))
-        for cell in cells:
-            if cell.width > 2.3:
-                cell.scale_to_fit_width(2.3)
+            desc = Text(d, font_size=22, color=GREY_A, line_spacing=0.9)
+            if desc.width > 2.4:
+                desc.scale_to_fit_width(2.4)
+            cells.add(VGroup(MathTex(f, font_size=44, color=GOLD_), desc).arrange(DOWN, buff=0.15))
         grid = VGroup(*cells).arrange_in_grid(rows=2, cols=5, buff=(0.35, 0.8)).move_to(UP * 0.5)
         if grid.width > 13.4:
             grid.scale_to_fit_width(13.4)
