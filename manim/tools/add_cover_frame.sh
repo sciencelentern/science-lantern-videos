@@ -4,8 +4,8 @@
 #   add_cover_frame.sh VIDEO.mp4 COVER.png [SECONDS=0.5]
 set -e
 v=$1; img=$2; dur=${3:-0.5}
-read W H FPS < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0:s=' ' "$v")
-read SR CH < <(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate,channels -of csv=p=0:s=' ' "$v")
+IFS=, read W H FPS < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$v")
+IFS=, read SR CH < <(ffprobe -v error -select_streams a:0 -show_entries stream=sample_rate,channels -of csv=p=0 "$v")
 LAYOUT=$([ "$CH" = "1" ] && echo mono || echo stereo)
 tmp="${v%.mp4}.cover_tmp.mp4"
 ffmpeg -v error -y -loop 1 -t "$dur" -i "$img" -f lavfi -t "$dur" -i "anullsrc=r=$SR:cl=$LAYOUT" -i "$v" -filter_complex \
