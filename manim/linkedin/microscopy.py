@@ -55,9 +55,10 @@ class LinkedInScene(Scene):
 
     # ---- frame --------------------------------------------------------------------------------
     def header(self):
-        m = logo_mark(0.7)
-        t = T(f"{SERIES} · {self.NUM}/{TOTAL}", 22, GREY_B, BOLD)
-        g = VGroup(m, t).arrange(RIGHT, buff=0.2).to_corner(UL, buff=0.3)
+        m = logo_mark(0.8)
+        n = T("The Science Lantern · O. Dabou, PhD", 22, GOLD, HEAVY)
+        t = T(f"{SERIES} · {self.NUM}/{TOTAL}", 19, GREY_B, BOLD)
+        g = VGroup(m, VGroup(n, t).arrange(DOWN, aligned_edge=LEFT, buff=0.08)).arrange(RIGHT, buff=0.2).to_corner(UL, buff=0.28)
         return g
 
     def setup_series(self, n_steps):
