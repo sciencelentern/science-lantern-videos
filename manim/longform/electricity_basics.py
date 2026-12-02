@@ -79,7 +79,7 @@ N = {
                "phone, it's the same physics. This is The Science Lantern.",
 }
 CAPS = {
-    "coulomb": "Coulomb's law: force ∝ q₁q₂ / r². Double the distance, and the force drops to 1/4.",
+    "coulomb": "Coulomb's law: F = k·q1·q2 / r². Double the distance, and the force drops to 1/4.",
     "voltage": "Voltage = energy per charge. 1 volt = 1 joule per coulomb: the electrical version of height.",
     "drift": "Electrons drift < 1 mm/s, but the push travels almost instantly. Conventional current: + to −.",
     "rhol": "Longer wire: more resistance. Thicker wire: less. R = ρL / A, with ρ the material's resistivity.",
@@ -203,7 +203,7 @@ class ElectricityBasics(VoiceoverScene):
         else:
             self.play(Transform(self.chap, new), run_time=0.4)
 
-    def flow(self, path, n=14, speed=ValueTracker, color=NEG, reverse=False, tracker=None):
+    def flow(self, path, n=14, color=NEG, reverse=False, tracker=None):
         """Dots moving along a closed path, driven by a ValueTracker 'tracker'."""
         def build():
             g = VGroup()
@@ -350,7 +350,7 @@ class ElectricityBasics(VoiceoverScene):
 
         cp = always_redraw(coulomb_pair)
         law = MathTex(r"F", "=", "k", r"\frac{q_1 q_2}{r^2}", font_size=72).move_to(RIGHT * 3.3 + UP * 2.0)
-        k_l = MathTex(r"k \approx 8.99\times10^{9}\ \text{N·m}^2/\text{C}^2", font_size=32, color=GREY_A).next_to(law, DOWN, buff=0.25)
+        k_l = MathTex(r"k \approx 8.99\times10^{9}\ \text{N}\,\text{m}^2/\text{C}^2", font_size=32, color=GREY_A).next_to(law, DOWN, buff=0.25)
         axf = Axes(x_range=[0.8, 4.2, 1], y_range=[0, 3.6, 1], x_length=5.0, y_length=2.6, tips=False,
                    axis_config={"color": GREY_B, "include_ticks": False}).move_to(RIGHT * 3.3 + DOWN * 1.4)
         fcur = axf.plot(lambda x: 2.2 / x ** 2 * 1.5 / 1.0 if x > 0.8 else 3.4, x_range=[0.82, 4.1], color=GOLD_, stroke_width=5)
@@ -421,7 +421,7 @@ class ElectricityBasics(VoiceoverScene):
         a_, b_ = finger.get_right() + LEFT * 0.05, knob[0].get_left() + RIGHT * 0.05
         zz = [a_] + [a_ + (b_ - a_) * k / 7 + UP * rngs.uniform(-0.25, 0.25) for k in range(1, 7)] + [b_]
         spark = VMobject(stroke_color=WHITE, stroke_width=7).set_points_as_corners(zz)
-        glow = spark.copy().set_stroke(BEAM := "#AED6F1", width=18, opacity=0.5)
+        glow = spark.copy().set_stroke("#AED6F1", width=18, opacity=0.5)
         facts = VGroup(label("you: thousands of volts", 28, POS, BOLD), label("air breaks down at ≈ 3 million V/m", 26, GREY_A),
                        label("tiny charge → harmless", 26, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(RIGHT * 4.6 + DOWN * 1.6)
         with self.say("spark") as t:
