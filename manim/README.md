@@ -24,6 +24,7 @@ manim/
 | History (timelines, maps) | Manim + **geopandas** for map outlines | `examples/history_timeline.py` |
 | Funny / meme shorts | Manim easing (squash & stretch, `Wiggle`, `Flash`) + SFX | `examples/funny_meme.py` |
 | Narration in sync with animation | **manim-voiceover** (ElevenLabs, gTTS, Azure, OpenAI, offline) | `examples/voiceover_demo.py` |
+| Recurring mascot (Lantern) | `tools/lantern_mascot.py`: 6 expressions, talk, blink, bounce, glow | `scenes/what_if_moon.py` |
 | Free offline narration voice | **Kokoro** TTS, plugged into manim-voiceover | `tools/kokoro_service.py` |
 | Auto-subtitles from a voice-over | **faster-whisper** | `tools/transcribe.py` |
 | Final edit: join clips, music, SFX, burned-in captions | **MoviePy** | `tools/finish_video.py` |
@@ -74,6 +75,7 @@ the animation automatically lasts as long as each spoken sentence.
 | Scene | Output | Voice |
 |---|---|---|
 | `scenes/birthday_paradox.py` | `videos/2026-12-07_birthday-paradox_EN.mp4` (56 s) | Kokoro `af_heart` |
+| `scenes/what_if_moon.py`: *What If…?* ep. 1 | `videos/2026-12-08_what-if-moon-disappeared_EN.mp4` (58 s) | narrator `af_heart`, Lantern `am_puck` |
 
 Rebuild:
 ```bash
@@ -84,6 +86,23 @@ python ../tools/finish_video.py ../../videos/2026-12-07_birthday-paradox_EN.mp4 
   --srt  media/videos/birthday_paradox/1920p30/BirthdayParadox.srt
 ```
 manim-voiceover writes the `.srt` itself from each block's `subcaption=`.
+
+## The Lantern mascot
+
+```python
+from lantern_mascot import Lantern
+lan = Lantern(height=2.6).move_to(RIGHT * 2.85 + DOWN * 4.15)  # bottom-right, above captions
+self.add_foreground_mobject(lan)        # always drawn on top of scenery
+self.play(lan.enter())
+self.play(lan.face("wide", "o"))         # eyes: normal wide happy dizzy half | mouth: smile laugh o frown flat
+self.play(lan.talk(t.duration))          # inside a voiceover block for the mascot's own lines
+self.play(lan.bounce()); self.play(lan.blink()); self.play(lan.shake())
+self.play(lan.glow_to(0.4, scale=1.45))  # glow brighter (halo flickers by itself)
+```
+
+Give the mascot its own voice by switching speech service per line; see
+`narr()` / `lan_says()` in `scenes/what_if_moon.py`. Play face changes and
+bounces one after another, not in the same `self.play`.
 
 ## Other tools worth knowing (not installed here)
 
