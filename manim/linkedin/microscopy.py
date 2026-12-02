@@ -39,9 +39,13 @@ def fitw(m, w=8.3):
     return m.scale_to_fit_width(w) if m.width > w else m
 
 
+GOLDSTEIN = "Goldstein et al., Scanning Electron Microscopy and X-Ray Microanalysis, 4th ed., Springer (2018)"
+
+
 class LinkedInScene(Scene):
     NUM = 1
     TITLE = ""
+    SOURCES = []
 
     # ---- sound ------------------------------------------------------------------------------
     def sfx(self, name, gain=-8):
@@ -51,8 +55,8 @@ class LinkedInScene(Scene):
 
     # ---- frame --------------------------------------------------------------------------------
     def header(self):
-        m = logo_mark(0.55)
-        t = T(f"{SERIES} · {self.NUM}/{TOTAL}", 18, GREY_B, BOLD)
+        m = logo_mark(0.7)
+        t = T(f"{SERIES} · {self.NUM}/{TOTAL}", 22, GREY_B, BOLD)
         g = VGroup(m, t).arrange(RIGHT, buff=0.2).to_corner(UL, buff=0.3)
         return g
 
@@ -66,6 +70,13 @@ class LinkedInScene(Scene):
         self.bar = Rectangle(width=0.01, height=0.07, fill_color=GOLD, fill_opacity=1, stroke_width=0).move_to(bar_bg.get_left(), aligned_edge=LEFT)
         self.bar_bg = bar_bg
         self.card_m = None
+        self.deadline = 0.0
+
+    def pace(self):
+        """Wait only for whatever reading time of the current card is still left."""
+        left = self.deadline - self.renderer.time
+        if left > 0.05:
+            self.wait(left)
 
     def progress(self):
         self.step_i += 1
@@ -75,7 +86,8 @@ class LinkedInScene(Scene):
     def read_time(self, text):
         return 1.3 + 0.33 * len(text.split())
 
-    def card(self, text, color=WHITE, size=44, hold=True, extra=0.0, num=True):
+    def card(self, text, color=WHITE, size=44, hold=False, extra=0.0, num=True):
+        self.pace()
         lines = T(text, size, color, HEAVY)
         fitw(lines)
         tag = T(f"{self.step_i + 1}", 26, BLACK, HEAVY) if num else None
@@ -94,8 +106,9 @@ class LinkedInScene(Scene):
         self.sfx("tick", -10)
         self.play(*anims, run_time=0.5)
         self.card_m = g
+        self.deadline = self.renderer.time + self.read_time(text) + extra
         if hold:
-            self.wait(self.read_time(text) + extra)
+            self.pace()
         return g
 
     def hook(self, question, visual=None):
@@ -113,6 +126,7 @@ class LinkedInScene(Scene):
         self.play(FadeOut(VGroup(q, kicker)), *([FadeOut(visual)] if visual is not None else []), run_time=0.4)
 
     def clear_vis(self, run_time=0.4):
+        self.pace()
         keep = {self.hdr, self.bar, self.bar_bg, self.card_m}
         mobs = [m for m in self.mobjects if m not in keep]
         for m in mobs:
@@ -121,6 +135,7 @@ class LinkedInScene(Scene):
             self.play(*[FadeOut(m) for m in mobs], run_time=run_time)
 
     def takeaway(self, text):
+        self.pace()
         self.clear_vis()
         if self.card_m is not None:
             self.play(FadeOut(self.card_m), run_time=0.3)
@@ -142,12 +157,17 @@ class LinkedInScene(Scene):
         n2 = MarkupText('<span letter_spacing="4000">O. DABOU, PhD</span>', font="Inter", weight=BOLD, font_size=26, color=GOLD)
         nxt = T(f"{SERIES.title()} · part {self.NUM} of {TOTAL}", 24, GREY_B, NORMAL)
         follow = T("Follow for more materials science", 32, WHITE, BOLD)
-        g = VGroup(m, n1, n2, nxt, follow).arrange(DOWN, buff=0.35).move_to(ORIGIN)
+        g = VGroup(m, n1, n2, nxt, follow).arrange(DOWN, buff=0.35).move_to(UP * 1.3)
         fitw(nxt, 8.2)
+        src_h = T("SOURCES", 20, GOLD, HEAVY)
+        src = VGroup(*[fitw(T("• " + s_, 19, GREY_B, NORMAL), 8.2) for s_ in self.SOURCES]).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        srcg = VGroup(src_h, src).arrange(DOWN, aligned_edge=LEFT, buff=0.18).next_to(g, DOWN, buff=0.7)
+        srcg.set_x(0)
+        g.add(srcg)
         self.sfx("sparkle", -10)
         self.play(FadeIn(m, scale=0.7), run_time=0.7)
         self.play(LaggedStart(*[FadeIn(x, shift=UP * 0.15) for x in g[1:]], lag_ratio=0.25), run_time=1.2)
-        self.wait(3.0)
+        self.wait(5.0)
 
 
 # ---- shared drawings -----------------------------------------------------------------------------
@@ -249,6 +269,7 @@ def ipf_triangle(center, size=1.0):
 # ==================================================================================================== 1. Optical
 class Optical(LinkedInScene):
     NUM, TITLE = 1, "The light microscope"
+    SOURCES = ['ASM Handbook Vol. 9: Metallography and Microstructures, ASM International (2004)', 'G.F. Vander Voort, Metallography: Principles and Practice, ASM (1999)', 'D.B. Murphy & M.W. Davidson, Fundamentals of Light Microscopy, Wiley (2012)']
 
     def construct(self):
         self.setup_series(7)
@@ -257,10 +278,9 @@ class Optical(LinkedInScene):
         self.hook("How do we see the grains\ninside a metal?", puck)
 
         self.card("Cut, polish to a mirror,\nthen etch with a mild acid")
-        mg = micrograph(width=3.6, height=3.6, n=16, seed=4, center=DOWN * 1.0)
-        disc = Circle(1.8).move_to(DOWN * 1.0)
-        etched = Intersection(disc, Square(3.6).move_to(DOWN * 1.0))
-        puck2 = puck.copy().scale(1.25).move_to(DOWN * 1.0)
+        mg = micrograph(width=5.0, height=5.0, n=22, seed=4, center=DOWN * 1.2)
+        disc = Circle(2.5).move_to(DOWN * 1.2)
+        puck2 = puck.copy().scale(2.5 / 1.4).move_to(DOWN * 1.2)
         self.play(FadeIn(puck2), run_time=0.5)
         self.sfx("sparkle", -14)
         self.play(puck2[1].animate.set_opacity(0.8), run_time=0.6)
@@ -271,7 +291,7 @@ class Optical(LinkedInScene):
         self.clear_vis()
 
         self.card("Shine light straight down,\nlook at what reflects back")
-        solid, good, bad = surface_rays(DOWN * 1.8)
+        solid, good, bad = surface_rays(DOWN * 1.8, width=7.8)
         self.play(FadeIn(solid), run_time=0.5)
         self.play(LaggedStart(*[GrowArrow(r[0]) for r in [*good, *bad]], lag_ratio=0.05), run_time=1.2)
         self.wait(1.0)
@@ -313,6 +333,7 @@ class Optical(LinkedInScene):
 # ==================================================================================================== 2. SEM
 class SEM(LinkedInScene):
     NUM, TITLE = 2, "The scanning electron microscope"
+    SOURCES = [GOLDSTEIN, 'L. Reimer, Scanning Electron Microscopy, 2nd ed., Springer (1998)']
 
     def construct(self):
         self.setup_series(7)
@@ -384,6 +405,7 @@ class SEM(LinkedInScene):
 # ==================================================================================================== 3. SE vs BSE
 class SEvsBSE(LinkedInScene):
     NUM, TITLE = 3, "SE vs BSE imaging"
+    SOURCES = [GOLDSTEIN, 'H. Reuter, backscatter coefficient fit, Proc. 6th ICXOM (1972)', 'L. Reimer, Scanning Electron Microscopy, 2nd ed., Springer (1998)']
 
     def construct(self):
         self.setup_series(6)
@@ -466,6 +488,7 @@ class SEvsBSE(LinkedInScene):
 # ==================================================================================================== 4. EDS
 class EDS(LinkedInScene):
     NUM, TITLE = 4, "EDS: chemical analysis"
+    SOURCES = [GOLDSTEIN, 'X-ray energies: NIST X-ray Transition Energies Database (SRD 128)']
 
     def construct(self):
         self.setup_series(6)
@@ -500,7 +523,8 @@ class EDS(LinkedInScene):
         self.wait(2.2)
 
         self.card("Its energy is a fingerprint\nof the element", hold=False)
-        f = MathTex(r"E_{X\text{-ray}} = E_L - E_K", font_size=60, color=XR_C).move_to(UP * 1.6 + RIGHT * 0.2)
+        f = VGroup(MathTex(r"E_{X\text{-ray}} = E_K - E_L", font_size=84, color=XR_C),
+                   T("(difference of the shell binding energies)", 26, GREY_B, NORMAL)).arrange(DOWN, buff=0.35).move_to(DOWN * 1.0)
         self.play(FadeOut(VGroup(shells, sl, nuc, eK, eK2, eL, inc, wave)), Write(f), run_time=1.0)
         self.wait(2.2)
         self.clear_vis()
@@ -545,6 +569,7 @@ class EDS(LinkedInScene):
 # ==================================================================================================== 5. EBSD
 class EBSD(LinkedInScene):
     NUM, TITLE = 5, "EBSD: crystal orientation"
+    SOURCES = ['A.J. Schwartz et al. (eds.), Electron Backscatter Diffraction in Materials Science, Springer (2009)', GOLDSTEIN]
 
     def construct(self):
         self.setup_series(5)
@@ -560,14 +585,23 @@ class EBSD(LinkedInScene):
         self.card("Tilt the sample to 70°", hold=False)
         tilted = Rectangle(width=3.0, height=0.22, fill_color=GREY_B, fill_opacity=1, stroke_width=0).move_to(pivot).rotate(-70 * DEGREES)
         beam = Line(pivot + UP * 3.6, pivot, stroke_color=BEAM, stroke_width=6)
-        self.play(FadeIn(tilted), Create(beam), run_time=0.8)
-        self.wait(1.6)
-        self.card("Backscattered electrons diffract\ninto a 'Kikuchi pattern'", hold=False)
         screen = Line(pivot + RIGHT * 2.6 + UP * 1.6, pivot + RIGHT * 2.6 + DOWN * 1.0, stroke_color="#1ABC9C", stroke_width=10)
         cone = Polygon(pivot, pivot + RIGHT * 2.6 + UP * 1.4, pivot + RIGHT * 2.6 + DOWN * 0.8, fill_color=BSE_C, fill_opacity=0.25, stroke_width=0)
-        self.play(Create(screen), FadeIn(cone), run_time=0.8)
-        kd = kikuchi_disc(RIGHT * 2.6 + DOWN * 3.0, r=1.5)
-        self.play(FadeOut(VGroup(tilted, beam, screen, cone)), run_time=0.4)
+        lab = VGroup(T("electron beam", 24, BEAM, BOLD).next_to(beam, LEFT, buff=0.15).shift(UP * 1.0),
+                     T("sample, 70°", 24, GREY_A, BOLD).next_to(tilted, LEFT, buff=0.15),
+                     T("detector screen", 24, "#1ABC9C", BOLD).next_to(screen, RIGHT, buff=0.15))
+        geo = VGroup(tilted, beam, screen, cone)
+        geo.scale(1.35).move_to(DOWN * 1.0)
+        lab[0].next_to(beam.get_top(), RIGHT, buff=0.2).shift(DOWN * 0.4)
+        lab[1].next_to(tilted, DOWN, buff=0.2)
+        lab[2].next_to(screen, DOWN, buff=0.2)
+        geo.add(lab)
+        self.play(FadeIn(tilted), Create(beam), FadeIn(lab[:2]), run_time=0.8)
+        self.wait(1.6)
+        self.card("Backscattered electrons diffract\ninto a 'Kikuchi pattern'", hold=False)
+        self.play(Create(screen), FadeIn(cone), FadeIn(lab[2]), run_time=0.8)
+        self.wait(1.2)
+        self.play(FadeOut(geo), run_time=0.4)
         kd2 = kikuchi_disc(DOWN * 1.0, r=2.4)
         self.sfx("shutter", -6)
         self.play(FadeIn(kd2[0]), FadeIn(kd2[1]), LaggedStart(*[Create(e) for e in kd2[2]], lag_ratio=0.04), run_time=1.6)
@@ -603,6 +637,7 @@ class EBSD(LinkedInScene):
 # ==================================================================================================== 6. TEM
 class TEM(LinkedInScene):
     NUM, TITLE = 6, "The transmission electron microscope"
+    SOURCES = ['D.B. Williams & C.B. Carter, Transmission Electron Microscopy, 2nd ed., Springer (2009)', 'J.W. Edington, Practical Electron Microscopy in Materials Science, Macmillan (1976)']
 
     def construct(self):
         self.setup_series(6)
@@ -635,12 +670,14 @@ class TEM(LinkedInScene):
         bg = Rectangle(width=7.6, height=5.4, fill_color="#9A9A96", fill_opacity=1, stroke_color=GREY_A, stroke_width=3).move_to(DOWN * 1.2)
         rng = np.random.default_rng(4)
         disl = VGroup(*[VMobject(stroke_color="#2B2B2B", stroke_width=4).set_points_smoothly(
-            [bg.get_center() + np.array([rng.uniform(-3.4, 3.4), rng.uniform(-2.4, 2.4), 0]) + np.array([0.5 * k, 0.25 * np.sin(k * 1.3 + i), 0]) for k in range(5)])
-            for i in range(9)])
+            [bg.get_center() + np.array([x0, y0, 0]) + np.array([0.45 * k, 0.25 * np.sin(k * 1.3 + i), 0]) for k in range(5)])
+            for i in range(9)
+            for x0, y0 in [(rng.uniform(-3.5, 1.5), rng.uniform(-2.3, 2.3))]])
         prec = VGroup(*[Ellipse(width=rng.uniform(0.15, 0.35), height=rng.uniform(0.08, 0.2), fill_color="#3A3A3A", fill_opacity=1, stroke_width=0).rotate(rng.uniform(0, PI)).move_to(
             bg.get_center() + np.array([rng.uniform(-3.5, 3.5), rng.uniform(-2.5, 2.5), 0])) for _ in range(40)])
         gb = Line(bg.get_corner(UL) + RIGHT * 2.5, bg.get_corner(DL) + RIGHT * 4.8, stroke_color="#4A4A4A", stroke_width=10)
-        legend = VGroup(T("lines: dislocations", 22, BLACK, BOLD), T("dots: precipitates", 22, BLACK, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.05).move_to(bg.get_corner(DR) + UL * 0.6, aligned_edge=DR)
+        legend = T("dark lines = dislocations   ·   dark dots = precipitates", 24, WHITE, BOLD).next_to(bg, DOWN, buff=0.25)
+        fitw(legend, 8.2)
         bar = VGroup(Line(ORIGIN, RIGHT * 1.4, stroke_color=BLACK, stroke_width=6), T("200 nm", 20, BLACK, BOLD).shift(UP * 0.25 + RIGHT * 0.7)).move_to(bg.get_corner(UL) + DR * 0.5, aligned_edge=UL)
         self.sfx("shutter", -6)
         self.play(FadeIn(bg), FadeIn(gb), Create(disl), FadeIn(prec), FadeIn(bar), run_time=1.4)
@@ -661,7 +698,7 @@ class TEM(LinkedInScene):
             for j in range(-4, 5):
                 p = np.array([i * 0.7, j * 0.7, 0]) + DOWN * 1.1
                 r = 0.16 if (i, j) == (0, 0) else 0.11 * np.exp(-(i * i + j * j) / 30)
-                if (i + j) % 2 == 0:
+                if (i + j) % 2 == 0 and np.hypot(i, j) * 0.7 < 3.0:
                     spots.add(Dot(p, radius=max(r, 0.04), color=WHITE))
         disc = Circle(3.2, fill_color=BLACK, fill_opacity=1, stroke_color=GREY_B, stroke_width=3).move_to(DOWN * 1.1)
         self.play(FadeIn(disc), LaggedStart(*[GrowFromCenter(s) for s in spots], lag_ratio=0.01), run_time=1.4)
@@ -673,6 +710,7 @@ class TEM(LinkedInScene):
 # ==================================================================================================== 7. XRD
 class XRD(LinkedInScene):
     NUM, TITLE = 7, "X-ray diffraction"
+    SOURCES = ['B.D. Cullity & S.R. Stock, Elements of X-Ray Diffraction, 3rd ed., Pearson (2014)', 'Peak positions (Cu Kα): ICDD Powder Diffraction File, α-Fe and γ-Fe reference patterns']
 
     def construct(self):
         self.setup_series(6)
