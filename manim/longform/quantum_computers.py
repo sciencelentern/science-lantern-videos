@@ -158,7 +158,8 @@ class QuantumComputers(LectureScene):
             head = label(f"{n} qubit{'s' if n > 1 else ''}", 26, WHITE, BOLD)
             cnt = label(f"{2 ** n} combinations", 22, GREY_B)
             cols.add(VGroup(head, combos, cnt).arrange(DOWN, buff=0.25))
-        cols.arrange(RIGHT, buff=1.0, aligned_edge=UP).move_to(LEFT * 3.2 + UP * 0.2)
+        cols.arrange(RIGHT, buff=1.0, aligned_edge=UP)
+        cols.scale_to_fit_height(min(cols.height, 5.0)).move_to(LEFT * 3.2 + DOWN * 0.3)
         growth = VGroup(MathTex(r"n \text{ qubits} \rightarrow 2^n", font_size=50, color=GOLD),
                         MathTex(r"2^{300} \approx 2\times10^{90}", font_size=44),
                         label("atoms in the observable universe ≈ 10⁸⁰", 24, GREY_A)).arrange(DOWN, buff=0.35).move_to(RIGHT * 3.5 + UP * 0.2)
@@ -267,6 +268,8 @@ class QuantumComputers(LectureScene):
         def card(title_, sub_, icon):
             box = RoundedRectangle(width=3.8, height=3.4, corner_radius=0.2, fill_color="#1A1F29", fill_opacity=1, stroke_color=GOLD, stroke_width=2)
             g = VGroup(icon.scale_to_fit_height(1.1), label(title_, 28, GOLD, BOLD), label(sub_, 21, GREY_A)).arrange(DOWN, buff=0.25)
+            if g.width > box.width - 0.4:
+                g.scale_to_fit_width(box.width - 0.4)
             return VGroup(box, g.move_to(box))
 
         lock = VGroup(RoundedRectangle(width=1.0, height=0.8, corner_radius=0.1, fill_color=GREY_B, fill_opacity=1, stroke_width=0).shift(DOWN * 0.2),

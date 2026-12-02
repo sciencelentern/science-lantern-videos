@@ -230,6 +230,7 @@ class FlatEarth(LectureScene):
             self.play(Create(arc2), FadeIn(watcher), FadeIn(s_side), run_time=1.0)
             self.add(sky, s_in, sea_r, frame_r)
             self.play(FadeIn(VGroup(sky, sea_r, frame_r)), FadeIn(inset_l), Create(sight2), run_time=0.8)
+            self.bring_to_front(s_in, sea_r, frame_r)
             self.play(dt.animate.set_value(1), run_time=rt(t.duration * 0.7), rate_func=linear)
             self.play(FadeIn(bulge), run_time=0.7)
         s_side.clear_updaters(); s_in.clear_updaters()
@@ -340,29 +341,31 @@ class FlatEarth(LectureScene):
         nt.clear_updaters(); cm.clear_updaters()
 
         # ---- 6. Eratosthenes ----------------------------------------------------------------------------------
-        Rc, cc = 5.0, np.array([0.0, -6.2, 0])
+        Rc, cc = 5.0, np.array([-3.2, -6.0, 0])
         exag = 16 * DEGREES  # drawn larger than the real 7.2° so it can be seen
         earc = Arc(radius=Rc, start_angle=PI / 2 - 0.55, angle=1.1, arc_center=cc, stroke_color=LAND, stroke_width=8)
         p_sy = cc + Rc * UP
         p_al = cc + Rc * np.array([-np.sin(exag), np.cos(exag), 0])
         well = VGroup(Rectangle(width=0.35, height=0.5, stroke_color=WHITE, stroke_width=3).move_to(p_sy + DOWN * 0.15),
-                      label("Syene: no shadow", 24, GOLD, BOLD).next_to(p_sy, RIGHT, buff=0.35))
+                      label("Syene: no shadow", 24, GOLD, BOLD).next_to(p_sy, DR, buff=0.3))
         stick_top = p_al + rotate_vector(UP * 1.0, exag)
         stick = Line(p_al, stick_top, stroke_color=WHITE, stroke_width=6)
         shadow_end = p_al + rotate_vector(LEFT * 0.0 + UP * 0.0, 0)
         sh = Line(p_al, p_al + rotate_vector(LEFT * 1.0 * np.tan(exag), exag), stroke_color=BLACK, stroke_width=8)
-        al_l = label("Alexandria: short shadow", 24, GOLD, BOLD).next_to(stick_top, LEFT, buff=0.3)
-        rays = VGroup(*[Arrow([x, 3.0, 0], [x, -0.4 if abs(x) < 0.2 else 0.4, 0], buff=0, color=YELLOW, stroke_width=3,
-                              max_tip_length_to_length_ratio=0.05) for x in np.linspace(-4.4, 1.4, 7)])
+        al_l = label("Alexandria: short shadow", 24, GOLD, BOLD).next_to(stick_top, UP, buff=0.55)
+        rays = VGroup(*[Arrow([x, 2.9, 0], [x, cc[1] + np.sqrt(max(Rc ** 2 - (x - cc[0]) ** 2, 0)) + 0.15, 0], buff=0, color=YELLOW,
+                              stroke_width=3, max_tip_length_to_length_ratio=0.05) for x in np.linspace(cc[0] - 2.6, cc[0] + 1.6, 6)])
         r1 = DashedLine(cc, p_sy, color=GREY_C); r2 = DashedLine(cc, p_al, color=GREY_C)
         ang_c = Angle(r1, r2, radius=1.0, color=GOLD)
         ang_t = Angle(Line(p_al, p_al + UP), Line(p_al, stick_top), radius=0.6, color=GOLD)
-        a7 = MathTex(r"7.2^\circ", font_size=40, color=GOLD).next_to(stick_top, UP, buff=0.12)
+        a7 = MathTex(r"7.2^\circ", font_size=40, color=GOLD).next_to(stick_top, RIGHT, buff=0.2)
         calc = VGroup(MathTex(r"7.2^\circ = \tfrac{1}{50}\ \text{of a circle}", font_size=40),
                       MathTex(r"50 \times 5000\ \text{stadia} = 250\,000\ \text{stadia}", font_size=40),
                       label("≈ 39,000–46,000 km (the stadion's length is uncertain)", 24, GREY_A),
-                      label("modern value: 40,075 km", 28, GOLD, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to(RIGHT * 3.6 + UP * 0.9)
-        calc.scale_to_fit_width(6.2).move_to(RIGHT * 3.5 + UP * 0.6)
+                      label("modern value: 40,075 km", 28, GOLD, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        if calc.width > 6.2:
+            calc.scale_to_fit_width(6.2)
+        calc.move_to(RIGHT * 3.6 + UP * 0.2)
         with self.say("erat") as t:
             self.play(FadeOut(VGroup(mapbg, conts, nt, cm, tz_note)), run_time=0.6)
             self.set_chapter(6, "Eratosthenes measures Earth")
@@ -471,7 +474,7 @@ class FlatEarth(LectureScene):
                            label("The debate was about its SIZE, and Columbus underestimated it.", 26, GOLD, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
                     ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(DOWN * 0.15)
         small_g = globe(0.75).move_to(LEFT * 1.2 + DOWN * 2.05)
-        big_g = globe(1.05).move_to(RIGHT * 1.6 + DOWN * 1.95).set_opacity(0.6)
+        big_g = globe(1.05).move_to(RIGHT * 1.6 + DOWN * 1.95)
         cmp_l = VGroup(label("Columbus's Earth", 20, GREY_B).next_to(small_g, LEFT, buff=0.2), label("real Earth", 20, GREY_B).next_to(big_g, RIGHT, buff=0.2))
         with self.say("myth1") as t:
             self.play(FadeOut(mtitle), FadeIn(m1, shift=DOWN * 0.2), run_time=0.8)
@@ -489,7 +492,10 @@ class FlatEarth(LectureScene):
                     VGroup(label("equatorial radius: 6,378 km", 26), label("polar radius: 6,357 km", 26),
                            label("→ a 21 km bulge from the spin", 26, GOLD, BOLD),
                            label("farthest point from the center: Chimborazo, not Everest", 24, GREY_A)).arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 2.6 + DOWN * 0.6)
+                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+        if f2.width > 6.6:
+            f2.scale_to_fit_width(6.6)
+        f2.move_to(RIGHT * 3.3 + DOWN * 0.6)
         with self.say("myth2") as t:
             self.play(FadeOut(VGroup(m1, f1, small_g, big_g, cmp_l)), FadeIn(m2, shift=DOWN * 0.2), run_time=0.8)
             self.play(Create(circ), run_time=0.6)
@@ -498,18 +504,18 @@ class FlatEarth(LectureScene):
 
         # Myth 3: seasons and distance
         m3 = myth_card(3, "Summer = closer to the Sun")
-        oc = np.array([-3.0, -0.6, 0])
-        orbit = Ellipse(width=5.2, height=2.6, stroke_color=GREY_C, stroke_width=2).move_to(oc)
+        oc = np.array([-3.4, -0.6, 0])
+        orbit = Ellipse(width=4.4, height=2.4, stroke_color=GREY_C, stroke_width=2).move_to(oc)
         sun3 = Circle(0.35, fill_color=YELLOW, fill_opacity=1, stroke_width=0).move_to(oc + LEFT * 0.35)
-        e_peri = globe(0.25, shade=False).move_to(oc + LEFT * 2.6)
-        e_aph = globe(0.25, shade=False).move_to(oc + RIGHT * 2.6)
+        e_peri = globe(0.25, shade=False).move_to(oc + LEFT * 2.2)
+        e_aph = globe(0.25, shade=False).move_to(oc + RIGHT * 2.2)
         tilt_p = Line(e_peri.get_center() + rotate_vector(UP * 0.5, 23.4 * DEGREES), e_peri.get_center() + rotate_vector(DOWN * 0.5, 23.4 * DEGREES), stroke_color=WHITE, stroke_width=3)
         tilt_a = tilt_p.copy().move_to(e_aph)
-        lp = label("early January: closest", 22, GOLD, BOLD).next_to(e_peri, DOWN, buff=0.35)
+        lp = label("early January: closest", 22, GOLD, BOLD).next_to(e_peri, DOWN, buff=0.35).align_to(e_peri, LEFT).shift(LEFT * 0.2)
         lp2 = label("(winter in the north)", 20, GREY_B).next_to(lp, DOWN, buff=0.05)
-        la = label("early July: farthest", 22, GREY_A).next_to(e_aph, DOWN, buff=0.35)
+        la = label("early July: farthest", 22, GREY_A).next_to(e_aph, UP, buff=0.35).align_to(e_aph, RIGHT)
         f3 = VGroup(stamp("FACT", GREEN_M, 34), label("Seasons come from the 23.4° tilt:", 26, GOLD, BOLD),
-                    label("sunlight hits each hemisphere more or less directly.", 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(RIGHT * 3.3 + DOWN * 0.4)
+                    label("sunlight hits each hemisphere", 24), label("more or less directly.", 24)).arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(RIGHT * 3.6 + DOWN * 0.4)
         with self.say("myth3") as t:
             self.play(FadeOut(VGroup(m2, ell, circ, ex_l, f2)), FadeIn(m3, shift=DOWN * 0.2), run_time=0.8)
             self.play(Create(orbit), FadeIn(sun3), FadeIn(e_peri), FadeIn(e_aph), Create(tilt_p), Create(tilt_a), run_time=1.0)

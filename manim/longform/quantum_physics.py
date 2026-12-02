@@ -115,8 +115,8 @@ class QuantumPhysics(LectureScene):
             self.play(FadeIn(qzone), FadeIn(qz_l), run_time=1.0)
 
         # ---- 1. Quanta ------------------------------------------------------------------------------------
-        red_p = photon(RED_M, 10).move_to(LEFT * 3.4 + UP * 1.2)
-        blue_p = photon(BLUE_M, 22).move_to(LEFT * 3.4 + DOWN * 0.6)
+        red_p = photon(RED_M, 7, length=4.2, amp=0.45).move_to(LEFT * 3.6 + UP * 1.3)
+        blue_p = photon(BLUE_M, 15, length=4.2, amp=0.45).move_to(LEFT * 3.6 + DOWN * 0.9)
         eq = MathTex("E", "=", "h", "f", font_size=96).move_to(RIGHT * 3.0 + UP * 1.6)
         eq[0].set_color(GOLD)
         hlab = label("h = Planck's constant, f = frequency (color)", 24, GREY_A).next_to(eq, DOWN, buff=0.3)
@@ -128,7 +128,7 @@ class QuantumPhysics(LectureScene):
             self.play(FadeOut(VGroup(ax, mk, qzone, qz_l)), run_time=0.6)
             self.set_chapter(1, "Energy comes in packets")
             self.play(Create(red_p), run_time=1.0)
-            self.play(red_p.animate.shift(RIGHT * 1.2), Create(blue_p), run_time=1.0)
+            self.play(FadeIn(label("red light", 26, RED_M, BOLD).next_to(red_p, UP, buff=0.2)), Create(blue_p), FadeIn(label("blue light", 26, BLUE_M, BOLD).next_to(blue_p, UP, buff=0.2)), run_time=1.0)
             self.wait(rt(t.duration * 0.4 - 2.6, 0))
             self.play(Write(eq), FadeIn(hlab), run_time=1.2)
             self.play(GrowFromEdge(bars[0], DOWN), GrowFromEdge(bars[1], DOWN), FadeIn(bar_l), run_time=1.2)
@@ -143,7 +143,7 @@ class QuantumPhysics(LectureScene):
         lab_b = label("dim blue: electrons fly out ✓", 26, BLUE_M, BOLD).move_to(RIGHT * 4.0 + UP * 2.6 + LEFT * 0.6)
         lab_r = label("bright red: nothing ✗", 26, RED_M, BOLD).move_to(RIGHT * 4.0 + DOWN * 1.3)
         with self.say("photo") as t:
-            self.play(FadeOut(VGroup(red_p, blue_p, eq, hlab, bars, bar_l)), run_time=0.6)
+            self.clear()
             self.play(FadeIn(metal), FadeIn(m_l), run_time=0.6)
             self.wait(rt(t.duration * 0.2 - 1.2, 0))
             self.play(Create(blue_ph), run_time=1.0)
