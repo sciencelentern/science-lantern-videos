@@ -47,7 +47,7 @@ def book(title_ar=None, color="#7E5109"):
     orn = Star(8, outer_radius=0.45, inner_radius=0.2, stroke_color=GOLD, stroke_width=3).move_to(cover.get_center() + UP * 0.3)
     g = VGroup(spine, cover, orn)
     if title_ar:
-        g.add(arabic(title_ar, 30).move_to(cover.get_center() + DOWN * 0.7))
+        g.add(arabic(title_ar, 30).scale_to_fit_width(1.6).move_to(cover.get_center() + DOWN * 0.7))
     return g
 
 
@@ -276,7 +276,7 @@ class AlKhwarizmi(GoldenShort):
         side = BraceBetweenPoints(o + DOWN * (X + F), o, direction=LEFT)
         side_l = MathTex("x+5", font_size=40).next_to(side, LEFT, buff=0.1)
         steps = VGroup(MathTex(r"x^2 + 10x + 25 = 39 + 25", font_size=46), MathTex(r"(x+5)^2 = 64", font_size=52),
-                       MathTex(r"x + 5 = 8", font_size=52), MathTex(r"x = 3", font_size=72, color=GOLD)).arrange(DOWN, buff=0.35).move_to(DOWN * 2.9)
+                       MathTex(r"x + 5 = 8", font_size=52), MathTex(r"x = 3", font_size=72, color=GOLD)).arrange(DOWN, buff=0.3).move_to(DOWN * 3.55)
         with self.say("n4") as t:
             self.play(FadeOut(VGroup(bk, ops, word)), run_time=0.6)
             self.play(Write(eq), FadeIn(old), run_time=1.4)
@@ -291,8 +291,8 @@ class AlKhwarizmi(GoldenShort):
         # algorithm
         lat = VGroup(book(color="#4A235A").scale(0.7), Text("Algoritmi de numero Indorum", font_size=30, slant=ITALIC, color=GREY_A)).arrange(DOWN, buff=0.2).move_to(UP * 3.6)
         chain = VGroup(arabic("الخوارزمي", 60), Arrow(UP, DOWN, color=GOLD, stroke_width=6), Text("Algoritmi", font_size=54, weight=BOLD, color=WHITE),
-                       Arrow(UP, DOWN, color=GOLD, stroke_width=6), Text("algorithm", font_size=64, weight=HEAVY, color=GOLD)).arrange(DOWN, buff=0.25).move_to(DOWN * 1.2)
-        nums = VGroup(Text("MMXXVI", font_size=40, color=GREY_B), Text("vs", font_size=30, color=GREY_B), Text("2026", font_size=48, weight=BOLD, color=WHITE)).arrange(RIGHT, buff=0.4).move_to(DOWN * 4.7)
+                       Arrow(UP, DOWN, color=GOLD, stroke_width=6), Text("algorithm", font_size=64, weight=HEAVY, color=GOLD)).arrange(DOWN, buff=0.2).move_to(DOWN * 0.9)
+        nums = VGroup(Text("MMXXVI", font_size=40, color=GREY_B), Text("vs", font_size=30, color=GREY_B), Text("2026", font_size=48, weight=BOLD, color=WHITE)).arrange(RIGHT, buff=0.4).move_to(DOWN * 4.95)
         with self.say("n5") as t:
             self.play(FadeOut(VGroup(eq, old, sq, r1, r2, corner, tx, side, side_l, steps)), run_time=0.6)
             self.play(FadeIn(lat), FadeIn(nums), run_time=1.0)
@@ -386,7 +386,7 @@ class AlBiruni(GoldenShort):
             self.play(Create(angA), Create(angB), Create(hbr), FadeIn(h_l), run_time=rt(t.duration * 0.3))
 
         # step 2: dip of the horizon
-        oc, R = np.array([0, -3.2, 0]), 2.4
+        oc, R = np.array([0, -2.5, 0]), 2.3
         circ = Circle(R, fill_color="#1F618D", fill_opacity=1, stroke_color="#AED6F1", stroke_width=3).move_to(oc)
         Hh = 1.5  # exaggerated mountain height
         top = oc + UP * (R + Hh)
