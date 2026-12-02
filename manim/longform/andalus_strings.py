@@ -1,4 +1,4 @@
-"""Words for 'Al-Andalus: 800 Years in 8 Minutes', English and Arabic.
+"""Words for 'Al-Andalus: 800 Years, One Story', English and Arabic.
 Each beat: (spoken text, caption). Dates and claims follow the sources in the outro;
 where medieval chroniclers may exaggerate, the script says "said to" / "according to".
 """
@@ -6,7 +6,7 @@ where medieval chroniclers may exaggerate, the script says "said to" / "accordin
 STRINGS = {
     "en": dict(
         font="Inter", title_font="Inter", rtl=False,
-        title="AL-ANDALUS", subtitle="800 years in 8 minutes",
+        title="AL-ANDALUS", subtitle="800 years, one story",
         ch=["711: Across the strait", "756: The prince who escaped", "929: A caliphate in the West",
             "The age of knowledge", "1031: Cracks appear", "Granada and the Alhambra", "1492: The last sigh", "The legacy"],
         gib="Jabal Tariq", gib2="Gibraltar", tariq="Tariq ibn Ziyad", guadalete="Battle of Guadalete, 711",
@@ -28,7 +28,7 @@ STRINGS = {
         approx="borders approximate",
         n0=("Imagine a city in Europe, a thousand years ago, where libraries held hundreds of thousands of books, where "
             "scholars studied the stars and the human body, and where three faiths lived side by side. This is the story of "
-            "al-Andalus: eight hundred years, in eight minutes.",
+            "al-Andalus: eight hundred years, in one story.",
             "A city in Europe, 1,000 years ago: huge libraries, scholars, three faiths side by side. This is al-Andalus."),
         n1=("It begins in the year seven hundred and eleven. A commander named Tariq ibn Ziyad crosses the narrow strait "
             "from Africa into Spain. He lands at a great rock that still carries his name: Jabal Tariq, the mountain of "
@@ -95,7 +95,7 @@ STRINGS = {
     ),
     "ar": dict(
         font="Tajawal", title_font="Tajawal", rtl=True,
-        title="الأندلس", subtitle="ثمانمئة عام في ثماني دقائق",
+        title="الأندلس", subtitle="ثمانمئة عام في قصة واحدة",
         ch=["711: عبور المضيق", "756: الأمير الهارب", "929: خلافة في الغرب", "عصر المعرفة",
             "1031: بداية التصدّع", "غرناطة والحمراء", "1492: الزفرة الأخيرة", "الإرث"],
         gib="جبل طارق", gib2="Gibraltar", tariq="طارق بن زياد", guadalete="معركة وادي لكة، 711",
@@ -116,7 +116,7 @@ STRINGS = {
         legacy=["الكتب والعلوم", "العمارة", "الكلمات", "الطعام والزراعة"],
         approx="الحدود تقريبية",
         n0=("تخيّل مدينة في أوروبا قبل ألف عام، مكتباتها تضمّ مئات الآلاف من الكتب، وعلماؤها يدرسون النجوم وجسم الإنسان، "
-            "وتعيش فيها ثلاثة أديان جنبًا إلى جنب. هذه قصة الأندلس: ثمانمئة عام، في ثماني دقائق.",
+            "وتعيش فيها ثلاثة أديان جنبًا إلى جنب. هذه قصة الأندلس: ثمانمئة عام، في قصة واحدة.",
             "مدينة في أوروبا قبل ألف عام: مكتبات ضخمة، علماء، وثلاثة أديان جنبًا إلى جنب. هذه قصة الأندلس."),
         n1=("تبدأ القصة عام سبعمئة وأحد عشر. يعبر القائد طارق بن زياد المضيق الضيّق من إفريقيا إلى إسبانيا، وينزل عند صخرة "
             "عظيمة ما زالت تحمل اسمه: جبل طارق.",

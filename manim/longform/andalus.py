@@ -193,9 +193,10 @@ class Andalus(LectureScene):
     def chapter_title(self, i):
         name = self.S["ch"][i]
         bar = Rectangle(width=0.12, height=0.7, fill_color=GOLD, fill_opacity=1, stroke_width=0)
-        t = self.T(name, 34, WHITE, HEAVY, raw=True)
-        g = VGroup(bar, t).arrange(RIGHT, buff=0.25).to_corner(UL, buff=0.4)
-        return g
+        t = self.T(name, 28, WHITE, HEAVY, raw=True)
+        g = VGroup(bar.scale(0.8), t).arrange(RIGHT, buff=0.22).to_corner(UL, buff=0.35)
+        bg = BackgroundRectangle(g, color=NIGHT, fill_opacity=0.85, buff=0.12)
+        return VGroup(bg, g).set_z_index(20)
 
     def set_ch(self, i):
         new = self.chapter_title(i)
@@ -219,11 +220,12 @@ class Andalus(LectureScene):
         return VGroup(Dot(p, radius=0.08, color=WHITE), self.T(name_key, 22, WHITE).next_to(p, direction, buff=0.12))
 
     def base_map(self):
-        sea = Rectangle(width=9.2, height=7.6, fill_color=SEA, fill_opacity=1, stroke_width=0).move_to([X(-3.1), Y(39.4), 0])
+        sea = Rectangle(width=9.0, height=6.3, fill_color=SEA, fill_opacity=1, stroke_width=0).move_to([X(-3.1), 0.0, 0])
         ib = _shapely_to_vmob(geo_poly(IBERIA), fill_color=LAND, fill_opacity=1, stroke_color="#8D7B57", stroke_width=2)
-        af = _shapely_to_vmob(geo_poly(AFRICA).intersection(geo_poly([(-10.5, 33.5), (5, 33.5), (5, 40), (-10.5, 40)])), fill_color=LAND, fill_opacity=0.85, stroke_width=0)
-        fr = _shapely_to_vmob(geo_poly(FRANCE), fill_color=LAND, fill_opacity=0.6, stroke_width=0)
-        frame = Rectangle(width=9.2, height=7.6, stroke_color=GOLD, stroke_width=2).move_to(sea)
+        clip = SPoly([(sea.get_left()[0], -3.15), (sea.get_right()[0], -3.15), (sea.get_right()[0], 3.15), (sea.get_left()[0], 3.15)])
+        af = _shapely_to_vmob(geo_poly(AFRICA).intersection(clip), fill_color=LAND, fill_opacity=0.85, stroke_width=0)
+        fr = _shapely_to_vmob(geo_poly(FRANCE).intersection(clip), fill_color=LAND, fill_opacity=0.6, stroke_width=0)
+        frame = Rectangle(width=9.0, height=6.3, stroke_color=GOLD, stroke_width=2).move_to(sea)
         return VGroup(sea, fr, af, ib, frame)
 
     def construct(self):
@@ -305,7 +307,7 @@ class Andalus(LectureScene):
                                                                                MP(20.0, 30.0), MP(10.0, 34.5), MP(0.0, 35.0), MP(-5.3, 35.6), MP(-3.7, 36.7)])
         route_d = DashedVMobject(route, num_dashes=60)
         rider = Dot(MP(39.3, 36.1), radius=0.13, color=GOLD)
-        esc = self.T("escape", 28, WHITE, HEAVY).move_to([0, 3.0, 0])
+        esc = self.T("escape", 28, WHITE, HEAVY).move_to([2.4, 2.55, 0])
         yrs = self.T("years", 28, GOLD, HEAVY).move_to([0, -3.0, 0]) if False else self.T("years", 28, GOLD, HEAVY).move_to([-1.0, -2.55, 0])
         with self.say("n3") as t:
             self.clear_all()
@@ -320,7 +322,7 @@ class Andalus(LectureScene):
         with self.say("n4") as t:
             self.sfx("wind", -10)
             self.play(Create(route_d), MoveAlongPath(rider, route), FadeIn(yrs), run_time=rt(t.duration * 0.6), rate_func=linear)
-            em = self.T("emirate", 30, GOLD, HEAVY).move_to([0, 3.0, 0])
+            em = self.T("emirate", 30, GOLD, HEAVY).move_to([2.4, 2.55, 0])
             self.sfx("gong", -8)
             self.play(Transform(esc, em), Flash(rider.get_center(), color=GOLD, flash_radius=0.5), run_time=1.0)
 
@@ -341,7 +343,7 @@ class Andalus(LectureScene):
         # ---- 3. 929: the caliphate ----------------------------------------------------------------------------------------------
         self.mark("grand")
         big_arches = mezquita(7, 0.62).move_to(DOWN * 0.4)
-        cal = self.T("caliph", 30, WHITE, HEAVY).move_to(UP * 2.9)
+        cal = self.T("caliph", 30, WHITE, HEAVY).move_to(UP * 2.45)
         if cal.width > 9.5:
             cal.scale_to_fit_width(9.5)
         terr = VGroup(*[Rectangle(width=w, height=0.6, fill_color=CREAM, fill_opacity=0.9, stroke_color=GOLD, stroke_width=2).move_to([0, y, 0])
@@ -366,7 +368,7 @@ class Andalus(LectureScene):
                                     fill_opacity=1, stroke_width=0).move_to([x + w / 2, 1.5 - row * 0.9, 0], aligned_edge=DOWN))
                 x += w + 0.03
         planks = VGroup(*[Line([-4.7, 1.5 - r * 0.9, 0], [4.7, 1.5 - r * 0.9, 0], stroke_color="#4A2C06", stroke_width=8) for r in range(5)])
-        lib = self.T("library", 32, GOLD, HEAVY).move_to(UP * 2.75)
+        lib = self.T("library", 32, GOLD, HEAVY).move_to(UP * 2.55 + RIGHT * 1.0)
         cnt = ValueTracker(0)
         counter = always_redraw(lambda: Text(f"{int(cnt.get_value()):,}", font="Inter", font_size=72, weight=HEAVY, color=WHITE)
                                 .set_stroke(BLACK, 8, background=True).move_to(DOWN * 1.0))
@@ -388,7 +390,7 @@ class Andalus(LectureScene):
                      Polygon([0.9, 0.45, 0], [0, 0.55, 0], [0, 0.35, 0], fill_color="#D4AC0D", fill_opacity=1, stroke_width=0)).move_to(tower.get_top() + UP * 0.45)
         glide = VMobject().set_points_smoothly([tower.get_top() + UP * 0.45, [-2.5, 1.4, 0], [0.5, 0.6, 0], [2.5, -1.2, 0], [3.2, -2.1, 0]])
         trail = DashedVMobject(glide.copy().set_stroke(GOLD, 3), num_dashes=40)
-        firnas = self.T("firnas", 30, GOLD, HEAVY).move_to([2.6, 2.7, 0])
+        firnas = self.T("firnas", 30, GOLD, HEAVY).move_to([2.6, 2.4, 0])
         tail = self.T("tail", 40, RED_A, HEAVY).move_to([3.4, -0.5, 0]).rotate(8 * DEGREES)
         with self.say("n8") as t:
             self.clear_all()
@@ -408,7 +410,7 @@ class Andalus(LectureScene):
             VGroup(Arc(radius=0.5, start_angle=PI / 2, angle=PI, stroke_width=6), Line(UP * 0.5, UP * 0.5 + RIGHT * 0.6, stroke_width=6)),
             VGroup(Line(DOWN * 0.6, UP * 0.6, stroke_width=6), Arc(radius=0.2, start_angle=0, angle=-PI, stroke_width=6).shift(DOWN * 0.6 + RIGHT * 0.2)),
             VGroup(Line(LEFT * 0.6, RIGHT * 0.6, stroke_width=5), VMobject(stroke_width=4).set_points_as_corners([[-0.5 + 0.1 * k, -0.08 * (k % 2), 0] for k in range(11)]).shift(DOWN * 0.1)),
-        ).set_color(GREY_A).arrange(RIGHT, buff=0.6).move_to([-3.4, 0.9, 0])
+        ).set_color(GREY_A).arrange(RIGHT, buff=0.6).scale(1.7).move_to([-3.4, 0.9, 0])
         zl = self.T("zahrawi", 26, GOLD, HEAVY).next_to(tools_, DOWN, buff=0.35)
         cards = VGroup(*[VGroup(RoundedRectangle(width=3.4, height=1.1, corner_radius=0.15, fill_color="#1A1F29", fill_opacity=1, stroke_color=GOLD, stroke_width=2),
                                 self.T(k, 26, WHITE, HEAVY)) for k in ("rushd", "maimo")])
@@ -463,7 +465,8 @@ class Andalus(LectureScene):
         with self.say("n11") as t:
             self.clear_all()
             self.sfx("waves", -16)
-            self.play(FadeIn(water), FadeIn(wheel), FadeIn(crops), Rotate(wheel, -PI / 2), run_time=rt(t.duration * 0.25), rate_func=linear)
+            self.play(FadeIn(water), FadeIn(wheel), FadeIn(crops), run_time=0.8)
+            self.play(Rotate(wheel, -PI / 2), run_time=rt(t.duration * 0.25 - 0.8), rate_func=linear)
             self.play(Rotate(wheel, -PI / 2), FadeIn(wt), run_time=1.0, rate_func=linear)
             per = rt(t.duration * 0.55 / len(rows), 0.4)
             for r in rows:
@@ -482,7 +485,7 @@ class Andalus(LectureScene):
             part = t1000.intersection(box)
             if not part.is_empty:
                 pieces.add(_shapely_to_vmob(part, fill_color=colors[k], fill_opacity=0.85, stroke_color=WHITE, stroke_width=3))
-        ta = self.T("taifas", 30, WHITE, HEAVY).move_to([4.7, 2.4, 0])
+        ta = self.T("taifas", 30, WHITE, HEAVY).move_to([4.75, 2.4, 0])
         tf = self.T("toledo_fall", 28, RED_A, HEAVY).move_to([4.7, 1.4, 0])
         tol = self.label_city("toledo", "toledo")
         approx = self.T("approx", 18, GREY_B, NORMAL).next_to(mp2, DOWN, buff=0.08).align_to(mp2, RIGHT)
@@ -501,7 +504,11 @@ class Andalus(LectureScene):
         t1150 = _shapely_to_vmob(territory(1150), fill_color=ANDALUS, fill_opacity=0.8, stroke_color="#145A32", stroke_width=2)
         tgr = _shapely_to_vmob(territory("granada"), fill_color=ANDALUS, fill_opacity=0.85, stroke_color="#145A32", stroke_width=2)
         nv = self.T("navas", 28, RED_A, HEAVY).move_to([4.7, 0.4, 0])
-        cf = self.T("cities_fall", 26, WHITE, BOLD).move_to([4.7, -0.5, 0])
+        cf = self.T("cities_fall", 26, WHITE, BOLD).move_to([4.75, -0.5, 0])
+        for m_ in (ta, tf, nv, cf):
+            if m_.width > 4.3:
+                m_.scale_to_fit_width(4.3)
+            m_.move_to([4.75, m_.get_center()[1], 0])
         cords = VGroup(self.label_city("cordoba", "cordoba", LEFT), self.label_city("seville", "seville", LEFT))
         with self.say("n13") as t:
             self.sfx("gallop", -10)
@@ -514,21 +521,22 @@ class Andalus(LectureScene):
 
         # ---- 6. Granada & the Alhambra --------------------------------------------------------------------------------------
         self.mark("calm")
-        tiles = star_tiles(5, 9, 1.0).set_opacity(0.35).move_to(UP * 0.3)
+        tiles = star_tiles(4, 13, 1.1).set_stroke(GOLD, 2, opacity=0.3).move_to(UP * 1.2)
         hill = Polygon([-7.2, -2.6, 0], [-4, -1.2, 0], [0, -0.7, 0], [4, -1.0, 0], [7.2, -2.2, 0], [7.2, -3.4, 0], [-7.2, -3.4, 0], fill_color="#3E4A3D", fill_opacity=1, stroke_width=0)
         walls = VGroup(Rectangle(width=7.0, height=1.0, fill_color="#B9770E", fill_opacity=1, stroke_width=0).move_to([0, -0.3, 0]),
                        *[Rectangle(width=w, height=h, fill_color="#A04000", fill_opacity=1, stroke_width=0).move_to([x, -0.8 + h / 2, 0])
                          for x, w, h in ((-3.2, 0.9, 2.2), (-1.0, 1.1, 2.8), (1.6, 0.8, 1.9), (3.2, 0.9, 2.3))])
         crenels = VGroup(*[Square(0.18, fill_color="#B9770E", fill_opacity=1, stroke_width=0).move_to([x, 0.29, 0]) for x in np.arange(-3.4, 3.5, 0.4)])
-        nas = self.T("nasrid", 30, GOLD, HEAVY).move_to(UP * 2.7)
+        nas = self.T("nasrid", 30, GOLD, HEAVY).move_to(UP * 2.5 + RIGHT * 1.0)
         motto = MarkupText("ولا غالب إلا الله", font="Tajawal", font_size=56, color=GOLD, weight=HEAVY).move_to(DOWN * 1.9)
         motto_tr = self.T("motto_tr", 24, CREAM, NORMAL).next_to(motto, DOWN, buff=0.1)
         with self.say("n14") as t:
             self.clear_all()
             self.set_ch(5)
-            self.play(FadeIn(hill), FadeIn(walls, shift=UP * 0.3), FadeIn(crenels), FadeIn(nas), run_time=1.2)
+            self.add(tiles)
+            self.play(LaggedStart(*[Create(tl_) for tl_ in tiles], lag_ratio=0.02), FadeIn(nas), run_time=rt(t.duration * 0.35))
             self.sfx("sparkle", -10)
-            self.play(LaggedStart(*[Create(tl_) for tl_ in tiles], lag_ratio=0.02), run_time=rt(t.duration * 0.45))
+            self.play(FadeIn(hill), FadeIn(walls, shift=UP * 0.3), FadeIn(crenels), run_time=1.2)
             self.play(Write(motto), run_time=1.2)
             if not S["rtl"]:
                 self.play(FadeIn(motto_tr), run_time=0.6)
@@ -537,7 +545,7 @@ class Andalus(LectureScene):
         self.mark("sad")
         fireglow = VGroup(*[Circle(r, fill_color="#E67E22", fill_opacity=0.12, stroke_width=0) for r in (2.5, 1.8, 1.1)]).move_to([0, -0.6, 0])
         tents = VGroup(*[Polygon([x - 0.45, -2.3, 0], [x + 0.45, -2.3, 0], [x, -1.6, 0], fill_color=CREAM, fill_opacity=0.9, stroke_width=0) for x in (-5.5, -4.4, 4.4, 5.5)])
-        sg = self.T("siege", 30, RED_A, HEAVY).move_to([-4.6, 2.6, 0])
+        sg = self.T("siege", 30, RED_A, HEAVY).move_to([3.6, 2.5, 0])
         king = figure(GOLD, 1.5).move_to([-2.2, -1.7, 0])
         queen = VGroup(figure(CREAM, 1.5).move_to([2.0, -1.7, 0]), figure(CREAM, 1.5).move_to([3.0, -1.7, 0]))
         k_ = key_icon().scale(0.8).next_to(king, RIGHT, buff=0.1).shift(UP * 0.3)
@@ -559,7 +567,7 @@ class Andalus(LectureScene):
         city_far = VGroup(*[Rectangle(width=0.25, height=h, fill_color="#1B1B1B", fill_opacity=1, stroke_width=0).move_to([4.6 + 0.3 * i, -1.0 + h / 2, 0])
                             for i, h in enumerate((0.5, 0.8, 0.4, 0.9, 0.6))])
         rider2 = figure(BLACK, 0.7).move_to([-1.0, -1.25, 0])
-        sigh = self.T("sigh", 34, WHITE, HEAVY).move_to(UP * 2.8)
+        sigh = self.T("sigh", 34, WHITE, HEAVY).move_to(UP * 2.5 + RIGHT * 1.0)
         with self.say("n16") as t:
             self.clear_all()
             self.sfx("wind", -8)
