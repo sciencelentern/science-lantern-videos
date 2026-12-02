@@ -76,6 +76,7 @@ the animation automatically lasts as long as each spoken sentence.
 |---|---|---|
 | `scenes/birthday_paradox.py` | `videos/2026-12-07_birthday-paradox_EN.mp4` (56 s) | Kokoro `af_heart` |
 | `scenes/what_if_moon.py`: *What If…?* ep. 1 | `videos/2026-12-08_what-if-moon-disappeared_EN.mp4` (58 s) | narrator `af_heart`, Lantern `am_puck` |
+| `scenes/what_if_moon.py` → `WhatIfMoonAR` | `videos/2026-12-08_what-if-moon-disappeared_AR.mp4` (66 s) | Edge `ar-SA-ZariyahNeural`, Lantern `ar-EG-ShakirNeural` (pitched up) |
 
 Rebuild:
 ```bash
@@ -86,6 +87,19 @@ python ../tools/finish_video.py ../../videos/2026-12-07_birthday-paradox_EN.mp4 
   --srt  media/videos/birthday_paradox/1920p30/BirthdayParadox.srt
 ```
 manim-voiceover writes the `.srt` itself from each block's `subcaption=`.
+
+## Arabic versions
+
+- Put every on-screen word and narration line in a strings file (see
+  `scenes/what_if_moon_strings.py`) and subclass the scene with `LANG = "ar"`
+  and Arabic voices. The animation is shared, so both languages stay in sync.
+- Voices: `tools/edge_service.py` (free Microsoft neural voices, 30+ Arabic
+  voices and dialects; needs `speech.platform.bing.com`). Kokoro has no Arabic;
+  ElevenLabs `eleven_multilingual_v2` is the paid alternative.
+- Fonts: `sudo apt-get install fonts-noto-core` gives Noto Sans Arabic / Noto Kufi Arabic.
+  Burn captions with `--font .../NotoSansArabic-Bold.ttf --caption-size 0.066`.
+- Mixed text like "الميل: 23°" can render as "°23": build label and number as
+  separate `Text` objects and place them right-to-left (see `tilt_label()`).
 
 ## The Lantern mascot
 

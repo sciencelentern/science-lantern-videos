@@ -40,7 +40,9 @@ def main():
     ap.add_argument("--sfx", nargs="*", default=[], help="file.wav@seconds")
     ap.add_argument("--srt")
     ap.add_argument("--font", default=FONT)
-    ap.add_argument("--caption-y", type=float, default=0.86, help="caption height, 0=top 1=bottom")
+    ap.add_argument("--caption-bottom", type=float, default=0.955,
+                    help="where the caption's bottom edge sits (0=top, 1=bottom); multi-line captions grow upward")
+    ap.add_argument("--caption-size", type=float, default=0.075, help="font size as a fraction of video width")
     a = ap.parse_args()
 
     video = concatenate_videoclips([VideoFileClip(c) for c in a.clips], method="compose")
@@ -61,11 +63,11 @@ def main():
     layers = [video]
     if a.srt:
         for start, end, text in parse_srt(a.srt):
-            layers.append(
-                TextClip(font=a.font, text=text, font_size=int(W * 0.075), color="white",
-                         stroke_color="black", stroke_width=6, method="caption",
-                         size=(int(W * 0.9), None), text_align="center", margin=(10, 30))
-                .with_start(start).with_end(end).with_position(("center", int(H * a.caption_y))))
+            clip = TextClip(font=a.font, text=text, font_size=int(W * a.caption_size), color="white",
+                            stroke_color="black", stroke_width=6, method="caption",
+                            size=(int(W * 0.9), None), text_align="center", margin=(20, 60), interline=12)
+            y = int(H * a.caption_bottom) - clip.h
+            layers.append(clip.with_start(start).with_end(end).with_position(("center", y)))
 
     final = CompositeVideoClip(layers, size=(W, H))
     if audio:
