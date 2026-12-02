@@ -259,7 +259,7 @@ def solid_solution(kind="interstitial", a=0.62, cols=9, rows=6, seed=2, center=O
     host_dots = VGroup(*[Circle(0.24, fill_color=FE, fill_opacity=1, stroke_color=WHITE, stroke_width=1,
                                 stroke_opacity=0.4).move_to(p) for p in moved])
     if kind == "interstitial":
-        sol = VGroup(*[Circle(0.11, fill_color=C_ATOM, fill_opacity=1, stroke_color=WHITE, stroke_width=1.5).move_to(s)
+        sol = VGroup(*[Circle(0.12, fill_color=C_ATOM, fill_opacity=1, stroke_color="#FFC94D", stroke_width=3.5).move_to(s)
                        for s in solutes])
     else:
         sol = VGroup(*[Circle(0.3, fill_color=CR_ATOM, fill_opacity=1, stroke_color=WHITE, stroke_width=1.5).move_to(s)
