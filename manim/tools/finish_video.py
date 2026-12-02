@@ -43,7 +43,29 @@ def main():
     ap.add_argument("--caption-bottom", type=float, default=0.955,
                     help="where the caption's bottom edge sits (0=top, 1=bottom); multi-line captions grow upward")
     ap.add_argument("--caption-size", type=float, default=0.075, help="font size as a fraction of video width")
+    ap.add_argument("--fast", action="store_true",
+                    help="burn captions with ffmpeg/libass (much faster; single clip + --srt only, no music/sfx)")
+    ap.add_argument("--font-name", default="Inter", help="font family for --fast mode")
     a = ap.parse_args()
+
+    if a.fast:
+        import subprocess
+        if len(a.clips) != 1 or a.music or a.sfx or a.voice or not a.srt:
+            raise SystemExit("--fast supports exactly one clip with --srt (no --voice/--music/--sfx)")
+        probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height",
+                                "-of", "csv=p=0", a.clips[0]], capture_output=True, text=True, check=True)
+        H = int(probe.stdout.strip())
+        # libass sizes are relative to a 288-px-high script; scale to the requested fraction of video width
+        W = H * 16 // 9 if H < 1500 else H * 9 // 16
+        fs = round(a.caption_size * W * 288 / H / 1.0)
+        mv = round((1 - a.caption_bottom) * 288)
+        style = (f"FontName={a.font_name},FontSize={fs},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
+                 f"BorderStyle=1,Outline=2.2,Shadow=0,Alignment=2,MarginV={mv}")
+        srt = a.srt.replace("\\", "/").replace(":", "\\:")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.clips[0], "-vf", f"subtitles={srt}:force_style='{style}'",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "192k", a.output], check=True)
+        print("wrote", a.output)
+        return
 
     video = concatenate_videoclips([VideoFileClip(c) for c in a.clips], method="compose")
     W, H = video.size

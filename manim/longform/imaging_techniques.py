@@ -97,7 +97,7 @@ def chapter(num, name):
     row = VGroup(n, t).arrange(RIGHT, buff=0.25)
     bg = RoundedRectangle(width=row.width + 0.5, height=row.height + 0.3, corner_radius=0.18,
                           fill_color="#1A1F29", fill_opacity=0.9, stroke_color=GOLD_, stroke_width=2)
-    return VGroup(bg, row.move_to(bg)).to_corner(UL, buff=0.35)
+    return VGroup(bg, row.move_to(bg)).to_corner(UR, buff=0.3)
 
 
 def coil(w=0.9, h=0.5):
@@ -368,8 +368,8 @@ class ImagingTechniques(VoiceoverScene):
         # signals by depth
         se_band = Rectangle(width=3.6, height=0.12, fill_color=SE_C, fill_opacity=0.9, stroke_width=0).move_to([0, sy - 0.06, 0])
         zone_lbls = VGroup(
-            label("secondary electrons: top few nm", 26, SE_C, BOLD).move_to([-3.4, 3.3, 0]),
-            label("backscattered electrons: deeper", 26, BSE_C, BOLD).move_to([3.4, 3.3, 0]),
+            label("secondary electrons: top few nm", 26, SE_C, BOLD).move_to([-3.6, 2.6, 0]),
+            label("backscattered electrons: deeper", 26, BSE_C, BOLD).move_to([3.6, 2.6, 0]),
             label("X-rays: whole volume", 26, XR_C, BOLD).move_to([-3.6, sy - 2.0, 0]),
         )
         se_arrows = VGroup(*[CurvedArrow([x, sy, 0], [x * 2.2, sy + 1.1, 0], color=SE_C, stroke_width=4) for x in (-0.4, 0.4)])
@@ -532,7 +532,7 @@ class ImagingTechniques(VoiceoverScene):
         e_beam = Line(pivot + UP * 3.6, pivot, stroke_color=BEAM, stroke_width=6)
         screen = Line(pivot + RIGHT * 2.6 + UP * 1.6, pivot + RIGHT * 2.6 + DOWN * 1.0, stroke_color="#1ABC9C", stroke_width=10)
         cone = Polygon(pivot, pivot + RIGHT * 2.6 + UP * 1.4, pivot + RIGHT * 2.6 + DOWN * 0.8, fill_color=BSE_C, fill_opacity=0.25, stroke_width=0)
-        tilt_l = label("sample tilted 70°", 24, WHITE).next_to(pivot, DOWN, buff=0.9).shift(LEFT * 0.4)
+        tilt_l = label("sample tilted 70°", 24, WHITE).next_to(pivot, LEFT, buff=1.0).shift(DOWN * 0.9)
         scr_l = label("phosphor screen", 24, "#1ABC9C").next_to(screen, UP, buff=0.12)
         disc_c = RIGHT * 3.6 + UP * 0.4
         disc = Circle(2.1, fill_color="#0B3D2E", fill_opacity=1, stroke_color="#1ABC9C", stroke_width=4).move_to(disc_c)
@@ -656,7 +656,7 @@ class ImagingTechniques(VoiceoverScene):
         rays_b = always_redraw(bragg_rays)
         dbrace = BraceBetweenPoints([-5.6, plane_y[1], 0], [-5.6, plane_y[0], 0], direction=LEFT, color=WHITE)
         d_lab = MathTex("d", font_size=42).next_to(dbrace, LEFT, buff=0.1)
-        bragg = MathTex(r"n\lambda", "=", r"2d\sin\theta", font_size=66).move_to(UP * 3.0 + RIGHT * 2.6)
+        bragg = MathTex(r"n\lambda", "=", r"2d\sin\theta", font_size=66).move_to(UP * 2.55 + RIGHT * 2.6)
         bragg[2].set_color(GOLD_)
         extra_l = label("extra path = 2d sin θ", 26, GOLD_, BOLD).move_to(DOWN * 2.45 + RIGHT * 2.6)
         with self.say("bragg") as t:
@@ -678,9 +678,9 @@ class ImagingTechniques(VoiceoverScene):
         prof_ = lambda peaks: (lambda x: 2 + sum(h * np.exp(-((x - p) / 0.35) ** 2) for p, h, _ in peaks))
         tw = ValueTracker(30)
         fer_m = always_redraw(lambda: ax_x.plot(prof_(fer), x_range=[30, max(30.1, tw.get_value()), 0.05], color=GOLD_, stroke_width=4))
-        fer_l = VGroup(*[label(hk, 20, GOLD_).next_to(ax_x.c2p(p, h + 2), UP, buff=0.06) for p, h, hk in fer])
+        fer_l = VGroup(*[label(hk, 20, GOLD_).next_to(ax_x.c2p(p, h + 2), UP, buff=0.06).shift(RIGHT * (0.32 if p < 45 else 0)) for p, h, hk in fer])
         aus_m = ax_x.plot(prof_(aus), x_range=[30, 90, 0.05], color="#5DADE2", stroke_width=4)
-        aus_l = VGroup(*[label(hk, 20, "#5DADE2").next_to(ax_x.c2p(p, h + 2), UP, buff=0.06) for p, h, hk in aus])
+        aus_l = VGroup(*[label(hk, 20, "#5DADE2").next_to(ax_x.c2p(p, h + 2), UP, buff=0.06).shift(LEFT * (0.32 if p < 45 else 0)) for p, h, hk in aus])
         key = VGroup(VGroup(Line(ORIGIN, RIGHT * 0.5, stroke_color=GOLD_, stroke_width=5), label("ferrite (BCC)", 24, GOLD_)).arrange(RIGHT, buff=0.15),
                      VGroup(Line(ORIGIN, RIGHT * 0.5, stroke_color="#5DADE2", stroke_width=5), label("austenite (FCC)", 24, "#5DADE2")).arrange(RIGHT, buff=0.15)
                      ).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to(RIGHT * 4.6 + UP * 2.6)
