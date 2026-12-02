@@ -487,3 +487,25 @@ class ThumbCleopatra(Portrait):
                       BraceBetweenPoints([0.9, y - 1.3, 0], [3.3, y - 1.3, 0], direction=DOWN, color=GREEN_T))
         gl = VGroup(pop("~2,500 yrs", 38, RED_T, 8, weight=BOLD).next_to(gaps[0], DOWN, buff=0.15), pop("~2,000", 38, GREEN_T, 8, weight=BOLD).next_to(gaps[1], DOWN, buff=0.15))
         return VGroup(line, pyr, crown, moon, yrs, gaps, gl)
+
+
+# ================================================================ AL-ANDALUS (enhanced edition)
+class ThumbAndalusNew(Landscape):
+    TITLE_LINES = [("AL-ANDALUS", GOLD), ("800 YEARS,", WHITE), ("ONE STORY", WHITE)]
+    ARABIC = False
+
+    def construct(self):
+        from andalus import skyline, mezquita
+        city = skyline()
+        self.add(city)
+        arches = mezquita(3, 0.72).move_to(RIGHT * 4.25 + UP * 0.2)
+        self.add(glow(GOLD, 3.2, RIGHT * 4.25 + UP * 0.2, 0.35), arches)
+        lines = VGroup(*[pop(t, 120 if i == 0 else 84, c, 12, arabic=self.ARABIC) for i, (t, c) in enumerate(self.TITLE_LINES)]).arrange(DOWN, aligned_edge=LEFT if not self.ARABIC else RIGHT, buff=0.12)
+        fitw(lines, 6.2)
+        lines.to_edge(LEFT, buff=0.55).shift(UP * 0.6)
+        self.add(lines, fitw(chip("711 – 1492", size=34), 4.0).next_to(lines, DOWN, buff=0.35, aligned_edge=LEFT), brand(0.75).to_corner(DL, buff=0.35))
+
+
+class ThumbAndalusNewAR(ThumbAndalusNew):
+    TITLE_LINES = [("الأندلس", GOLD), ("ثمانمئة عام", WHITE), ("في قصة واحدة", WHITE)]
+    ARABIC = True
