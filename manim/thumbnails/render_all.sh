@@ -26,6 +26,9 @@ ThumbBridgeAR portrait.cfg 2026-12-09_bridge-resonance_AR
 ThumbIbnAlHaytham portrait.cfg golden-age_ibn-al-haytham_EN
 ThumbAlKhwarizmi portrait.cfg golden-age_al-khwarizmi_EN
 ThumbAlBiruni portrait.cfg golden-age_al-biruni_EN
+ThumbIbnAlHaythamAR portrait.cfg golden-age_ibn-al-haytham_AR
+ThumbAlKhwarizmiAR portrait.cfg golden-age_al-khwarizmi_AR
+ThumbAlBiruniAR portrait.cfg golden-age_al-biruni_AR
 ThumbMicrowaveAR portrait.cfg 2026-11-29_how-does-a-microwave-work_AR
 ThumbPenicillinAR portrait.cfg 2026-11-29_penicillin-story_AR
 ThumbPenicillinEN portrait.cfg 2026-11-29_penicillin-story_EN

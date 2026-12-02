@@ -509,3 +509,26 @@ class ThumbAndalusNew(Landscape):
 class ThumbAndalusNewAR(ThumbAndalusNew):
     TITLE_LINES = [("الأندلس", GOLD), ("ثمانمئة عام", WHITE), ("في قصة واحدة", WHITE)]
     ARABIC = True
+
+
+class ThumbIbnAlHaythamAR(ThumbIbnAlHaytham):
+    TITLE = [("كيف", WHITE), ("نرى؟", GOLD)]
+    SUB = "رائد علم البصريات"
+    ARABIC = True
+
+
+class ThumbAlKhwarizmiAR(ThumbAlKhwarizmi):
+    TITLE = [("الجبر", WHITE), ("والخوارزميات", GOLD)]
+    SUB = "عالم من بغداد"
+    ARABIC = True
+
+
+class ThumbAlBiruniAR(ThumbAlBiruni):
+    TITLE = [("قاس الأرض", WHITE), ("من جبل واحد", GOLD)]
+    SUB = "خطأ أقل من واحد بالمئة"
+    ARABIC = True
+
+    def visual(self):
+        g = super().visual()
+        g[4].become(pop("6,340 km", 84, WHITE).move_to(g[4]))
+        return g
