@@ -60,7 +60,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("marks"); ap.add_argument("audio_dir"); ap.add_argument("out")
     ap.add_argument("--prefix", default="music_andalus_")
-    ap.add_argument("--level", type=float, default=0.32, help="music level before ducking")
+    ap.add_argument("--level", type=float, default=0.16, help="music level before ducking")
     a = ap.parse_args()
     total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.video],
                                  capture_output=True, text=True, check=True).stdout)
@@ -68,11 +68,11 @@ def main():
     score = build_score(marks, a.audio_dir, a.prefix, total)
     tmp = Path(a.out).with_suffix(".score.wav")
     write_wav(tmp, score)
-    fc = (f"[0:a]asplit=2[voice][key];[1:a]volume={a.level}[mus];"
-          f"[mus][key]sidechaincompress=threshold=0.025:ratio=7:attack=40:release=700[duck];"
+    fc = (f"[0:a]apad=whole_dur={total:.3f},asplit=2[voice][key];[1:a]volume={a.level}[mus];"
+          f"[mus][key]sidechaincompress=threshold=0.015:ratio=12:attack=30:release=800[duck];"
           f"[voice][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-i", str(tmp), "-filter_complex", fc,
-                    "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", a.out], check=True)
+                    "-map", "0:v", "-map", "[aout]", "-t", f"{total:.3f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", a.out], check=True)
     tmp.unlink()
     print("wrote", a.out)
 

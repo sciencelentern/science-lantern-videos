@@ -263,7 +263,9 @@ class Andalus(LectureScene):
         gib = VGroup(self.T("gib", 34, GOLD, HEAVY), Text("→", font_size=34, color=GOLD), Text("Gibraltar", font_size=34, weight=HEAVY, color=WHITE)).arrange(RIGHT, buff=0.25)
         if S["rtl"]:
             gib = VGroup(self.T("gib", 38, GOLD, HEAVY), Text("Gibraltar", font_size=30, weight=BOLD, color=GREY_A)).arrange(DOWN, buff=0.15)
-        gib.move_to([4.6, 1.2, 0])
+        if gib.width > 4.2:
+            gib.scale_to_fit_width(4.2)
+        gib.move_to([4.7, 1.2, 0])
         tariq = self.T("tariq", 30, WHITE, HEAVY).move_to([4.6, 2.3, 0])
         with self.say("n1") as t:
             self.clear_all()
