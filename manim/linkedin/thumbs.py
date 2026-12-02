@@ -6,6 +6,7 @@
 Same series look on every cover: brand row, big title (2-3 words), one hook line,
 one bold visual, and a 'part n of 7' tracker at the bottom.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -69,6 +70,12 @@ class Thumb(Scene):
         bg = Rectangle(width=9.2, height=band.height + 0.5, fill_color=BLACK, fill_opacity=0.6, stroke_width=0)
         tracker = VGroup(bg, band.move_to(bg)).to_edge(DOWN, buff=0)
         self.add(tracker)
+        if os.environ.get("LI_SWIPE"):          # PDF carousel cover
+            t = Text("Swipe", font="Inter", font_size=30, weight=HEAVY, color=BLACK)
+            ar = Arrow(LEFT * 0.3, RIGHT * 0.3, buff=0, color=BLACK, stroke_width=8, max_tip_length_to_length_ratio=0.45)
+            row = VGroup(t, ar).arrange(RIGHT, buff=0.15)
+            bg2 = RoundedRectangle(width=row.width + 0.5, height=row.height + 0.3, corner_radius=0.25, fill_color=GOLD, fill_opacity=1, stroke_width=0)
+            self.add(VGroup(bg2, row.move_to(bg2)).next_to(tracker, UP, buff=0.2).to_edge(RIGHT, buff=0.3))
 
 
 # ------------------------------------------------------------------------------------------------------
