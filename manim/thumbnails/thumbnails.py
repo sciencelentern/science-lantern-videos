@@ -1,0 +1,489 @@
+"""Thumbnails for every Science Lantern video.
+
+Long videos (1280x720):   manim -s --config_file landscape.cfg thumbnails.py <Scene>
+Shorts covers (1080x1920): manim -s --config_file portrait.cfg  thumbnails.py <Scene>
+render_all.sh renders everything into ../../thumbnails/.
+
+Rules of thumb used here: 2-4 big words, one clear visual, high contrast, gold accent,
+small logo, no tiny text.
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+sys.path.insert(0, str(HERE.parent / "longform"))
+sys.path.insert(0, str(HERE.parent / "scenes"))
+
+from manim import *
+from branding import logo_mark, GOLD, NAVY
+from materials_draw import micrograph, dislocation_lattice
+from lantern_mascot import Lantern
+from flat_earth import globe, flat_disk, ship
+from quantum_computers import bloch
+
+FR = HERE / "frames"
+RED_T = "#FF4D4D"
+GREEN_T = "#2ECC71"
+BLUE_T = "#5DADE2"
+
+
+# ---------------------------------------------------------------- helpers
+def pop(text, size, color=WHITE, stroke=14, arabic=False, weight=HEAVY):
+    text = text.replace("&", "&amp;")
+    t = MarkupText(text, font="Tajawal" if arabic else "Inter", font_size=size, color=color, weight=weight)
+    t.set_stroke(BLACK, stroke, background=True)
+    return t
+
+
+def fitw(m, w):
+    return m.scale_to_fit_width(w) if m.width > w else m
+
+
+def brand(h=0.9):
+    m = logo_mark(h)
+    t = MarkupText('<span letter_spacing="1800">THE SCIENCE LANTERN</span>', font="Inter", weight=HEAVY, font_size=24, color=WHITE)
+    t.scale_to_fit_height(h * 0.22)
+    return VGroup(m, t).arrange(RIGHT, buff=0.2)
+
+
+def glow(color, r=3.0, center=ORIGIN, strength=0.35):
+    return VGroup(*[Circle(r * k, fill_color=color, fill_opacity=strength * (1 - k) ** 1.5 + 0.02, stroke_width=0).move_to(center)
+                    for k in np.linspace(0.15, 1.0, 9)])
+
+
+def image(name, width=None, height=None):
+    im = ImageMobject(str(FR / name))
+    if width:
+        im.scale_to_fit_width(width)
+    if height:
+        im.scale_to_fit_height(height)
+    return im
+
+
+def chip(text, color=GOLD, size=30, arabic=False):
+    t = MarkupText(text.replace("&", "&amp;"), font="Tajawal" if arabic else "Inter", font_size=size, color=BLACK, weight=HEAVY)
+    bg = RoundedRectangle(width=t.width + 0.5, height=t.height + 0.3, corner_radius=0.15, fill_color=color, fill_opacity=1, stroke_width=0)
+    return VGroup(bg, t.move_to(bg))
+
+
+class Portrait(Scene):
+    """9 x 16 frame. TITLE: list of (text, color). Override visual()."""
+    TITLE = []
+    ARABIC = False
+    SUB = None
+    ACCENT = GOLD
+
+    def visual(self):
+        return VGroup()
+
+    def construct(self):
+        self.add(glow(self.ACCENT, 7.0, UP * 0.5, 0.25))
+        vis = self.visual()
+        self.add(vis)
+        lines = VGroup(*[pop(t, 120 if len(t) <= 8 else 96, c, arabic=self.ARABIC) for t, c in self.TITLE]).arrange(DOWN, buff=0.15)
+        fitw(lines, 8.4)
+        lines.move_to(UP * 5.6)
+        if lines.get_top()[1] > 7.4:
+            lines.shift(DOWN * (lines.get_top()[1] - 7.4))
+        self.add(lines)
+        if self.SUB:
+            sub = fitw(pop(self.SUB, 56, GOLD, 10, arabic=self.ARABIC, weight=BOLD), 8.2).move_to(DOWN * 5.3)
+            self.add(sub)
+        self.add(brand(1.0).move_to(DOWN * 7.1))
+
+
+class Landscape(Scene):
+    """16:9 frame (14.22 x 8). Title on the left, visual on the right."""
+    TITLE = []
+    SUB = None
+    ACCENT = GOLD
+
+    def visual(self):
+        return VGroup()
+
+    def construct(self):
+        self.add(glow(self.ACCENT, 5.5, RIGHT * 3.2, 0.3))
+        self.add(self.visual())
+        lines = VGroup(*[pop(t, 110 if len(t) <= 9 else 92, c, 12) for t, c in self.TITLE]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        fitw(lines, 7.2)
+        lines.to_edge(LEFT, buff=0.55).shift(UP * 0.5)
+        self.add(lines)
+        if self.SUB:
+            self.add(fitw(chip(self.SUB, size=30), 7.0).next_to(lines, DOWN, buff=0.35, aligned_edge=LEFT))
+        self.add(brand(0.75).to_corner(DL, buff=0.35))
+
+
+# ================================================================ LONG VIDEOS (this session)
+class ThumbAlloy(Landscape):
+    TITLE = [("INSIDE", WHITE), ("STEEL", GOLD)]
+    SUB = "from centimeters to atoms"
+
+    def visual(self):
+        mg = micrograph(width=6.6, height=5.6, n=30, seed=8, pearlite_frac=0.35, spacing=0.06, center=RIGHT * 3.6)
+        lens_c = RIGHT * 4.2 + DOWN * 0.4
+        lat = dislocation_lattice(0.0, a=0.24, cols=17, rows=17, radius=0.085, center=lens_c, highlight=GOLD)
+        inside = VGroup(*[d for d in lat if np.linalg.norm(d.get_center() - lens_c) < 1.75])
+        disc = Circle(1.95, fill_color=NAVY, fill_opacity=1, stroke_color=GOLD, stroke_width=12).move_to(lens_c)
+        handle = Line(lens_c + DL * 1.38, lens_c + DL * 2.6, stroke_color=GOLD, stroke_width=26)
+        return VGroup(mg, handle, disc, inside)
+
+
+class ThumbImaging(Landscape):
+    TITLE = [("HOW WE SEE", WHITE), ("INSIDE", WHITE), ("METALS", GOLD)]
+    SUB = "SEM · EDS · EBSD · XRD"
+    ACCENT = BLUE_T
+
+    def visual(self):
+        c = RIGHT * 3.4 + DOWN * 0.2
+        sample = Rectangle(width=6.0, height=2.0, fill_color="#34495E", fill_opacity=1, stroke_width=0).move_to(c + DOWN * 1.6)
+        beam = Polygon(c + UP * 3.9 + LEFT * 0.5, c + UP * 3.9 + RIGHT * 0.5, c + DOWN * 0.6, fill_color=BLUE_T, fill_opacity=0.7, stroke_width=0)
+        rng = np.random.default_rng(7)
+        trajs = VGroup()
+        for _ in range(40):
+            p = c + DOWN * 0.6
+            pts = [p.copy()]
+            a = -PI / 2
+            for k in range(22):
+                a += rng.normal(0, 0.6)
+                p = p + 0.13 * np.array([np.cos(a), np.sin(a), 0])
+                if p[1] > c[1] - 0.6:
+                    break
+                pts.append(p.copy())
+            if len(pts) > 2:
+                trajs.add(VMobject(stroke_color=GOLD, stroke_width=2.5, stroke_opacity=0.85).set_points_as_corners(pts))
+        halo = glow(GOLD, 1.6, c + DOWN * 1.4, 0.5)
+        col = VGroup(*[Rectangle(width=0.7, height=0.4, fill_color="#B9770E", fill_opacity=1, stroke_width=0).move_to(c + UP * y + RIGHT * x)
+                       for y in (2.6, 1.6) for x in (-0.75, 0.75)])
+        return VGroup(sample, halo, trajs, beam, col)
+
+
+class ThumbElectricity(Landscape):
+    TITLE = [("ELECTRICITY", GOLD), ("FROM", WHITE), ("SCRATCH", WHITE)]
+    SUB = "charge · current · resistance · capacitance"
+
+    def visual(self):
+        bolt = VMobject(fill_color=GOLD, fill_opacity=1, stroke_color=WHITE, stroke_width=6).set_points_as_corners(
+            [[0.4, 2.9, 0], [-1.3, -0.2, 0], [0.1, -0.2, 0], [-0.6, -3.0, 0], [1.5, 0.7, 0], [0.1, 0.7, 0], [0.4, 2.9, 0]]).move_to(RIGHT * 3.6)
+        g = glow(GOLD, 3.2, RIGHT * 3.6, 0.45)
+        vir = MathTex("V = IR", font_size=90, color=WHITE).set_stroke(BLACK, 10, background=True).move_to(RIGHT * 4.9 + DOWN * 2.7)
+        charges = VGroup(*[VGroup(Circle(0.32, fill_color=c, fill_opacity=1, stroke_color=WHITE, stroke_width=3), MathTex(s, font_size=44).set_color(WHITE))
+                           for c, s in (("#E74C3C", "+"), ("#3498DB", "-"))])
+        for ch in charges:
+            ch[1].move_to(ch[0])
+        charges[0].move_to(RIGHT * 1.4 + UP * 2.4); charges[1].move_to(RIGHT * 5.9 + UP * 2.2)
+        return VGroup(g, bolt, vir, charges)
+
+
+class ThumbFlatEarth(Landscape):
+    TITLE = [("IS THE", WHITE), ("EARTH", WHITE), ("FLAT?", RED_T)]
+    SUB = "the evidence + 4 myths"
+    ACCENT = BLUE_T
+
+    def visual(self):
+        disk = flat_disk(4.6, 1.5).move_to(RIGHT * 1.9 + UP * 1.4)
+        xmark = VGroup(Line(UL, DR), Line(UR, DL)).set_stroke(RED_T, 18).scale(0.9).move_to(disk)
+        g = globe(2.0).move_to(RIGHT * 4.6 + DOWN * 1.2)
+        check = VMobject(stroke_color=GREEN_T, stroke_width=20).set_points_as_corners([[-0.5, 0, 0], [-0.1, -0.45, 0], [0.7, 0.55, 0]]).move_to(g.get_corner(UR) + LEFT * 0.4 + DOWN * 0.2)
+        return VGroup(disk, xmark, glow(BLUE_T, 2.6, g.get_center(), 0.35), g, check)
+
+
+class ThumbQuantumPhysics(Landscape):
+    TITLE = [("QUANTUM", BLUE_T), ("PHYSICS,", WHITE), ("SIMPLY", GOLD)]
+    SUB = "5 ideas, no equations needed"
+    ACCENT = BLUE_T
+
+    def visual(self):
+        c = RIGHT * 3.6
+        stripes = VGroup()
+        for k in range(-6, 7):
+            inten = np.cos(k * 0.55) ** 2 * np.exp(-(k / 4.5) ** 2)
+            stripes.add(Rectangle(width=0.28, height=6.0, fill_color=BLUE_T, fill_opacity=0.15 + 0.85 * inten, stroke_width=0).move_to(c + RIGHT * k * 0.42))
+        rng = np.random.default_rng(1)
+        dots = VGroup(*[Dot(c + np.array([rng.normal(0, 1.6), rng.uniform(-2.8, 2.8), 0]), radius=0.04, color=WHITE) for _ in range(160)])
+        wave = FunctionGraph(lambda x: 0.6 * np.sin(4 * x) * np.exp(-(x / 2.2) ** 2), x_range=[-3.2, 3.2], color=GOLD, stroke_width=10).move_to(c)
+        return VGroup(glow(BLUE_T, 3.5, c, 0.3), stripes, dots, wave)
+
+
+class ThumbQuantumComputers(Landscape):
+    TITLE = [("QUANTUM", BLUE_T), ("COMPUTERS,", WHITE), ("SIMPLY", GOLD)]
+    SUB = "bits vs qubits, myths busted"
+    ACCENT = "#8E44AD"
+
+    def visual(self):
+        b = bloch(RIGHT * 3.8 + DOWN * 0.1, 2.6, 1.0, 0.8)
+        b[2].set_stroke(width=16)
+        for k in (3, 4):
+            b[k].scale(1.6)
+        return VGroup(glow(GOLD, 2.6, RIGHT * 3.8, 0.35), b)
+
+
+class ThumbAlAndalus(Landscape):
+    TITLE = [("AL-ANDALUS", GOLD), ("711 – 1492", WHITE)]
+    SUB = "the full story"
+    ACCENT = "#C0392B"
+
+    def visual(self):
+        im = image("andalus_crop.png", height=7.4).move_to(RIGHT * 3.7)
+        border = Rectangle(width=im.width, height=im.height, stroke_color=GOLD, stroke_width=8).move_to(im)
+        return Group(im, border)
+
+    def construct(self):
+        self.add(glow(self.ACCENT, 5.5, RIGHT * 3.2, 0.3))
+        self.add(self.visual())
+        lines = VGroup(*[pop(t, 110, c, 12) for t, c in self.TITLE]).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+        fitw(lines, 6.4).to_edge(LEFT, buff=0.55).shift(UP * 0.5)
+        self.add(lines, fitw(chip(self.SUB), 6.0).next_to(lines, DOWN, buff=0.35, aligned_edge=LEFT), brand(0.75).to_corner(DL, buff=0.35))
+
+
+# ================================================================ SHORTS (this session)
+class ThumbBirthday(Portrait):
+    TITLE = [("23 PEOPLE", WHITE), ("50% CHANCE", GOLD)]
+    SUB = "of a shared birthday"
+
+    def visual(self):
+        people = VGroup()
+        for i in range(23):
+            col = GOLD if i in (6, 16) else "#5DADE2"
+            people.add(VGroup(Circle(0.24, fill_color=col, fill_opacity=1, stroke_width=0),
+                              Arc(radius=0.4, start_angle=0, angle=PI, fill_color=col, fill_opacity=1, stroke_width=0).shift(DOWN * 0.48)))
+        people.arrange_in_grid(rows=5, cols=5, buff=(0.55, 0.55)).move_to(DOWN * 0.2)
+        link = ArcBetweenPoints(people[6].get_top(), people[16].get_top(), angle=-PI / 2.5, color=GOLD, stroke_width=10)
+        return VGroup(people, link)
+
+
+class ThumbWhatIfMoon(Portrait):
+    TITLE = [("WHAT IF THE", WHITE), ("MOON", GOLD), ("VANISHED?", WHITE)]
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        moon = VGroup(Circle(2.3, fill_color="#D5D8DC", fill_opacity=1, stroke_width=0),
+                      *[Circle(r, fill_color="#B2BABB", fill_opacity=1, stroke_width=0).move_to(p) for r, p in ((0.45, [-0.7, 0.6, 0]), (0.3, [0.9, -0.3, 0]), (0.25, [-0.2, -1.2, 0]))]).move_to(UP * 0.8)
+        fade = VGroup(*[Square(0.35, fill_color=NAVY, fill_opacity=1, stroke_width=0).move_to(moon.get_center() + np.array([x, y, 0]))
+                        for x in np.arange(0.4, 2.6, 0.35) for y in np.arange(-2.4, 2.5, 0.35) if np.random.default_rng(int((x + 3) * 100 + y * 10)).random() < (x - 0.2) / 2.2])
+        lan = Lantern(height=3.6).move_to(DOWN * 3.0 + RIGHT * 2.2)
+        lan.eyes.become(lan._eyes("wide")); lan.mouth.become(lan._mouth("o"))
+        return VGroup(glow(WHITE, 3.0, moon.get_center(), 0.2), moon, fade, lan)
+
+
+class ThumbWhatIfMoonAR(ThumbWhatIfMoon):
+    TITLE = [("ماذا لو", WHITE), ("اختفى القمر؟", GOLD)]
+    ARABIC = True
+
+
+def broken_bridge():
+    D = 0.0
+    towers = VGroup(*[Rectangle(width=0.3, height=4.0, fill_color="#5D6D7E", fill_opacity=1, stroke_width=0).move_to([x, D + 0.9, 0]) for x in (-2.3, 2.3)])
+    cable = ParametricFunction(lambda u: np.array([u, D + 0.5 + 2.1 * (u / 2.3) ** 2, 0]), t_range=[-2.3, 2.3], color="#7F8C8D", stroke_width=6)
+    deck_l = Line([-4.0, D, 0], [-0.2, D, 0], stroke_color="#A1887F", stroke_width=16)
+    deck_r = Line([0.1, D - 0.1, 0], [3.6, D - 2.2, 0], stroke_color="#A1887F", stroke_width=16)
+    water = Rectangle(width=9, height=3.5, fill_color="#1B4F72", fill_opacity=0.8, stroke_width=0).move_to([0, D - 3.3, 0])
+    soldiers = VGroup()
+    for i, x in enumerate(np.linspace(-3.6, -0.6, 7)):
+        s = VGroup(Circle(0.11, fill_color=WHITE, fill_opacity=1, stroke_width=0), Line(DOWN * 0.11, DOWN * 0.45, stroke_width=5),
+                   Line(DOWN * 0.45, DOWN * 0.75 + LEFT * 0.12, stroke_width=5), Line(DOWN * 0.45, DOWN * 0.75 + RIGHT * 0.12, stroke_width=5)).move_to([x, D + 0.45, 0])
+        soldiers.add(s)
+    snap = VGroup(*[Line(ORIGIN, 0.6 * np.array([np.cos(a), np.sin(a), 0]), stroke_color=RED_T, stroke_width=8).shift([0, D, 0]) for a in np.linspace(0, TAU, 9)[:-1]])
+    return VGroup(water, towers, cable, deck_l, deck_r, soldiers, snap)
+
+
+class ThumbBridge(Portrait):
+    TITLE = [("SOLDIERS", WHITE), ("BROKE", RED_T), ("THIS BRIDGE", WHITE)]
+    SUB = "the physics of resonance"
+    ACCENT = "#C0392B"
+
+    def visual(self):
+        return broken_bridge().scale(0.95).move_to(DOWN * 0.6)
+
+
+class ThumbBridgeAR(ThumbBridge):
+    TITLE = [("خطوات الجنود", WHITE), ("أسقطت الجسر", RED_T)]
+    SUB = "فيزياء الرنين"
+    ARABIC = True
+
+
+class ThumbIbnAlHaytham(Portrait):
+    TITLE = [("HOW DO", WHITE), ("WE SEE?", GOLD)]
+    SUB = "Ibn al-Haytham · c. 965–1040"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        name = pop("ابن الهيثم", 120, GOLD, arabic=True).move_to(UP * 2.6)
+        room = Rectangle(width=4.4, height=4.0, fill_color="#111318", fill_opacity=1, stroke_color=GREY_B, stroke_width=8).move_to(RIGHT * 1.3 + DOWN * 1.6)
+        hole = room.get_left() + UP * 0.2
+        cb = room.get_left() + LEFT * 2.1 + DOWN * 1.0
+        candle = VGroup(Rectangle(width=0.4, height=1.3, fill_color=WHITE, fill_opacity=1, stroke_width=0).move_to(cb + UP * 0.65),
+                        Ellipse(width=0.3, height=0.6, fill_color="#F5B041", fill_opacity=1, stroke_width=0).move_to(cb + UP * 1.6))
+        wx = room.get_right()[0] - 0.1
+        thr = lambda p: hole + (hole - p) * (wx - hole[0]) / (hole - p)[0]
+        top, bot = cb + UP * 1.85, cb
+        rays = VGroup(Line(top, thr(top), stroke_color=GOLD, stroke_width=6), Line(bot, thr(bot), stroke_color=GOLD, stroke_width=6))
+        img = candle.copy().rotate(PI).scale(abs(thr(top)[1] - thr(bot)[1]) / 1.85).move_to((thr(top) + thr(bot)) / 2 + LEFT * 0.3)
+        return VGroup(name, glow("#F5B041", 1.0, candle[1].get_center(), 0.6), room, candle, rays, img)
+
+
+class ThumbAlKhwarizmi(Portrait):
+    TITLE = [("ALGEBRA &", WHITE), ("ALGORITHMS", GOLD)]
+    SUB = "al-Khwarizmi · Baghdad, c. 820"
+    ACCENT = "#27AE60"
+
+    def visual(self):
+        name = pop("الخوارزمي", 120, GOLD, arabic=True).move_to(UP * 2.6)
+        u = 0.62
+        o = np.array([-2.5, 1.3, 0])
+        X, F = 3 * u, 5 * u
+        sq = Square(X, fill_color=BLUE_T, fill_opacity=0.85, stroke_color=WHITE, stroke_width=4).move_to(o + np.array([X / 2, -X / 2, 0]))
+        r1 = Rectangle(width=F, height=X, fill_color=GREEN_T, fill_opacity=0.75, stroke_color=WHITE, stroke_width=4).move_to(o + np.array([X + F / 2, -X / 2, 0]))
+        r2 = Rectangle(width=X, height=F, fill_color=GREEN_T, fill_opacity=0.75, stroke_color=WHITE, stroke_width=4).move_to(o + np.array([X / 2, -X - F / 2, 0]))
+        cr = Square(F, fill_color=GOLD, fill_opacity=0.9, stroke_color=WHITE, stroke_width=4).move_to(o + np.array([X + F / 2, -X - F / 2, 0]))
+        eq = MathTex("x^2+10x=39", font_size=96).set_stroke(BLACK, 10, background=True).move_to(DOWN * 4.25)
+        return VGroup(name, sq, r1, r2, cr, eq)
+
+
+class ThumbAlBiruni(Portrait):
+    TITLE = [("HE MEASURED", WHITE), ("THE EARTH", GOLD)]
+    SUB = "al-Biruni · from one mountain"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        name = pop("البيروني", 120, GOLD, arabic=True).move_to(UP * 3.0)
+        oc, R = np.array([0, -3.4, 0]), 2.6
+        e = globe(R).move_to(oc)
+        top = oc + UP * (R + 1.5)
+        th = np.arccos(R / (R + 1.5))
+        T = oc + R * np.array([np.sin(th), np.cos(th), 0])
+        mtn = Polygon(oc + R * np.array([-0.2, 0.98, 0]), top, oc + R * np.array([0.2, 0.98, 0]), fill_color="#7E5109", fill_opacity=1, stroke_width=0)
+        sight = Line(top, T + (T - top) * 0.3, stroke_color=GOLD, stroke_width=10)
+        res = pop("≈ 6,340 km", 84, WHITE).move_to(UP * 1.45)
+        return VGroup(name, e, mtn, sight, res)
+
+
+# ================================================================ EARLIER VIDEOS
+class _FramePortrait(Portrait):
+    IMG = None
+    IMG_H = 8.0
+
+    def visual(self):
+        im = image(self.IMG, width=9.0)
+        if im.height > self.IMG_H:
+            im.scale_to_fit_height(self.IMG_H)
+        im.move_to(DOWN * 0.3)
+        return Group(im)
+
+    def construct(self):
+        self.add(glow(self.ACCENT, 7.0, UP * 0.5, 0.25))
+        self.add(self.visual())
+        top_shade = Rectangle(width=9, height=5.2, fill_color=BLACK, fill_opacity=0.55, stroke_width=0).move_to(UP * 5.4)
+        bot_shade = Rectangle(width=9, height=3.6, fill_color=BLACK, fill_opacity=0.55, stroke_width=0).move_to(DOWN * 6.2)
+        self.add(top_shade, bot_shade)
+        lines = VGroup(*[pop(t, 120 if len(t) <= 8 else 96, c, arabic=self.ARABIC) for t, c in self.TITLE]).arrange(DOWN, buff=0.15)
+        fitw(lines, 8.4).move_to(UP * 5.6)
+        if lines.get_top()[1] > 7.4:
+            lines.shift(DOWN * (lines.get_top()[1] - 7.4))
+        self.add(lines)
+        if self.SUB:
+            self.add(fitw(pop(self.SUB, 56, GOLD, 10, arabic=self.ARABIC, weight=BOLD), 8.2).move_to(DOWN * 5.3))
+        self.add(brand(1.0).move_to(DOWN * 7.1))
+
+
+class ThumbMicrowaveAR(_FramePortrait):
+    IMG = "microwave_crop.png"; ARABIC = True
+    TITLE = [("كيف يعمل", WHITE), ("الميكروويف؟", GOLD)]
+
+
+class ThumbPenicillinAR(_FramePortrait):
+    IMG = "penicillin_crop.png"; ARABIC = True
+    TITLE = [("عفنٌ", WHITE), ("أنقذ الملايين", GOLD)]
+    SUB = "قصة البنسلين"
+
+
+class ThumbPenicillinEN(_FramePortrait):
+    IMG = "penicillin_crop.png"
+    TITLE = [("THE MOLD", WHITE), ("THAT SAVED", WHITE), ("MILLIONS", GOLD)]
+    SUB = "the penicillin story"
+
+
+class ThumbAnts(_FramePortrait):
+    IMG = "ants_crop.png"; ARABIC = True
+    TITLE = [("هل يُصدر", WHITE), ("النمل أصواتًا؟", GOLD)]
+
+
+class ThumbThermo(_FramePortrait):
+    IMG = "thermo_crop.png"; ARABIC = True
+    TITLE = [("حرارة الشمس", GOLD), ("مخزّنة في الملح", WHITE)]
+
+
+class ThumbVenus(_FramePortrait):
+    IMG = "venus_crop.png"
+    TITLE = [("A DAY", WHITE), ("LONGER THAN", WHITE), ("A YEAR", GOLD)]
+    SUB = "life on Venus time"
+
+
+class ThumbBanana(_FramePortrait):
+    IMG = "banana_crop.png"
+    TITLE = [("YOUR BANANA", WHITE), ("IS RADIOACTIVE", GOLD)]
+    SUB = "(and that's fine)"
+
+
+class ThumbOctopus(_FramePortrait):
+    IMG = "octopus_crop.png"; ACCENT = "#8E44AD"
+    TITLE = [("3 HEARTS", GOLD), ("BLUE BLOOD", BLUE_T)]
+    SUB = "meet the octopus"
+
+
+class ThumbStainless(_FramePortrait):
+    IMG = "stainless_crop.png"; ARABIC = True; ACCENT = BLUE_T
+    TITLE = [("لماذا لا يصدأ", WHITE), ("الفولاذ المقاوم؟", GOLD)]
+
+
+class ThumbLightning(_FramePortrait):
+    IMG = "lightning_crop.png"; ACCENT = "#F4D03F"
+    TITLE = [("STRUCK BY", WHITE), ("LIGHTNING", GOLD), ("7 TIMES", RED_T)]
+
+
+class ThumbSkyBlueAR(Portrait):
+    TITLE = [("لماذا السماء", WHITE), ("زرقاء؟", BLUE_T)]
+    ARABIC = True
+    ACCENT = BLUE_T
+
+    def visual(self):
+        sky = Rectangle(width=9, height=9, stroke_width=0).set_fill(color=["#1B4F72", "#5DADE2", "#AED6F1"], opacity=1).set_sheen_direction(DOWN).move_to(DOWN * 0.5)
+        sun = VGroup(glow("#F4D03F", 1.8, ORIGIN, 0.6), Circle(0.7, fill_color="#F7DC6F", fill_opacity=1, stroke_width=0)).move_to(UP * 2.4 + LEFT * 2.6)
+        rng = np.random.default_rng(3)
+        scatter = VGroup(*[Arrow(p, p + 0.7 * np.array([np.cos(a), np.sin(a), 0]), buff=0, color="#1F3A93", stroke_width=6, max_tip_length_to_length_ratio=0.35)
+                           for p, a in ((np.array([rng.uniform(-3.5, 3.5), rng.uniform(-3.5, 2.0), 0]), rng.uniform(0, TAU)) for _ in range(16))])
+        mols = VGroup(*[Dot(a.get_start(), radius=0.12, color=WHITE) for a in scatter])
+        return VGroup(sky, sun, scatter, mols)
+
+
+class ThumbHoney(Portrait):
+    TITLE = [("HONEY", GOLD), ("NEVER SPOILS", WHITE)]
+    SUB = "3,000-year-old honey?"
+    ACCENT = "#F39C12"
+
+    def visual(self):
+        pyr = Polygon([-4.0, -2.6, 0], [0.0, 2.2, 0], [4.0, -2.6, 0], fill_color="#7E5109", fill_opacity=0.55, stroke_width=0).shift(LEFT * 1.0)
+        jar = VGroup(RoundedRectangle(width=3.0, height=3.4, corner_radius=0.5, fill_color="#F39C12", fill_opacity=0.95, stroke_color=WHITE, stroke_width=6),
+                     RoundedRectangle(width=3.3, height=0.6, corner_radius=0.15, fill_color="#6E2C00", fill_opacity=1, stroke_width=0).shift(UP * 1.95),
+                     Ellipse(width=0.6, height=1.6, fill_color=WHITE, fill_opacity=0.35, stroke_width=0).shift(LEFT * 0.9 + UP * 0.2)).move_to(RIGHT * 1.6 + DOWN * 1.2)
+        return VGroup(pyr, glow("#F39C12", 2.6, jar.get_center(), 0.4), jar)
+
+
+class ThumbCleopatra(Portrait):
+    TITLE = [("CLEOPATRA", GOLD), ("vs THE MOON", WHITE), ("LANDING", WHITE)]
+    SUB = "closer in time than you think"
+    ACCENT = "#F4D03F"
+
+    def visual(self):
+        y = -0.6
+        line = Line([-4.0, y, 0], [4.0, y, 0], stroke_color=GREY_B, stroke_width=6)
+        pyr = Polygon([-4.0, y + 0.1, 0], [-3.2, y + 1.3, 0], [-2.4, y + 0.1, 0], fill_color="#B7950B", fill_opacity=1, stroke_width=0)
+        crown = VGroup(Polygon([-0.5, 0, 0], [0.5, 0, 0], [0.6, 0.6, 0], [0.25, 0.3, 0], [0, 0.7, 0], [-0.25, 0.3, 0], [-0.6, 0.6, 0],
+                               fill_color=GOLD, fill_opacity=1, stroke_width=0)).move_to([0.9, y + 0.55, 0])
+        moon = Circle(0.6, fill_color="#D5D8DC", fill_opacity=1, stroke_width=0).move_to([3.3, y + 0.75, 0])
+        yrs = VGroup(pop("2560 BC", 40, WHITE, 8, weight=BOLD).next_to(pyr, DOWN, buff=0.3), pop("30 BC", 40, GOLD, 8, weight=BOLD).next_to(crown, DOWN, buff=0.45),
+                     pop("1969", 40, WHITE, 8, weight=BOLD).next_to(moon, DOWN, buff=0.3))
+        gaps = VGroup(BraceBetweenPoints([-3.2, y - 1.3, 0], [0.9, y - 1.3, 0], direction=DOWN, color=RED_T),
+                      BraceBetweenPoints([0.9, y - 1.3, 0], [3.3, y - 1.3, 0], direction=DOWN, color=GREEN_T))
+        gl = VGroup(pop("~2,500 yrs", 38, RED_T, 8, weight=BOLD).next_to(gaps[0], DOWN, buff=0.15), pop("~2,000", 38, GREEN_T, 8, weight=BOLD).next_to(gaps[1], DOWN, buff=0.15))
+        return VGroup(line, pyr, crown, moon, yrs, gaps, gl)
