@@ -637,10 +637,10 @@ class L01Bonding(MetLecture):
         hdr = ["metal", "melting point", "elastic modulus E", "expansion α"]
         rows = [["aluminium (Al)", "660 °C", "70 GPa", "23 ×10⁻⁶ /K"], ["copper (Cu)", "1085 °C", "120 GPa", "17 ×10⁻⁶ /K"],
                 ["iron (Fe)", "1538 °C", "210 GPa", "12 ×10⁻⁶ /K"], ["tungsten (W)", "3422 °C", "410 GPa", "4.5 ×10⁻⁶ /K"]]
-        tbl = self.table(hdr, rows, [3.2, 2.9, 3.2, 2.9], size=28).move_to(UP * 0.3)
-        trends = VGroup(Arrow(UP * 0.9, DOWN * 0.9, buff=0, color=GREEN_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][1].get_x()),
-                        Arrow(UP * 0.9, DOWN * 0.9, buff=0, color=GREEN_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][2].get_x()),
-                        Arrow(UP * 0.9, DOWN * 0.9, buff=0, color=RED_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][3].get_x()))
+        tbl = self.table(hdr, rows, [3.2, 2.9, 3.2, 2.9], size=28).move_to(UP * 0.55)
+        trends = VGroup(Arrow(UP * 0.6, DOWN * 0.6, buff=0, color=GREEN_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][1].get_x()),
+                        Arrow(UP * 0.6, DOWN * 0.6, buff=0, color=GREEN_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][2].get_x()),
+                        Arrow(UP * 0.6, DOWN * 0.6, buff=0, color=RED_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][3].get_x()))
         tr_l = VGroup(T("rises", 24, GREEN_M, BOLD), T("rises", 24, GREEN_M, BOLD), T("falls", 24, RED_M, BOLD))
         for a_, l_ in zip(trends, tr_l):
             l_.next_to(a_, RIGHT, buff=0.1)
