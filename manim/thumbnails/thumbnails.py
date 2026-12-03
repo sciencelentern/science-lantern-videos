@@ -573,3 +573,71 @@ class ThumbMet01(_MetLectureThumb):
         g.add(slip, sh)
         return g
 
+
+
+# ================================================================ FUN SCIENCE (everyday, non-technical) EN / FR / AR
+def _face(c, r, color, angry=False):
+    c = np.array(c, float)
+    g = VGroup(Circle(r, fill_color=color, fill_opacity=1, stroke_color=WHITE, stroke_width=4).move_to(c))
+    for sx in (-1, 1):
+        e = Circle(r * 0.2, fill_color=WHITE, fill_opacity=1, stroke_width=0).move_to(c + np.array([sx * 0.32 * r, 0.22 * r, 0]))
+        g.add(e, Dot(e.get_center() + DOWN * 0.04 * r, radius=r * 0.09, color=BLACK))
+    if angry:
+        g.add(Arc(radius=0.36 * r, start_angle=PI * 0.2, angle=PI * 0.6, stroke_color=BLACK, stroke_width=8).move_to(c + DOWN * 0.42 * r))
+        g.add(*[Line(c + np.array([s * 0.55 * r, 0.62 * r, 0]), c + np.array([s * 0.12 * r, 0.45 * r, 0]), stroke_color=BLACK, stroke_width=8) for s in (-1, 1)])
+    else:
+        g.add(Arc(radius=0.36 * r, start_angle=PI * 1.2, angle=PI * 0.6, stroke_color=BLACK, stroke_width=8).move_to(c + DOWN * 0.3 * r))
+    return g
+
+
+class _FunThumb(Scene):
+    TITLE = []
+    SUB = ""
+    ARABIC = False
+    EP = "FUN SCIENCE · 01"
+
+    def construct(self):
+        s = -1 if self.ARABIC else 1          # mirror the layout for Arabic
+        vx = 3.4 * s
+        self.add(glow(GOLD, 5.0, RIGHT * vx, 0.28))
+        # bent spoon
+        sc = np.array([vx - 1.6, 0.2, 0])
+        handle = RoundedRectangle(width=0.36, height=3.2, corner_radius=0.18, fill_color="#C0C6CC", fill_opacity=1, stroke_width=0)
+        handle.move_to(sc + UP * 1.0).rotate(0.35, about_point=sc + DOWN * 0.5)
+        bowl = Ellipse(width=1.3, height=1.8, fill_color="#C0C6CC", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(sc + DOWN * 1.2)
+        # broken mug
+        mc = np.array([vx + 1.5, -0.6, 0])
+        pts = [[(-1.0, 1.1), (0.0, 1.1), (-0.25, 0.1), (-1.0, 0.35)], [(0.0, 1.1), (1.0, 1.1), (1.0, 0.0), (-0.25, 0.1)],
+               [(-1.0, 0.35), (-0.25, 0.1), (-0.5, -1.1), (-1.0, -1.1)], [(-0.25, 0.1), (1.0, 0.0), (1.0, -1.1), (-0.5, -1.1)]]
+        off = [(-0.35, 0.35, 0.3), (0.35, 0.4, -0.3), (-0.3, -0.1, 0.15), (0.3, -0.05, -0.1)]
+        shards = VGroup(*[Polygon(*[mc + np.array([x, y, 0]) for x, y in p], fill_color="#F0E6D2", fill_opacity=1, stroke_color="#C9BFA8", stroke_width=3)
+                          .shift(np.array([dx, dy, 0])).rotate(a) for p, (dx, dy, a) in zip(pts, off)])
+        happy = _face(sc + np.array([0.2, 2.6, 0]), 0.55, "#F5B041")
+        angry = _face(mc + np.array([0.0, 1.9, 0]), 0.55, "#A569BD", angry=True)
+        vs = pop("VS", 64, GOLD, 10).move_to(np.array([vx, 2.2, 0]))
+        self.add(handle, bowl, shards, happy, angry, vs)
+        lines = VGroup(*[pop(t, 120, c, 12, arabic=self.ARABIC) for t, c in self.TITLE]).arrange(DOWN, aligned_edge=RIGHT if self.ARABIC else LEFT, buff=0.12)
+        fitw(lines, 6.6)
+        lines.to_edge(RIGHT if self.ARABIC else LEFT, buff=0.6).shift(UP * 0.55)
+        sub = fitw(chip(self.SUB, size=32, arabic=self.ARABIC), 6.6).next_to(lines, DOWN, buff=0.4)
+        sub.align_to(lines, RIGHT if self.ARABIC else LEFT)
+        ep = chip(self.EP, GOLD, 26, arabic=self.ARABIC).to_corner(UR if self.ARABIC else UL, buff=0.45)
+        self.add(lines, sub, ep, brand(0.75).to_corner(DR if self.ARABIC else DL, buff=0.35))
+
+
+class ThumbFun01EN(_FunThumb):
+    TITLE = [("SPOON", WHITE), ("vs MUG", GOLD)]
+    SUB = "why one bends, one breaks"
+
+
+class ThumbFun01FR(_FunThumb):
+    TITLE = [("CUILLÈRE", WHITE), ("vs MUG", GOLD)]
+    SUB = "l'une se plie, l'autre casse"
+    EP = "SCIENCE FUN · 01"
+
+
+class ThumbFun01AR(_FunThumb):
+    TITLE = [("ملعقة", WHITE), ("ضدّ كوب", GOLD)]
+    SUB = "لماذا تنحني الملعقة وينكسر الكوب؟"
+    EP = "علوم ممتعة · 01"
+    ARABIC = True

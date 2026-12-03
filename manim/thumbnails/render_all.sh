@@ -29,6 +29,9 @@ ThumbAlBiruni portrait.cfg golden-age_al-biruni_EN
 ThumbIbnAlHaythamAR portrait.cfg golden-age_ibn-al-haytham_AR
 ThumbAlKhwarizmiAR portrait.cfg golden-age_al-khwarizmi_AR
 ThumbMet01 landscape.cfg lectures/metallurgy-01_atoms-and-bonding_EN_16x9
+ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
+ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
+ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9
 ThumbAlBiruniAR portrait.cfg golden-age_al-biruni_AR
 ThumbMicrowaveAR portrait.cfg 2026-11-29_how-does-a-microwave-work_AR
 ThumbPenicillinAR portrait.cfg 2026-11-29_penicillin-story_AR
