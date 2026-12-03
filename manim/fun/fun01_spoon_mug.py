@@ -256,12 +256,12 @@ class FunSpoonMug(LectureScene):
 
     def T(self, key, size=32, color=WHITE, weight=BOLD):
         txt = self.L[key]
-        if self.LANG in ("ar", "dz"):
+        if self.LANG in ("ar", "dz", "arv"):
             return MarkupText(txt, font="Tajawal", font_size=int(size * 1.15), color=color, weight=weight)
         return Text(txt, font="Inter", font_size=size, color=color, weight=weight)
 
     def stamp(self, key, color, size):
-        if self.LANG in ("ar", "dz"):
+        if self.LANG in ("ar", "dz", "arv"):
             t = MarkupText(self.L[key], font="Tajawal", font_size=int(size * 1.1), color=color, weight=HEAVY)
         else:
             t = Text(self.L[key], font="Inter", font_size=size, color=color, weight=HEAVY)
@@ -320,27 +320,27 @@ class FunSpoonMug(LectureScene):
             self.play(FadeIn(t2, shift=UP * 0.2), run_time=0.7)
 
         # ---- 2. shrink -------------------------------------------------------------------------------------------
-        lens = Circle(0.3, stroke_color=GOLD, stroke_width=10).move_to(DOWN * 0.1)
+        lens = Circle(0.3, stroke_color=GOLD, stroke_width=10).move_to(UP * 0.2)
         counter = [Text(s, font="Inter", weight=HEAVY, font_size=44, color=GOLD) for s in ("× 1 000", "× 1 000 000", "× 1 000 000 000")]
         for c_ in counter:
             c_.move_to(UP * 3.1)
         grid = VGroup()
         for j in range(3):
             for i in range(5):
-                grid.add(buddy(0.32, METAL, None, np.array([-1.7 + i * 0.85, -0.95 + j * 0.85, 0])))
+                grid.add(buddy(0.32, METAL, None, np.array([-1.7 + i * 0.85, -0.65 + j * 0.85, 0])))
         hands = VGroup()
         for j in range(3):
             for i in range(4):
-                hands.add(Line(np.array([-1.7 + 0.85 * i + 0.32, -0.95 + 0.85 * j, 0]), np.array([-1.7 + 0.85 * i + 0.53, -0.95 + 0.85 * j, 0]), stroke_color=WHITE, stroke_width=5))
+                hands.add(Line(np.array([-1.7 + 0.85 * i + 0.32, -0.65 + 0.85 * j, 0]), np.array([-1.7 + 0.85 * i + 0.53, -0.65 + 0.85 * j, 0]), stroke_color=WHITE, stroke_width=5))
         for j in range(2):
             for i in range(5):
-                hands.add(Line(np.array([-1.7 + 0.85 * i, -0.95 + 0.85 * j + 0.32, 0]), np.array([-1.7 + 0.85 * i, -0.95 + 0.85 * j + 0.53, 0]), stroke_color=WHITE, stroke_width=5))
-        atl = T("atoms", 34, METAL).move_to(RIGHT * 4.3 + DOWN * 0.2)
+                hands.add(Line(np.array([-1.7 + 0.85 * i, -0.65 + 0.85 * j + 0.32, 0]), np.array([-1.7 + 0.85 * i, -0.65 + 0.85 * j + 0.53, 0]), stroke_color=WHITE, stroke_width=5))
+        atl = T("atoms", 34, METAL).move_to(RIGHT * 4.3 + UP * 0.1)
         with self.say("shrink") as t:
             self.wipe()
             self.play(GrowFromCenter(lens), FadeIn(counter[0]), run_time=0.6)
             self.play(lens.animate.scale(4.5), Transform(counter[0], counter[1]), run_time=1.2)
-            self.play(lens.animate.scale(2.6 / 1.35), Transform(counter[0], counter[2]), run_time=1.2)
+            self.play(lens.animate.scale(2.45 / 1.35), Transform(counter[0], counter[2]), run_time=1.2)
             self.play(LaggedStart(*[FadeIn(b, scale=0.4) for b in grid], lag_ratio=0.06), FadeIn(atl), run_time=1.6)
             self.wait(rt(t.duration * 0.55 - 4.6, 0))
             self.play(Create(hands), run_time=1.2)
@@ -525,11 +525,11 @@ class FunSpoonMug(LectureScene):
 
         rows = VGroup()
         for icon, k1, k2, col in ((pair_icon(), "r1", "r1b", RED_M), (metal_icon(), "r2", "r2b", GREEN_M), (spag_icon(), "r3", "r3b", GOLD)):
-            words = VGroup(T(k1, 46, WHITE, BOLD), T(k2, 46, col, HEAVY)).arrange(LEFT if self.LANG in ("ar", "dz") else RIGHT, buff=0.35)
+            words = VGroup(T(k1, 46, WHITE, BOLD), T(k2, 46, col, HEAVY)).arrange(LEFT if self.LANG in ("ar", "dz", "arv") else RIGHT, buff=0.35)
             ic = icon.scale_to_fit_height(1.0)
-            box = VGroup(ic, words).arrange(LEFT if self.LANG in ("ar", "dz") else RIGHT, buff=0.5)
+            box = VGroup(ic, words).arrange(LEFT if self.LANG in ("ar", "dz", "arv") else RIGHT, buff=0.5)
             rows.add(box)
-        rows.arrange(DOWN, buff=0.75, aligned_edge=RIGHT if self.LANG in ("ar", "dz") else LEFT).move_to(UP * 0.35)
+        rows.arrange(DOWN, buff=0.75, aligned_edge=RIGHT if self.LANG in ("ar", "dz", "arv") else LEFT).move_to(UP * 0.35)
         with self.say("recap") as t:
             self.wipe()
             self.wait(rt(t.duration * 0.35, 0))
@@ -596,4 +596,41 @@ class FunSpoonMugDZ(FunSpoonMug):
 
 class FunSpoonMugDZTest(FunSpoonMugDZ):
     """First three beats only, to try the recorded voice."""
+    STOP_AFTER = "shrink"
+
+
+def _script_sections(md):
+    """Read '## NN_key: title' sections of a voice-over script; returns {key: text}."""
+    out, key = {}, None
+    for line in Path(md).read_text(encoding="utf-8").splitlines():
+        m = __import__("re").match(r"## \d+_(\w+)", line)
+        if m:
+            key = m.group(1); out[key] = []
+        elif line.startswith("---") or line.startswith("## "):
+            key = None
+        elif key and line.strip():
+            out[key].append(line.strip())
+    return {k: " ".join(v) for k, v in out.items()}
+
+
+ROOT = Path(__file__).resolve().parents[2]
+_AV = _script_sections(ROOT / "scripts" / "fun-01_spoon-vs-mug_AR-voice.md")
+S["arv"] = dict({k: _AV[k] for k in ("hook", "title", "shrink", "mug1", "mug2", "spoon1", "spoon2", "bonus", "plastic", "facts", "recap", "next") if k in _AV},
+                L=S["ar"]["L"])
+
+
+class FunSpoonMugARV(FunSpoonMug):
+    """Simple-Arabic script read by a voice from files: audio/voice/fun-01_AR-tts/NN.wav (TTSMaker or your own)."""
+    LANG = "arv"
+    CAP_LEN = 50
+    VOICE_DIR = ROOT / "audio" / "voice" / "fun-01_AR-tts"
+    ORDER = ["hook", "title", "shrink", "mug1", "mug2", "spoon1", "spoon2", "bonus", "plastic", "facts", "recap", "next"]
+
+    def voices(self):
+        from file_service import FileService
+        return FileService({self.N[k]: self.VOICE_DIR / f"{i:02d}.wav" for i, k in enumerate(self.ORDER, 1)
+                            if k in self.N and (self.VOICE_DIR / f"{i:02d}.wav").exists()})
+
+
+class FunSpoonMugARVTest(FunSpoonMugARV):
     STOP_AFTER = "shrink"
