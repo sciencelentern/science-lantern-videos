@@ -552,7 +552,7 @@ class L01Bonding(MetLecture):
 
         mats = VGroup(*[VGroup(Dot(at(*w), radius=0.09, color=WHITE), T(n, 22, WHITE, BOLD).next_to(at(*w), d, buff=0.1))
                         for n, w, d in (("NaCl", (0.9, 0.08, 0.02), UP), ("MgO", (0.75, 0.22, 0.03), UP), ("Al₂O₃", (0.55, 0.42, 0.03), UP),
-                                        ("SiC", (0.22, 0.75, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), UP), ("Cu, Fe", (0.02, 0.05, 0.93), LEFT),
+                                        ("SiC", (0.22, 0.75, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), UL), ("Cu, Fe", (0.02, 0.05, 0.93), RIGHT),
                                         ("intermetallics", (0.3, 0.12, 0.58), RIGHT), ("Si", (0.0, 0.72, 0.28), RIGHT))])
         with self.say("mixed") as t:
             self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
