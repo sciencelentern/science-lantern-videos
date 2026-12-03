@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE.parent / "longform"))
 
 from manim import *
 from branding import logo_mark, GOLD
+from halal_audio import halal_sfx
 from materials_draw import micrograph, unit_cell, _shapely_to_vmob
 from imaging_techniques import random_walks, lens_pair
 from shapely.geometry import Point as SP, LineString as SL, Polygon as SPg
@@ -85,6 +86,9 @@ class LinkedInScene(Scene):
 
     # ---- sound --------------------------------------------------------------------------------
     def sfx(self, name, gain=-14):
+        name = halal_sfx(name)
+        if name is None:
+            return
         p = SFX / f"sfx_{name}.wav"
         if p.exists():
             self.add_sound(str(p), gain=gain)

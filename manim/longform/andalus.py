@@ -18,6 +18,7 @@ from manim import *
 from shapely.geometry import Polygon as SPoly
 from lecture_kit import LectureScene, rt, GOLD
 from kokoro_service import KokoroService
+from halal_audio import halal_sfx
 from materials_draw import _shapely_to_vmob
 from andalus_strings import STRINGS, WORDS, SOURCES
 
@@ -183,6 +184,9 @@ class Andalus(LectureScene):
         return self.voiceover(text=spoken, subcaption=cap, max_subcaption_len=self.CAP_LEN)
 
     def sfx(self, name, gain=-6):
+        name = halal_sfx(name)
+        if name is None:
+            return
         p = AUDIO / f"sfx_{name}.wav"
         if p.exists():
             self.add_sound(str(p), gain=gain)

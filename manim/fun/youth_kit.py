@@ -1,6 +1,6 @@
-"""Youth-style vertical Shorts kit: fast hook, 3D emoji pop-ins, sound effects and a music bed.
+"""Youth-style vertical Shorts kit: fast hook, 3D emoji pop-ins, sound effects. No music (halal audio rule, see tools/halal_audio.py).
 
-Assets: run ../tools/fetch_assets.sh once (Mixkit sound effects + music; not committed).
+Assets: run ../tools/fetch_assets.sh once (Mixkit sound effects; not committed).
 Emoji are Microsoft Fluent 3D (MIT) in assets/emoji.
 
 Layout (9 x 16 frame): keep the top-left corner (x < -0.6, y > 6.7) free for the watermark
@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 from manim import *  # noqa: E402
 from lecture_kit import LectureScene, rt  # noqa: E402
+from halal_audio import halal_sfx  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 EMOJI = ROOT / "assets" / "emoji"
@@ -57,7 +58,12 @@ class YouthShort(LectureScene):
         return ImageMobject(str(EMOJI / f"{name}.png")).set_height(h)
 
     def sfx(self, name, gain=-8, offset=0.0):
+        name = halal_sfx(name)
+        if name is None:
+            return
         p = SFX / f"{name}.mp3"
+        if not p.exists():
+            p = SFX / f"{name}.wav"          # our own synthesized sounds (committed)
         if p.exists():
             self.add_sound(str(p), time_offset=offset, gain=gain + self.SFX_TRIM)
 
