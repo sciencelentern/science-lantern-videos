@@ -34,6 +34,7 @@ class YouthShort(LectureScene):
     CAP_LEN = 26
     ACCENT = SUN
     VOICE_SPEED = 1.15
+    SFX_TRIM = -9          # extra dB on every sound effect, so the voice stays on top
 
     def setup_lecture(self):
         super().setup_lecture()
@@ -58,7 +59,7 @@ class YouthShort(LectureScene):
     def sfx(self, name, gain=-8, offset=0.0):
         p = SFX / f"{name}.mp3"
         if p.exists():
-            self.add_sound(str(p), time_offset=offset, gain=gain)
+            self.add_sound(str(p), time_offset=offset, gain=gain + self.SFX_TRIM)
 
     def pop(self, *mobs, sound="pop_long", rt_=0.35, gain=-8):
         if sound:
@@ -89,7 +90,6 @@ class YouthShort(LectureScene):
         for m in out:
             m.clear_updaters()
         if out:
-            self.sfx("whoosh_fast", -14)
             self.play(*[FadeOut(m, shift=LEFT * 0.6) for m in out], run_time=rtime)
 
     def follow(self, pos=DOWN * 3.9):

@@ -92,7 +92,7 @@ class ShortSpicyWater(YouthShort):
         with self.say("prank") as tr:
             th = self.emo("thermometer", 2.6).move_to(LEFT * 1.8 + UP * 2.0)
             x = self.emo("cross_mark", 1.4).move_to(th.get_center() + RIGHT * 1.0 + DOWN * 0.6)
-            self.pop(th, sound="pop_long")
+            self.pop(th, sound=None)
             self.pop(x, sound="pop_hard")
             nob = self.T("no real burn", 46, GREY_A).next_to(th, RIGHT, buff=0.5).shift(UP * 0.3)
             nob.set_x(max(nob.get_x(), 0.6))
@@ -108,7 +108,7 @@ class ShortSpicyWater(YouthShort):
         with self.say("water") as tr:
             cup = self.emo("droplet", 1.8).move_to(UP * 4.4 + LEFT * 2.2)
             wt = self.T("water", 50, SKY).next_to(cup, RIGHT, buff=0.3)
-            self.pop(cup, sound="water_splash", gain=-8)
+            self.pop(cup, sound=None)
             self.play(FadeIn(wt), run_time=0.25)
             tongue = RoundedRectangle(width=7.0, height=4.2, corner_radius=2.0, fill_color="#E57373", fill_opacity=0.9,
                                       stroke_width=0).move_to(DOWN * 0.8)
@@ -170,7 +170,7 @@ class ShortSpicyWater(YouthShort):
             self.pop(r2, sound="level_complete", gain=-8)
             face = self.emo("face_with_tears_of_joy", 1.9).move_to(DOWN * 1.3)
             self.pop(face, sound=None)
-            self.pop(self.follow(DOWN * 3.7), sound="pop_long")
+            self.pop(self.follow(DOWN * 3.7), sound=None)
         self.outro(hold=1.8)
 
 
@@ -215,8 +215,7 @@ class ShortMentos(YouthShort):
             self.sfx("falling_whistle", -10)
             self.play(candy.animate.move_to(b[2].get_top() + UP * 0.2), run_time=0.55, rate_func=rate_functions.ease_in_quad)
             self.remove(candy)
-            self.sfx("explosion_hit", -9)
-            self.sfx("soda_pour_fizz", -8)
+            self.sfx("explosion_hit", -12)
             boom = self.emo("collision", 2.4).move_to(b[2].get_top() + UP * 1.8)
             self.add(boom)
             drops = self.fountain(b[2].get_top(), 7.5, rt_=0.9)
@@ -285,11 +284,10 @@ class ShortMentos(YouthShort):
             self.sfx("liquid_bubble", -6)
             self.play(LaggedStart(*[c.animate.move_to(b[2].get_center()) for c in bubbles], lag_ratio=0.015), run_time=1.0)
             self.remove(bubbles)
-            self.sfx("fire_whoosh", -8)
             self.sfx("soda_pour_fizz", -9)
             drops = self.fountain(b[2].get_top(), 8.5, n=50, seed=9, rt_=1.2)
             rocket = self.emo("rocket", 1.8).move_to(RIGHT * 2.7 + UP * 3.4)
-            self.pop(rocket, sound="whoosh_fast")
+            self.pop(rocket, sound=None)
             k = self.chip("thousands at once", LIME, BLACK, 40, LEFT * 1.6 + UP * 5.3)
             self.pop(k, sound=None)
         self.wipe()
@@ -310,7 +308,7 @@ class ShortMentos(YouthShort):
             win = self.emo("party_popper", 1.5).next_to(f2, LEFT, buff=0.25).shift(UP * 2.4)
             st = self.T("lower surface tension", 36, LIME).move_to(UP * 6.0 + RIGHT * 0.5)
             self.fit(st, 7.6)
-            self.pop(win, sound="bell_achievement", gain=-9)
+            self.pop(win, sound=None)
             self.play(FadeIn(st), run_time=0.3)
             self.wait(max(0.05, tr.duration * 0.45 - 2.0))
             self.play(FadeOut(VGroup(f1, f2, st)), FadeOut(win), FadeOut(b1), b2.animate.move_to(DOWN * 1.2).scale(1.4),
@@ -336,6 +334,6 @@ class ShortMentos(YouthShort):
             self.pop(r1, sound="piano_fail", gain=-9)
             self.pop(r2, sound="level_complete", gain=-8)
             head = self.emo("exploding_head", 2.4).move_to(DOWN * 0.6)
-            self.pop(head, sound="explosion_hit", gain=-14)
-            self.pop(self.follow(DOWN * 3.7), sound="pop_long")
+            self.pop(head, sound=None)
+            self.pop(self.follow(DOWN * 3.7), sound=None)
         self.outro(hold=1.8)
