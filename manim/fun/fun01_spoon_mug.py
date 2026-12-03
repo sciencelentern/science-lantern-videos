@@ -131,6 +131,19 @@ S = {
     ),
 }
 
+# Algerian Darja, read by the author (see scripts/fun-01_spoon-vs-mug_AR-DZ.md); on-screen labels in Darja.
+S["dz"] = dict(
+    hook="طيّح مْعَلْقة تاع الحديد وطاسة تاع الفخّار في الكوزينة… المعلقة؟ تِنْ! والو، يمكن تتعوّج شويّة برك. "
+         "الطاسة؟ طرااااخ! ولّات بوزل. نفس الطيحة، نفس الكارو… علاش هذي عاشت وهذيك ماتت؟ الله يرحمها.",
+    title="الجواب مخبّي في حاجة صغيرة بزّاف بزّاف… أرواحو نصغرو ونشوفو واش راهو صاري!",
+    shrink="نصغرو مليون خطرة… ومن بعد ألف خطرة زيادة. كلّش لي داير بيك: المعلقة، الطاسة، وحتى نتا، مصنوع من كويرات "
+           "صغار بزّاف سمّاوهم الذرّات. والذرّات ما يحبّوش يقعدو وحدهم… كيما الجزايريين في القهوة. "
+           "ديما شادّين في بعضاهم. والسرّ كامل في كيفاش شادّين.",
+    L=dict(S["ar"]["L"], bends="تتعوّج", breaks="تتكسّر", t1="علاش المعلقة تتعوّج…", t2="…والطاسة تتكسّر؟",
+           atoms="ذرّات", mug="الطاسة: شركاء صارمين", ouch="آيّا!", crack="طاق!", spoon="المعلقة: إلكترونات للجميع",
+           bend="تتعوّج!", r1="الصارمين", r1b="يتكسّرو", r2="الكرام", r2b="يتعوّجو", r3="السباڨيتي", r3b="تولّي رطبة"),
+)
+
 
 # ---- cartoon pieces -------------------------------------------------------------------------------------------
 def buddy(r, color, sign=None, center=ORIGIN):
@@ -231,6 +244,7 @@ def chain(y, x0=-3.9, n=14, dx=0.55, col=GREEN_M, phase=0.0):
 
 class FunSpoonMug(LectureScene):
     LANG = "en"
+    STOP_AFTER = None
     CAP_LEN = 60
     SOURCES = ["W.D. Callister & D.G. Rethwisch, Materials Science and Engineering: An Introduction, 10th ed., Wiley (2018)",
                "M.F. Ashby & D.R.H. Jones, Engineering Materials 1, 5th ed., Butterworth-Heinemann (2019)",
@@ -242,12 +256,12 @@ class FunSpoonMug(LectureScene):
 
     def T(self, key, size=32, color=WHITE, weight=BOLD):
         txt = self.L[key]
-        if self.LANG == "ar":
+        if self.LANG in ("ar", "dz"):
             return MarkupText(txt, font="Tajawal", font_size=int(size * 1.15), color=color, weight=weight)
         return Text(txt, font="Inter", font_size=size, color=color, weight=weight)
 
     def stamp(self, key, color, size):
-        if self.LANG == "ar":
+        if self.LANG in ("ar", "dz"):
             t = MarkupText(self.L[key], font="Tajawal", font_size=int(size * 1.1), color=color, weight=HEAVY)
         else:
             t = Text(self.L[key], font="Inter", font_size=size, color=color, weight=HEAVY)
@@ -331,6 +345,10 @@ class FunSpoonMug(LectureScene):
             self.wait(rt(t.duration * 0.55 - 4.6, 0))
             self.play(Create(hands), run_time=1.2)
             self.play(LaggedStart(*[Wiggle(b, scale_value=1.1, rotation_angle=0.05) for b in grid], lag_ratio=0.04), run_time=1.6)
+
+        if self.STOP_AFTER == "shrink":        # short test cut (first three beats)
+            self.wait(0.8)
+            return
 
         # ---- 3. the mug: strict partners ------------------------------------------------------------------------
         a = 0.95
@@ -507,11 +525,11 @@ class FunSpoonMug(LectureScene):
 
         rows = VGroup()
         for icon, k1, k2, col in ((pair_icon(), "r1", "r1b", RED_M), (metal_icon(), "r2", "r2b", GREEN_M), (spag_icon(), "r3", "r3b", GOLD)):
-            words = VGroup(T(k1, 46, WHITE, BOLD), T(k2, 46, col, HEAVY)).arrange(LEFT if self.LANG == "ar" else RIGHT, buff=0.35)
+            words = VGroup(T(k1, 46, WHITE, BOLD), T(k2, 46, col, HEAVY)).arrange(LEFT if self.LANG in ("ar", "dz") else RIGHT, buff=0.35)
             ic = icon.scale_to_fit_height(1.0)
-            box = VGroup(ic, words).arrange(LEFT if self.LANG == "ar" else RIGHT, buff=0.5)
+            box = VGroup(ic, words).arrange(LEFT if self.LANG in ("ar", "dz") else RIGHT, buff=0.5)
             rows.add(box)
-        rows.arrange(DOWN, buff=0.75, aligned_edge=RIGHT if self.LANG == "ar" else LEFT).move_to(UP * 0.35)
+        rows.arrange(DOWN, buff=0.75, aligned_edge=RIGHT if self.LANG in ("ar", "dz") else LEFT).move_to(UP * 0.35)
         with self.say("recap") as t:
             self.wipe()
             self.wait(rt(t.duration * 0.35, 0))
@@ -556,3 +574,26 @@ class FunSpoonMugAR(FunSpoonMug):
     def voices(self):
         from edge_service import EdgeTTSService
         return EdgeTTSService(voice="ar-SA-HamedNeural", rate="+5%")
+
+
+class FunSpoonMugDZ(FunSpoonMug):
+    """Algerian Darja with the author's own recorded voice (VOICE_STYLE: radio | natural)."""
+    LANG = "dz"
+    CAP_LEN = 50
+    VOICE_STYLE = "radio"
+    VOICE_DIR = Path(__file__).resolve().parents[2] / "audio" / "voice" / "fun-01_DZ"
+    ORDER = ["hook", "title", "shrink", "mug1", "mug2", "spoon1", "spoon2", "bonus", "plastic", "facts", "recap", "next"]
+
+    def voices(self):
+        from file_service import FileService
+        files = {}
+        for i, k in enumerate(self.ORDER, 1):
+            f = self.VOICE_DIR / f"{i:02d}_{self.VOICE_STYLE}.wav"
+            if k in self.N and f.exists():
+                files[self.N[k]] = f
+        return FileService(files)
+
+
+class FunSpoonMugDZTest(FunSpoonMugDZ):
+    """First three beats only, to try the recorded voice."""
+    STOP_AFTER = "shrink"
