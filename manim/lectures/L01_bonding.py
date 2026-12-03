@@ -431,7 +431,7 @@ class L01Bonding(MetLecture):
         hc = honeycomb(RIGHT * 3.3 + UP * 0.2)
         hc_l = T("rigid 3D network (2D sketch)", 22, GREY_A).next_to(hc, DOWN, buff=0.25)
         with self.say("covalent") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.set_chapter(4, "Covalent bonding")
             self.play(FadeIn(ctr), LaggedStart(*[FadeIn(n_) for n_ in nb], lag_ratio=0.3), run_time=rt(t.duration * 0.3))
             self.play(FadeIn(pair_l), run_time=0.6)
@@ -477,7 +477,7 @@ class L01Bonding(MetLecture):
         l_core = T("positive ion cores", 24, CORE, BOLD).move_to(LEFT * 3.6 + UP * 2.45)
         l_sea = T("sea of shared electrons (−)", 24, ELEC, BOLD).move_to(RIGHT * 2.2 + UP * 2.45)
         with self.say("metallic") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.set_chapter(5, "Metallic bonding")
             self.play(LaggedStart(*[FadeIn(c, scale=0.6) for c in cores], lag_ratio=0.02), FadeIn(l_core), run_time=1.6)
             self.wait(rt(t.duration * 0.25 - 1.6, 0))
@@ -530,7 +530,7 @@ class L01Bonding(MetLecture):
         hb_l = T("hydrogen bond", 24, ELEC, BOLD).move_to(RIGHT * 3.3 + DOWN * 0.7)
         weak_l = T("~10–100× weaker than primary bonds", 26, GOLD, BOLD).move_to(DOWN * 2.2)
         with self.say("secondary") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.set_chapter(6, "Secondary bonds")
             self.play(FadeIn(c1), FadeIn(c2), FadeIn(l1), run_time=1.0)
             self.play(Create(weak), FadeIn(l2), run_time=1.0)
@@ -554,7 +554,7 @@ class L01Bonding(MetLecture):
                                         ("SiC", (0.12, 0.85, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), UP), ("Cu, Fe", (0.02, 0.05, 0.93), RIGHT),
                                         ("intermetallics", (0.3, 0.1, 0.6), LEFT), ("Si", (0.0, 0.8, 0.2), RIGHT))])
         with self.say("mixed") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.play(Create(tri), FadeIn(corner), run_time=1.0)
             self.play(LaggedStart(*[FadeIn(m, scale=0.7) for m in mats], lag_ratio=0.25), run_time=rt(t.duration * 0.6))
 
@@ -574,7 +574,7 @@ class L01Bonding(MetLecture):
         pts = VGroup(*[VGroup(Dot(axs.c2p(e, t_), radius=0.1, color=GOLD), T(n, 22, WHITE, BOLD).next_to(axs.c2p(e, t_), UL, buff=0.08)) for n, e, t_ in data])
         trend = DashedLine(axs.c2p(40, -150), axs.c2p(880, 3500), color=GREY_C, dash_length=0.1)
         with self.say("tm") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.set_chapter(7, "Bonds → properties")
             self.play(Create(axw), Create(deep), FadeIn(dl), run_time=1.2)
             self.play(Create(shallow), FadeIn(sl), run_time=1.0)
@@ -596,7 +596,7 @@ class L01Bonding(MetLecture):
             if k_.get_bottom()[1] < -2.85:
                 k_.shift(UP * (-2.85 - k_.get_bottom()[1]))
         with self.say("stiff") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.play(Create(axk), Create(narrow), Create(axk2), Create(wide), run_time=1.2)
             self.wait(rt(t.duration * 0.3 - 1.2, 0))
             self.play(Create(sp1), FadeIn(k1), run_time=0.8)
@@ -625,7 +625,7 @@ class L01Bonding(MetLecture):
         arr = Arrow(ml.get_bottom() + DOWN * 0.1, mids[2].get_center() + RIGHT * 0.2, buff=0.1, color=RED_M, stroke_width=4)
         asym = T("steep inside, gentle outside\n→ thermal expansion", 24, GOLD, BOLD).move_to(RIGHT * 4.5 + DOWN * 1.2)
         with self.say("alpha") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.play(Create(axa), Create(well), run_time=1.0)
             for k_ in range(3):
                 self.play(Create(lv[k_]), FadeIn(mids[k_], scale=0.5), run_time=0.7)
@@ -644,7 +644,7 @@ class L01Bonding(MetLecture):
         for a_, l_ in zip(trends, tr_l):
             l_.next_to(a_, RIGHT, buff=0.1)
         with self.say("data") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.play(FadeIn(tbl[0]), Create(tbl[1]), run_time=0.6)
             self.play(LaggedStart(*[FadeIn(r, shift=RIGHT * 0.2) for r in tbl[2:]], lag_ratio=0.4), run_time=rt(t.duration * 0.4))
             self.play(LaggedStart(*[GrowArrow(a_) for a_ in trends], lag_ratio=0.3), FadeIn(tr_l), run_time=1.2)
@@ -677,7 +677,7 @@ class L01Bonding(MetLecture):
               ["secondary", "dipoles", "weak", "low Tm, between chains", "polymers, ice"]]
         st = self.table(sh, sr, [2.0, 2.4, 2.0, 4.3, 2.4], size=24).move_to(DOWN * 0.05)
         with self.say("summary") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.set_chapter(9, "Summary")
             self.play(FadeIn(st[0]), Create(st[1]), run_time=0.6)
             for r in st[2:]:
@@ -704,7 +704,7 @@ class L01Bonding(MetLecture):
                           RegularPolygon(6, stroke_color=GOLD, stroke_width=3, stroke_opacity=0.5).scale(0.5).move_to(hcp.get_center() + UP * 0.4),
                           *[Dot(hcp.get_center() + DOWN * 0.2 + 0.5 * np.array([np.cos(a_), np.sin(a_), 0]), radius=0.07, color=WHITE) for a_ in np.linspace(0, TAU, 7)[:-1]]))
         with self.say("next") as t:
-            self.play(FadeOut(VGroup(*[m for m in self.mobjects])), run_time=0.5)
+            self.play(FadeOut(Group(*[m for m in self.mobjects])), run_time=0.5)
             self.chap = None
             self.play(LaggedStart(*[FadeIn(m, shift=UP * 0.2) for m in nc], lag_ratio=0.25), run_time=rt(t.duration * 0.5))
 
