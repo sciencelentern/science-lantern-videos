@@ -33,6 +33,8 @@ def pop(text, size, color=WHITE, stroke=14, arabic=False, weight=HEAVY):
     text = text.replace("&", "&amp;")
     t = MarkupText(text, font="Tajawal" if arabic else "Inter", font_size=size, color=color, weight=weight)
     t.set_stroke(BLACK, stroke, background=True)
+    for m in t.family_members_with_points():
+        m.joint_type = LineJointType.ROUND      # no miter spikes on W, M, V...
     return t
 
 
@@ -532,3 +534,42 @@ class ThumbAlBiruniAR(ThumbAlBiruni):
         g = super().visual()
         g[4].become(pop("6,340 km", 84, WHITE).move_to(g[4]))
         return g
+
+
+# ================================================================ METALLURGY LECTURE SERIES
+class _MetLectureThumb(Landscape):
+    NUM = 1
+
+    def construct(self):
+        super().construct()
+        tag = VGroup(chip(f"LECTURE {self.NUM:02d}", GOLD, 30),
+                     MarkupText("METALLURGY &amp; MATERIALS SCIENCE", font="Inter", weight=HEAVY, font_size=26, color=WHITE)
+                     ).arrange(RIGHT, buff=0.3).to_corner(UL, buff=0.45)
+        self.add(tag)
+
+
+class ThumbMet01(_MetLectureThumb):
+    NUM = 1
+    TITLE = [("WHY METALS", WHITE), ("BEND", GOLD)]
+    SUB = "atoms & bonding"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = RIGHT * 3.7 + DOWN * 0.1
+        sea = RoundedRectangle(width=6.2, height=5.0, corner_radius=0.4, fill_color="#5DADE2", fill_opacity=0.22, stroke_color="#5DADE2", stroke_width=5).move_to(c)
+        g = VGroup(sea)
+        for j in range(4):
+            for i in range(5):
+                p = c + np.array([-2.4 + 1.2 * i + (0.6 if j >= 2 else 0), -1.8 + 1.2 * j, 0])
+                if abs(p[0] - c[0]) > 2.95:
+                    continue
+                g.add(Circle(0.38, fill_color="#F5B041", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(p),
+                      MarkupText("+", font="Inter", weight=HEAVY, font_size=40, color=BLACK).move_to(p))
+        rng = np.random.default_rng(5)
+        for _ in range(55):
+            g.add(Dot(c + np.array([rng.uniform(-2.9, 2.9), rng.uniform(-2.3, 2.3), 0]), radius=0.06, color=WHITE))
+        slip = DashedLine(c + LEFT * 3.1, c + RIGHT * 3.1, color=GOLD, stroke_width=6, dash_length=0.2)
+        sh = Arrow(c + LEFT * 0.9 + UP * 2.9, c + RIGHT * 1.6 + UP * 2.9, buff=0, color=GOLD, stroke_width=12)
+        g.add(slip, sh)
+        return g
+
