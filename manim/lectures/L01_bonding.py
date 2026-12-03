@@ -345,7 +345,7 @@ class L01Bonding(MetLecture):
         net = ax.plot(lj, x_range=[0.86, 3.0, 0.01], color=GOLD, stroke_width=6)
         la = T("attraction", 24, BLUE_M, BOLD).next_to(ax.c2p(1.12, -1.9), RIGHT, buff=0.2)
         lr = T("repulsion", 24, RED_M, BOLD).next_to(ax.c2p(1.02, 0.8), RIGHT, buff=0.2)
-        ln = T("net energy", 24, GOLD, BOLD).next_to(ax.c2p(1.75, -0.55), RIGHT, buff=0.1)
+        ln = T("net energy", 24, GOLD, BOLD).next_to(ax.c2p(1.9, 0.05), UP, buff=0.1)
         rr = ValueTracker(2.8)
         A0 = np.array([2.4, 1.6, 0])
         atoms = always_redraw(lambda: VGroup(Circle(0.32, fill_color=GREY_B, fill_opacity=1, stroke_width=0).move_to(A0),
@@ -442,9 +442,9 @@ class L01Bonding(MetLecture):
         ex = VGroup(chip("diamond", GREY_A, 22), chip("silicon carbide", GREY_A, 22), chip("silicon", GREY_A, 22)).arrange(RIGHT, buff=0.3).move_to(LEFT * 1.3 + DOWN * 2.3)
         with self.say("covalent2") as t:
             self.play(FadeIn(ex), run_time=0.6)
-            self.play(FadeIn(stamp("HARD", GREEN_M).move_to(LEFT * 0.2 + UP * 2.3)), run_time=0.4)
+            self.play(FadeIn(stamp("HARD", GREEN_M).move_to(RIGHT * 1.6 + UP * 2.4)), run_time=0.4)
             self.wait(rt(t.duration * 0.45, 0))
-            self.play(FadeIn(stamp("BRITTLE", RED_M).move_to(RIGHT * 4.9 + DOWN * 2.3)), run_time=0.4)
+            self.play(FadeIn(stamp("BRITTLE", RED_M).move_to(RIGHT * 5.0 + UP * 2.4)), run_time=0.4)
 
         # ---- 5. metallic ---------------------------------------------------------------------------------------------------------
         mc = DOWN * 0.15
@@ -510,15 +510,15 @@ class L01Bonding(MetLecture):
         es.clear_updaters()
 
         # ---- secondary bonds -------------------------------------------------------------------------------------------------------
-        def chain(y, n=10, x0=-6.2, dx=0.5, col=GREEN_M):
+        def chain(y, n=10, x0=-5.6, dx=0.5, col=GREEN_M):
             pts = [np.array([x0 + k * dx, y + (0.18 if k % 2 else -0.18), 0]) for k in range(n)]
             return VGroup(VMobject(stroke_color=col, stroke_width=6).set_points_as_corners(pts), *[Dot(p, radius=0.1, color=GREY_A) for p in pts]), pts
 
         c1, p1 = chain(1.2)
         c2, p2 = chain(-0.2)
         weak = VGroup(*[DashedLine(p1[k] + DOWN * 0.12, p2[k] + UP * 0.12, color=GREY_B, dash_length=0.08) for k in range(0, 10, 2)])
-        l1 = T("strong covalent bonds along each chain", 26, GREEN_M, BOLD).move_to(LEFT * 3.95 + UP * 2.05)
-        l2 = T("weak secondary bonds between chains", 26, GREY_A, BOLD).move_to(LEFT * 3.95 + DOWN * 1.05)
+        l1 = T("strong covalent bonds along each chain", 26, GREEN_M, BOLD).next_to(c1, UP, buff=0.3).align_to(c1, LEFT)
+        l2 = T("weak secondary bonds between chains", 26, GREY_A, BOLD).next_to(c2, DOWN, buff=0.3).align_to(c2, LEFT)
 
         def water(c, rot=0):
             c = np.array(c, float)
@@ -539,7 +539,7 @@ class L01Bonding(MetLecture):
             self.play(Create(hb), FadeIn(hb_l), run_time=0.8)
             self.play(FadeIn(weak_l), run_time=0.6)
             self.wait(rt(t.duration * 0.35, 0))
-            self.play(c2.animate.shift(DOWN * 0.35), weak.animate.set_opacity(0.15), run_time=1.2)
+            self.play(VGroup(c2, l2).animate.shift(DOWN * 0.35), weak.animate.set_opacity(0.15), run_time=1.2)
 
         # bonding triangle
         tri_p = {"ionic": np.array([-3.6, -2.0, 0]), "covalent": np.array([3.6, -2.0, 0]), "metallic": np.array([0, 2.4, 0])}
@@ -552,7 +552,7 @@ class L01Bonding(MetLecture):
 
         mats = VGroup(*[VGroup(Dot(at(*w), radius=0.09, color=WHITE), T(n, 22, WHITE, BOLD).next_to(at(*w), d, buff=0.1))
                         for n, w, d in (("NaCl", (0.9, 0.08, 0.02), UP), ("MgO", (0.75, 0.22, 0.03), UP), ("Al₂O₃", (0.55, 0.42, 0.03), UP),
-                                        ("SiC", (0.22, 0.75, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), DOWN), ("Cu, Fe", (0.02, 0.05, 0.93), LEFT),
+                                        ("SiC", (0.22, 0.75, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), UP), ("Cu, Fe", (0.02, 0.05, 0.93), LEFT),
                                         ("intermetallics", (0.3, 0.12, 0.58), RIGHT), ("Si", (0.0, 0.72, 0.28), RIGHT))])
         with self.say("mixed") as t:
             self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
