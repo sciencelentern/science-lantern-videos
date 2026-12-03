@@ -33,10 +33,12 @@ PALETTE = ["#4FC3F7", "#FF6B6B", "#FFD166", "#06D6A0", "#B388FF", "#FF9F43", "#F
            "#70A1FF", "#ECCC68", "#FF7F50", "#2ED573", "#A29BFE", "#FD79A8", "#55E6C1", "#E17055",
            "#81ECEC", "#FDCB6E", "#74B9FF", "#E84393", "#00CEC9"]
 SHORT = {"United States": "United States", "Russian Federation": "Russia", "Korea, Rep.": "South Korea",
-         "Iran, Islamic Rep.": "Iran", "United Kingdom": "United Kingdom"}
+         "Iran, Islamic Rep.": "Iran", "United Kingdom": "United Kingdom",
+         "Egypt, Arab Rep.": "Egypt", "Viet Nam": "Vietnam"}
 SHORT_P = {"United States": "USA", "United Kingdom": "UK", "Russian Federation": "Russia",
            "Korea, Rep.": "S. Korea", "Iran, Islamic Rep.": "Iran", "Saudi Arabia": "Saudi Arabia",
-           "Netherlands": "Netherlands", "Switzerland": "Switzerland"}
+           "Netherlands": "Netherlands", "Switzerland": "Switzerland",
+           "Egypt, Arab Rep.": "Egypt", "Viet Nam": "Vietnam", "Bangladesh": "Bangladesh"}
 
 
 def money(v):
@@ -45,6 +47,44 @@ def money(v):
     if v >= 1e12:
         return f"${v / 1e12:.1f}T" if v < 1e13 else f"${v / 1e12:.0f}T"
     return f"${v / 1e9:.0f}B"
+
+
+def count(v):
+    if v >= 1e9:
+        if abs(v / 1e9 - round(v / 1e9)) < 1e-9:
+            return f"{v / 1e9:.0f}B"
+        return f"{v / 1e9:.2f}B"
+    return f"{v / 1e6:.0f}M"
+
+
+FORMATS = {"money": money, "count": count}
+
+
+def make_audio(path, seconds, tick_times, event_times, sr=44100, seed=7):
+    """Halal sound bed: no music, only a soft clock tick each year and an air whoosh per event."""
+    import wave
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    x = np.zeros(int(seconds * sr) + sr)
+    n = int(0.012 * sr)
+    t = np.arange(n) / sr
+    tick = np.diff(rng.standard_normal(n + 1)) * np.exp(-t / 0.0025) * 0.10
+    for tt in tick_times:
+        i = int(tt * sr)
+        x[i:i + n] += tick[:len(x[i:i + n])]
+    m = int(0.9 * sr)
+    w = rng.standard_normal(m)
+    k = 60
+    w = np.convolve(w, np.ones(k) / k, mode="same")          # soft, airy noise
+    env = np.sin(np.linspace(0, np.pi, m)) ** 2
+    whoosh = w * env * 0.55
+    for tt in event_times:
+        i = max(0, int((tt - 0.35) * sr))
+        x[i:i + m] += whoosh[:len(x[i:i + m])]
+    x = x[:int(seconds * sr)]
+    st = (np.clip(np.stack([x, x], 1), -1, 1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as f:
+        f.setnchannels(2); f.setsampwidth(2); f.setframerate(sr); f.writeframes(st.tobytes())
 
 
 def sticky_order(prev, cur, margin=1.005):
@@ -105,13 +145,21 @@ def main():
     ap.add_argument("--events")
     ap.add_argument("--hold-start", type=float, default=2.0)
     ap.add_argument("--hold-end", type=float, default=4.0)
+    ap.add_argument("--fmt", choices=list(FORMATS), default="money")
+    ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--color", action="append", default=[], help="ISO2=#hex, e.g. CN=#FF5A5F (repeatable)")
     a = ap.parse_args()
 
+    fmt = FORMATS[a.fmt]
     vals, meta = load(a.data)
     years = sorted({y for s in vals.values() for y in s})
     y_first, y_last = years[0], years[-1]
     ids = sorted(vals)
     color = {c: PALETTE[i % len(PALETTE)] for i, c in enumerate(ids)}
+    fixed = dict(kv.split("=", 1) for kv in a.color)
+    for c in ids:
+        if meta[c][0] in fixed:
+            color[c] = fixed[meta[c][0]]
     events = json.load(open(a.events)) if a.events else []
     flags = {}
     for c in ids:
@@ -144,7 +192,7 @@ def main():
     prev_order = []
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
                            "-r", str(a.fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
-                           "-preset", "medium", a.out], stdin=subprocess.PIPE)
+                           "-preset", "medium", a.out + ".v.mp4"], stdin=subprocess.PIPE)
     for k in range(total):
         i = min(max(k - n_start, 0), steps)
         t = y_first + (y_last - y_first) * i / steps
@@ -176,7 +224,7 @@ def main():
         while g < shown_max * 1.02:
             x = L["x0"] + g * scale
             ax.plot([x, x], [L["top"] - 18, L["bottom"]], color="#2A3140", lw=1.5, zorder=0)
-            ax.text(x, L["top"] - 26, money(g), color="#6B7589", fontsize=L["tick_fs"], ha="center", va="bottom")
+            ax.text(x, L["top"] - 26, fmt(g), color="#6B7589", fontsize=L["tick_fs"], ha="center", va="bottom")
             g += step
         # bars
         for c in sorted(cur, key=lambda c: -pos[c]):
@@ -196,7 +244,7 @@ def main():
             if flags[c] is not None:
                 ax.imshow(flags[c], extent=(fx, fx + fl, yc + fl / 2, yc - fl / 2), alpha=alpha, zorder=3)
                 fx += fl + 10
-            ax.text(fx, yc, money(cur[c]), color="#DCE3EE", fontsize=L["val_fs"], fontweight="bold", ha="left",
+            ax.text(fx, yc, fmt(cur[c]), color="#DCE3EE", fontsize=L["val_fs"], fontweight="bold", ha="left",
                     va="center", alpha=alpha, zorder=3)
         # text
         tx, ty, ha, fs = L["title"]
@@ -220,7 +268,20 @@ def main():
         ff.stdin.write(bytes(fig.canvas.buffer_rgba()))
     ff.stdin.close()
     ff.wait()
-    print("wrote", a.out, total / a.fps, "s")
+    dur = total / a.fps
+    v = a.out + ".v.mp4"
+    if a.no_audio:
+        Path(v).rename(a.out)
+    else:
+        t0 = a.hold_start
+        ticks = [t0 + (y - y_first) * a.sec_per_step for y in range(y_first + 1, y_last + 1)]
+        evs = [t0 + (ey - y_first) * a.sec_per_step for ey, _ in events]
+        wav = a.out + ".wav"
+        make_audio(wav, dur, ticks, evs)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", v, "-i", wav, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-shortest", a.out], check=True)
+        Path(v).unlink(); Path(wav).unlink()
+    print("wrote", a.out, dur, "s")
 
 
 if __name__ == "__main__":
