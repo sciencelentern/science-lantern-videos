@@ -309,7 +309,7 @@ class FunSpoonMug(LectureScene):
         lens = Circle(0.3, stroke_color=GOLD, stroke_width=10).move_to(DOWN * 0.1)
         counter = [Text(s, font="Inter", weight=HEAVY, font_size=44, color=GOLD) for s in ("× 1 000", "× 1 000 000", "× 1 000 000 000")]
         for c_ in counter:
-            c_.move_to(LEFT * 4.9 + UP * 2.2)
+            c_.move_to(UP * 3.1)
         grid = VGroup()
         for j in range(3):
             for i in range(5):
@@ -398,7 +398,7 @@ class FunSpoonMug(LectureScene):
                 d.move_to(p)
 
         stag = T("spoon", 34, METAL).to_edge(UP, buff=0.45).shift(LEFT * 1.6)
-        seal = T("sea", 28, ELEC).next_to(pool, DOWN, buff=0.12)
+        seal = T("sea", 28, ELEC).next_to(pool, UP, buff=0.15)
         with self.say("spoon1") as t:
             self.wipe()
             self.play(FadeIn(stag), LaggedStart(*[FadeIn(b, scale=0.4) for b in met], lag_ratio=0.03), run_time=1.8)
@@ -511,7 +511,7 @@ class FunSpoonMug(LectureScene):
             ic = icon.scale_to_fit_height(1.0)
             box = VGroup(ic, words).arrange(LEFT if self.LANG == "ar" else RIGHT, buff=0.5)
             rows.add(box)
-        rows.arrange(DOWN, buff=0.75, aligned_edge=RIGHT if self.LANG == "ar" else LEFT).move_to(DOWN * 0.15)
+        rows.arrange(DOWN, buff=0.75, aligned_edge=RIGHT if self.LANG == "ar" else LEFT).move_to(UP * 0.35)
         with self.say("recap") as t:
             self.wipe()
             self.wait(rt(t.duration * 0.35, 0))
