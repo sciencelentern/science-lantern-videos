@@ -305,12 +305,13 @@ class L01Bonding(MetLecture):
             self.play(*[c[0].animate.set_stroke(GOLD, 6) for c in cards], run_time=0.8)
 
         # ---- atom ---------------------------------------------------------------------------------------------------------
-        na = bohr("11+", [2, 8, 1], LEFT * 3.0 + DOWN * 0.05, radii=(0.6, 1.25, 1.95), nuc_r=0.36)
+        na = bohr("11+", [2, 8, 1], LEFT * 4.0 + DOWN * 0.05, radii=(0.6, 1.25, 1.95), nuc_r=0.36)
         val = na.es[-1]
         val_l = T("valence electron", 26, GOLD, BOLD).next_to(val, RIGHT, buff=0.3)
         info = VGroup(T("Sodium (Na)", 40, WHITE, HEAVY), T("11 electrons:  2 · 8 · 1", 30, GREY_A, BOLD),
                       T("inner shells: tightly held", 26, ELEC), T("outer electron: loosely held,", 26, GOLD),
-                      T("takes part in bonding", 26, GOLD), T("(simplified shell picture)", 20, GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.2).move_to(RIGHT * 3.4)
+                      T("takes part in bonding", 26, GOLD), T("(simplified shell picture)", 20, GREY_B)).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        info.shift(RIGHT * (1.4 - info.get_left()[0]))
         with self.say("atom") as t:
             self.play(FadeOut(cards), run_time=0.5)
             self.play(GrowFromCenter(na.nuc), Create(na.rings), run_time=1.0)
@@ -337,14 +338,14 @@ class L01Bonding(MetLecture):
         # ---- 2. bond energy curve ----------------------------------------------------------------------------------
         ax = Axes(x_range=[0.6, 3.0, 0.5], y_range=[-2.2, 2.2, 1], x_length=6.6, y_length=5.2, tips=True,
                   axis_config={"color": GREY_B, "include_ticks": False}).move_to(LEFT * 2.9 + DOWN * 0.05)
-        xl = T("distance between atoms  r", 22, GREY_B).next_to(ax.x_axis, DOWN, buff=0.1).align_to(ax, RIGHT)
+        xl = T("distance r", 22, GREY_B).next_to(ax.x_axis.get_end(), UP, buff=0.15).shift(LEFT * 0.5)
         yl = T("energy", 22, GREY_B).next_to(ax.y_axis, UP, buff=0.05)
         attr = ax.plot(lambda r: -2 / r ** 6, x_range=[0.98, 3.0, 0.01], color=BLUE_M, stroke_width=4)
         rep = ax.plot(lambda r: 1 / r ** 12, x_range=[0.95, 3.0, 0.01], color=RED_M, stroke_width=4)
         net = ax.plot(lj, x_range=[0.86, 3.0, 0.01], color=GOLD, stroke_width=6)
-        la = T("attraction", 24, BLUE_M, BOLD).next_to(ax.c2p(1.7, -2 / 1.7 ** 6), DOWN, buff=0.15).shift(RIGHT * 0.4)
+        la = T("attraction", 24, BLUE_M, BOLD).next_to(ax.c2p(1.12, -1.9), RIGHT, buff=0.2)
         lr = T("repulsion", 24, RED_M, BOLD).next_to(ax.c2p(1.02, 0.8), RIGHT, buff=0.2)
-        ln = T("net energy", 24, GOLD, BOLD).next_to(ax.c2p(2.3, lj(2.3)), UP, buff=0.15)
+        ln = T("net energy", 24, GOLD, BOLD).next_to(ax.c2p(1.75, -0.55), RIGHT, buff=0.1)
         rr = ValueTracker(2.8)
         A0 = np.array([2.4, 1.6, 0])
         atoms = always_redraw(lambda: VGroup(Circle(0.32, fill_color=GREY_B, fill_opacity=1, stroke_width=0).move_to(A0),
@@ -363,8 +364,8 @@ class L01Bonding(MetLecture):
         r0l = DashedLine(ax.c2p(1.0, 0), ax.c2p(1.0, -1.0), color=WHITE, dash_length=0.08)
         r0t = MathTex("r_0", font_size=40).next_to(ax.c2p(1.0, 0), UP, buff=0.1)
         e0a = DoubleArrow(ax.c2p(1.35, 0), ax.c2p(1.35, -1.0), buff=0, color=GOLD, stroke_width=4, tip_length=0.2)
-        e0t = VGroup(MathTex("E_0", font_size=40, color=GOLD), T("= bond energy", 24, GOLD, BOLD)).arrange(RIGHT, buff=0.15).next_to(e0a, RIGHT, buff=0.15)
-        f0 = T("at r₀: attraction = repulsion,  net force = 0", 24, WHITE, BOLD).move_to(RIGHT * 3.1 + DOWN * 0.3)
+        e0t = VGroup(MathTex("E_0", font_size=40, color=GOLD), T("= bond energy", 24, GOLD, BOLD)).arrange(RIGHT, buff=0.15).next_to(e0a, RIGHT, buff=0.15).shift(DOWN * 0.25)
+        f0 = T("at r₀: attraction = repulsion\nnet force = 0", 26, WHITE, BOLD).move_to(RIGHT * 3.9 + DOWN * 0.3)
         sc = T("r₀ ≈ 0.2 – 0.4 nm", 26, GREY_A, BOLD).next_to(f0, DOWN, buff=0.3)
         with self.say("curve2") as t:
             self.play(rr.animate.set_value(1.0), run_time=1.0)
@@ -397,7 +398,7 @@ class L01Bonding(MetLecture):
         for j in range(4):
             for i in range(8):
                 plus = (i + j) % 2 == 0
-                lat.add(ion(0.22 if plus else 0.36, ION_P if plus else ION_N, "+" if plus else "−", [-2.8 + i * a, -1.2 + j * a, 0], 22))
+                lat.add(ion(0.22 if plus else 0.36, ION_P if plus else ION_N, "+" if plus else "−", [-4.2 + i * a, -1.2 + j * a, 0], 22))
         top = VGroup(*[lat[j * 8 + i] for j in (2, 3) for i in range(8)])
         clash = VGroup(*[Line(lat[8 + i].get_center() + UP * 0.25, lat[8 + i].get_center() + UP * 0.55, stroke_color=RED_M, stroke_width=6) for i in range(1, 8)])
         with self.say("ionic2") as t:
@@ -407,8 +408,8 @@ class L01Bonding(MetLecture):
             self.play(top.animate.shift(RIGHT * a), run_time=1.0)
             self.play(Create(clash), run_time=0.5)
             self.play(top.animate.shift(UP * 0.8).rotate(0.06), FadeOut(clash), run_time=0.7)
-            self.play(FadeIn(stamp("BRITTLE", RED_M).move_to(RIGHT * 4.6 + UP * 1.6)), run_time=0.4)
-            self.play(FadeIn(T("no free electrons → insulator", 26, GREY_A, BOLD).move_to(RIGHT * 4.6 + DOWN * 0.4)), run_time=0.6)
+            self.play(FadeIn(stamp("BRITTLE", RED_M).move_to(RIGHT * 4.6 + UP * 1.3)), run_time=0.4)
+            self.play(FadeIn(T("no free electrons\n→ insulator", 26, GREY_A, BOLD).move_to(RIGHT * 4.6 + DOWN * 0.7)), run_time=0.6)
 
         # ---- 4. covalent -------------------------------------------------------------------------------------------------------
         cc = LEFT * 3.4 + DOWN * 0.1
@@ -438,12 +439,12 @@ class L01Bonding(MetLecture):
             self.play(Create(ang), FadeIn(ang_l), run_time=0.8)
             self.play(Create(hc[0]), FadeIn(hc[1]), FadeIn(hc_l), run_time=rt(t.duration * 0.25))
 
-        ex = VGroup(chip("diamond", GREY_A, 22), chip("silicon carbide", GREY_A, 22), chip("silicon", GREY_A, 22)).arrange(RIGHT, buff=0.3).move_to(DOWN * 2.3)
+        ex = VGroup(chip("diamond", GREY_A, 22), chip("silicon carbide", GREY_A, 22), chip("silicon", GREY_A, 22)).arrange(RIGHT, buff=0.3).move_to(LEFT * 1.3 + DOWN * 2.3)
         with self.say("covalent2") as t:
             self.play(FadeIn(ex), run_time=0.6)
-            self.play(FadeIn(stamp("HARD", GREEN_M).move_to(RIGHT * 1.0 + UP * 2.2)), run_time=0.4)
+            self.play(FadeIn(stamp("HARD", GREEN_M).move_to(LEFT * 0.2 + UP * 2.3)), run_time=0.4)
             self.wait(rt(t.duration * 0.45, 0))
-            self.play(FadeIn(stamp("BRITTLE", RED_M).move_to(RIGHT * 5.1 + DOWN * 1.2)), run_time=0.4)
+            self.play(FadeIn(stamp("BRITTLE", RED_M).move_to(RIGHT * 4.9 + DOWN * 2.3)), run_time=0.4)
 
         # ---- 5. metallic ---------------------------------------------------------------------------------------------------------
         mc = DOWN * 0.15
@@ -516,8 +517,8 @@ class L01Bonding(MetLecture):
         c1, p1 = chain(1.2)
         c2, p2 = chain(-0.2)
         weak = VGroup(*[DashedLine(p1[k] + DOWN * 0.12, p2[k] + UP * 0.12, color=GREY_B, dash_length=0.08) for k in range(0, 10, 2)])
-        l1 = T("strong covalent bonds along each chain", 22, GREEN_M, BOLD).move_to(LEFT * 3.95 + UP * 2.05)
-        l2 = T("weak secondary bonds between chains", 22, GREY_A, BOLD).move_to(LEFT * 3.95 + DOWN * 1.05)
+        l1 = T("strong covalent bonds along each chain", 26, GREEN_M, BOLD).move_to(LEFT * 3.95 + UP * 2.05)
+        l2 = T("weak secondary bonds between chains", 26, GREY_A, BOLD).move_to(LEFT * 3.95 + DOWN * 1.05)
 
         def water(c, rot=0):
             c = np.array(c, float)
@@ -551,8 +552,8 @@ class L01Bonding(MetLecture):
 
         mats = VGroup(*[VGroup(Dot(at(*w), radius=0.09, color=WHITE), T(n, 22, WHITE, BOLD).next_to(at(*w), d, buff=0.1))
                         for n, w, d in (("NaCl", (0.9, 0.08, 0.02), UP), ("MgO", (0.75, 0.22, 0.03), UP), ("Al₂O₃", (0.55, 0.42, 0.03), UP),
-                                        ("SiC", (0.12, 0.85, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), UP), ("Cu, Fe", (0.02, 0.05, 0.93), RIGHT),
-                                        ("intermetallics", (0.3, 0.1, 0.6), LEFT), ("Si", (0.0, 0.8, 0.2), RIGHT))])
+                                        ("SiC", (0.22, 0.75, 0.03), UP), ("diamond", (0.0, 0.97, 0.03), DOWN), ("Cu, Fe", (0.02, 0.05, 0.93), LEFT),
+                                        ("intermetallics", (0.3, 0.12, 0.58), RIGHT), ("Si", (0.0, 0.72, 0.28), RIGHT))])
         with self.say("mixed") as t:
             self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.play(Create(tri), FadeIn(corner), run_time=1.0)
@@ -621,15 +622,15 @@ class L01Bonding(MetLecture):
             lv.add(VGroup(Line(axa.c2p(lo, E), axa.c2p(hi, E), stroke_color=WHITE, stroke_width=3), T(lab_, 22, GREY_A, BOLD).next_to(axa.c2p(lo, E), LEFT, buff=0.15)))
             mids.add(Dot(axa.c2p((lo + hi) / 2, E), radius=0.09, color=RED_M))
         mline = Line(mids[0].get_center(), mids[2].get_center(), stroke_color=RED_M, stroke_width=4)
-        ml = T("mean spacing grows\nwith temperature", 24, RED_M, BOLD).move_to(RIGHT * 4.5 + UP * 1.2)
+        ml = T("● mean spacing grows\n   with temperature", 26, RED_M, BOLD).move_to(RIGHT * 4.4 + UP * 0.9)
         arr = Arrow(ml.get_bottom() + DOWN * 0.1, mids[2].get_center() + RIGHT * 0.2, buff=0.1, color=RED_M, stroke_width=4)
-        asym = T("steep inside, gentle outside\n→ thermal expansion", 24, GOLD, BOLD).move_to(RIGHT * 4.5 + DOWN * 1.2)
+        asym = T("steep inside, gentle outside\n→ thermal expansion", 26, GOLD, BOLD).move_to(RIGHT * 4.5 + DOWN * 1.2)
         with self.say("alpha") as t:
             self.play(FadeOut(Group(*[m for m in self.mobjects if m is not self.chap])), run_time=0.5)
             self.play(Create(axa), Create(well), run_time=1.0)
             for k_ in range(3):
                 self.play(Create(lv[k_]), FadeIn(mids[k_], scale=0.5), run_time=0.7)
-            self.play(Create(mline), FadeIn(ml), GrowArrow(arr), run_time=1.0)
+            self.play(Create(mline), FadeIn(ml), run_time=1.0)
             self.wait(rt(t.duration * 0.25, 0))
             self.play(FadeIn(asym), run_time=0.6)
 
@@ -639,8 +640,8 @@ class L01Bonding(MetLecture):
         tbl = self.table(hdr, rows, [3.2, 2.9, 3.2, 2.9], size=28).move_to(UP * 0.3)
         trends = VGroup(Arrow(UP * 0.9, DOWN * 0.9, buff=0, color=GREEN_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][1].get_x()),
                         Arrow(UP * 0.9, DOWN * 0.9, buff=0, color=GREEN_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][2].get_x()),
-                        Arrow(DOWN * 0.9, UP * 0.9, buff=0, color=RED_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][3].get_x()))
-        tr_l = VGroup(T("rises", 22, GREEN_M, BOLD), T("rises", 22, GREEN_M, BOLD), T("falls", 22, RED_M, BOLD))
+                        Arrow(UP * 0.9, DOWN * 0.9, buff=0, color=RED_M, stroke_width=6).next_to(tbl, DOWN, buff=0.1).set_x(tbl[0][3].get_x()))
+        tr_l = VGroup(T("rises", 24, GREEN_M, BOLD), T("rises", 24, GREEN_M, BOLD), T("falls", 24, RED_M, BOLD))
         for a_, l_ in zip(trends, tr_l):
             l_.next_to(a_, RIGHT, buff=0.1)
         with self.say("data") as t:

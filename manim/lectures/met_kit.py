@@ -55,9 +55,9 @@ class MetLecture(LectureScene):
             done = i + 1 < self.NUM
             bg = RoundedRectangle(width=3.05, height=1.1, corner_radius=0.14, fill_color=GOLD if cur else PANEL, fill_opacity=1 if cur else 0.95,
                                   stroke_color=GOLD if (cur or done) else GREY_D, stroke_width=3 if cur else 2)
-            n = T(f"{i + 1:02d}", 26, BLACK if cur else GOLD, HEAVY)
-            t = fitw(T(name, 22, BLACK if cur else WHITE, BOLD), 2.15)
-            row = VGroup(n, t).arrange(RIGHT, buff=0.2)
+            n = T(f"{i + 1:02d}", 22, BLACK if cur else GOLD, HEAVY)
+            t = fitw(T(name, 24, BLACK if cur else WHITE, BOLD), 2.8)
+            row = VGroup(n, t).arrange(DOWN, buff=0.1)
             tiles.add(VGroup(bg, row.move_to(bg)))
         tiles.arrange_in_grid(rows=3, cols=4, buff=(0.2, 0.22)).move_to(DOWN * 0.15)
         head = T(f"{SERIES}: the course", 30, GOLD, HEAVY).next_to(tiles, UP, buff=0.35)
