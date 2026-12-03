@@ -79,6 +79,15 @@ class YouthShort(LectureScene):
                                fill_color=color or self.ACCENT, fill_opacity=1, stroke_width=0)
         return VGroup(box, t).move_to(pos)
 
+    def until(self, tr, frac):
+        """Wait until a fraction of the current voiceover has elapsed."""
+        t = tr.start_t + tr.duration * frac - self.renderer.time
+        if t > 0.05:
+            self.wait(t)
+
+    def row(self, *items, buff=0.35):
+        return Group(*items).arrange(RIGHT, buff=buff)
+
     def shake(self, m, amp=0.12, n=6, rt_=0.4):
         def upd(mob, alpha):
             mob.move_to(c + RIGHT * amp * np.sin(alpha * n * TAU) * (1 - alpha))
