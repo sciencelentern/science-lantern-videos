@@ -184,7 +184,7 @@ class L11bFatigueCreep(Workshop):
         rodd = VGroup(Rectangle(width=0.7, height=2.8, fill_color="#AEB6BF", fill_opacity=0.9, stroke_color=WHITE, stroke_width=2),
                       DoubleArrow(UP * 1.45, UP * 2.2, buff=0, color=GOLD, stroke_width=4, tip_length=0.18),
                       DoubleArrow(DOWN * 1.45, DOWN * 2.2, buff=0, color=GOLD, stroke_width=4, tip_length=0.18)).move_to(LEFT * 5.3 + DOWN * 0.45).scale(0.85)
-        rl = T("±40 kN", 24, GOLD, HEAVY).next_to(rodd, RIGHT, buff=0.15).shift(UP * 1.2)
+        rl = T("±40 kN", 24, GOLD, HEAVY).next_to(rodd, LEFT, buff=0.15).shift(UP * 1.2)
         l3 = self.math_lines([r"\sigma_{allow} = \frac{310}{2} = 155\ \text{MPa}",
                               r"A = \frac{F}{\sigma} = \frac{40\,000\ \text{N}}{155 \times 10^{6}\ \text{Pa}} = 2.58 \times 10^{-4}\ \text{m}^2",
                               r"d = \sqrt{\frac{4A}{\pi}} = 0.0181\ \text{m}",
