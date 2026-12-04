@@ -34,6 +34,8 @@ ThumbMet02A landscape.cfg lectures/metallurgy-02a_counting-atoms-in-a-unit-cell_
 ThumbMet02B landscape.cfg lectures/metallurgy-02b_relating-a-and-R_EN_16x9
 ThumbMet02C landscape.cfg lectures/metallurgy-02c_coordination-and-packing-factor_EN_16x9
 ThumbMet02D landscape.cfg lectures/metallurgy-02d_density-calculations_EN_16x9
+ThumbMet02E landscape.cfg lectures/metallurgy-02e_miller-indices-step-by-step_EN_16x9
+ThumbMet02F landscape.cfg lectures/metallurgy-02f_linear-and-planar-density_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9

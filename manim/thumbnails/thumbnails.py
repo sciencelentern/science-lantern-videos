@@ -773,3 +773,58 @@ class ThumbMet02D(_WorkshopThumb):
         for m in (rho, cu):
             m.set_stroke(BLACK, 8, background=True)
         return VGroup(box, rho, cu)
+
+
+def _mini_cube(c, s, th=-2.0, ph=0.42):
+    def sp(p):
+        x, y, z = np.array(p, float) - 0.5
+        xr = x * np.cos(th) - y * np.sin(th)
+        yr = x * np.sin(th) + y * np.cos(th)
+        return np.array(c, float) + s * np.array([xr, z * np.cos(ph) + yr * np.sin(ph), 0.0])
+    V = [(i, j, k) for k in (0, 1) for j in (0, 1) for i in (0, 1)]
+    E = [(0, 1), (1, 3), (3, 2), (2, 0), (4, 5), (5, 7), (7, 6), (6, 4), (0, 4), (1, 5), (2, 6), (3, 7)]
+    g = VGroup(*[Line(sp(V[a]), sp(V[b]), stroke_color=WHITE, stroke_width=5) for a, b in E])
+    return g, sp
+
+
+class ThumbMet02E(_WorkshopThumb):
+    NUM, LETTER = 2, "E"
+    TITLE = [("MILLER", WHITE), ("INDICES", GOLD)]
+    SUB = "directions & planes, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        cube, sp = _mini_cube([3.8, 0.4, 0], 3.3)
+        pl = Polygon(sp((1, 0, 0)), sp((0, 1, 0)), sp((0, 0, 1)), fill_color="#F5B041", fill_opacity=0.55, stroke_color="#F5B041", stroke_width=6)
+        ar = Arrow(sp((0, 0, 0)), sp((1, 1, 1)), buff=0, stroke_width=12, color="#FF5A36", max_tip_length_to_length_ratio=0.12)
+        l1 = MathTex(r"(1\,1\,1)", font_size=80, color="#F5B041").move_to([2.2, -2.75, 0])
+        l2 = MathTex(r"[1\,1\,1]", font_size=80, color="#FF5A36").move_to([5.4, -2.75, 0])
+        for m in (l1, l2):
+            m.set_stroke(BLACK, 8, background=True)
+        return VGroup(cube, pl, ar, l1, l2)
+
+
+class ThumbMet02F(_WorkshopThumb):
+    NUM, LETTER = 2, "F"
+    TITLE = [("ATOMS PER", WHITE), ("PLANE", GOLD)]
+    SUB = "linear & planar density, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([4.1, 0.0, 0])
+        u = 0.78
+        sd = 4.0
+        P = [np.array([0, 0, 0]), np.array([sd, 0, 0]), np.array([sd / 2, sd * np.sqrt(3) / 2, 0])]
+        cen = sum(P) / 3
+        f = lambda q: c + (q - cen) * u
+        tri = Polygon(*[f(p) for p in P], stroke_color=WHITE, stroke_width=6)
+        pts = P + [(P[i] + P[(i + 1) % 3]) / 2 for i in range(3)]
+        g = VGroup()
+        for q in pts:
+            circ = Circle(u).move_to(f(q))
+            g.add(Difference(circ, tri, fill_color="#5D6D7E", fill_opacity=0.5, stroke_width=1, stroke_color=GREY_B))
+            g.add(Intersection(circ, tri, fill_color="#F5B041", fill_opacity=1, stroke_color=WHITE, stroke_width=3))
+        g.add(tri)
+        lab = MathTex(r"(1\,1\,1)", font_size=84, color=GOLD).move_to(c + DOWN * 2.9)
+        lab.set_stroke(BLACK, 8, background=True)
+        return VGroup(g, lab)
