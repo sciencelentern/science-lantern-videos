@@ -219,6 +219,8 @@ def main():
         short = SHORT
     if a.lang == "ar":                      # Arabic value labels are longer
         L["xmax"] -= 170 if not a.portrait else 150
+        if not a.portrait:                  # Tajawal is taller: lift title/subtitle clear of the tick labels
+            L["title"], L["sub"] = (80, 62, "left", 50), (80, 114, "left", 26)
     n = a.top
     row = (L["bottom"] - L["top"]) / n
     bar_h = row * 0.74
