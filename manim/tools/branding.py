@@ -79,7 +79,7 @@ def lockup(size=1.6, stacked=False):
     return VGroup(m, w).arrange(RIGHT, buff=0.45)
 
 
-def play_outro(scene, sources, portrait=False, hold=7.0):
+def play_outro(scene, sources, portrait=False, hold=7.0, heading="Sources", font="Inter", rtl=False):
     """Clear the screen, show logo + name, then the list of sources."""
     if scene.mobjects:
         scene.play(*[FadeOut(m) for m in scene.mobjects], run_time=0.6)
@@ -91,13 +91,15 @@ def play_outro(scene, sources, portrait=False, hold=7.0):
         head = VGroup(mark, wm).arrange(RIGHT, buff=0.4).move_to(UP * 2.5)
     scene.play(FadeIn(mark, scale=0.6), run_time=0.8)
     scene.play(LaggedStart(*[FadeIn(s, shift=UP * 0.15) for s in wm], lag_ratio=0.4), run_time=0.9)
-    title = Text("Sources", font="Inter", weight=BOLD, font_size=30 if not portrait else 34, color=GOLD)
-    lines = VGroup(*[Text("• " + s, font="Inter", font_size=22 if not portrait else 24, color=GREY_A) for s in sources])
+    title = Text(heading, font=font, weight=BOLD, font_size=30 if not portrait else 34, color=GOLD)
+    mark = "\u200f• " if rtl else "• "          # RLM keeps an Arabic line right-to-left even if it holds Latin
+    lines = VGroup(*[Text(mark + s, font=font, font_size=22 if not portrait else 24, color=GREY_A) for s in sources])
     max_w = 12.4 if not portrait else 8.2
     for ln in lines:
         if ln.width > max_w:
             ln.scale_to_fit_width(max_w)
-    block = VGroup(title, lines.arrange(DOWN, aligned_edge=LEFT, buff=0.16)).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+    edge = RIGHT if rtl else LEFT
+    block = VGroup(title, lines.arrange(DOWN, aligned_edge=edge, buff=0.16)).arrange(DOWN, aligned_edge=edge, buff=0.3)
     if portrait:
         block.next_to(head, DOWN, buff=0.8)
         if block.height > 7.5:

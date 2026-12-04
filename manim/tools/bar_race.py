@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 FLAGS = ROOT / "assets" / "flags"
 for f in Path("/usr/share/fonts/opentype/inter").glob("Inter-*.otf"):
     font_manager.fontManager.addfont(str(f))
+for f in Path("/usr/local/share/fonts/arabic").glob("Tajawal-*.ttf"):
+    font_manager.fontManager.addfont(str(f))
 plt.rcParams["font.family"] = "Inter"
 
 BG = "#0E1117"
@@ -49,6 +51,37 @@ def money(v):
     return f"${v / 1e9:.0f}B"
 
 
+NAMES_AR = {"US": "الولايات المتحدة", "CN": "الصين", "JP": "اليابان", "DE": "ألمانيا", "FR": "فرنسا",
+            "GB": "المملكة المتحدة", "IT": "إيطاليا", "BR": "البرازيل", "CA": "كندا", "IN": "الهند", "RU": "روسيا",
+            "ES": "إسبانيا", "MX": "المكسيك", "KR": "كوريا الجنوبية", "AU": "أستراليا", "NL": "هولندا",
+            "SA": "السعودية", "CH": "سويسرا", "SE": "السويد", "AR": "الأرجنتين", "IR": "إيران", "ID": "إندونيسيا",
+            "PK": "باكستان", "NG": "نيجيريا", "BD": "بنغلاديش", "ET": "إثيوبيا", "EG": "مصر", "PH": "الفلبين",
+            "VN": "فيتنام", "TR": "تركيا"}
+NAMES_AR_P = dict(NAMES_AR, US="أمريكا", GB="بريطانيا", KR="كوريا ج.")
+
+
+def ar(s):
+    """Matplotlib >= 3.11 lays out Arabic itself (joining + right-to-left); no reshaping needed."""
+    return s
+
+
+def _num(x):
+    return f"{x:.0f}" if abs(x - round(x)) < 1e-9 or x >= 10 else f"{x:.1f}"
+
+
+def money_ar(v):
+    if v >= 1e12:
+        return ar(f"{_num(v / 1e12)} تريليون $")
+    return ar(f"{v / 1e9:.0f} مليار $")
+
+
+def count_ar(v):
+    if v >= 1e9:
+        x = v / 1e9
+        return ar(f"{x:.0f} مليار" if abs(x - round(x)) < 1e-9 else f"{x:.2f} مليار")
+    return ar(f"{v / 1e6:.0f} مليون")
+
+
 def count(v):
     if v >= 1e9:
         if abs(v / 1e9 - round(v / 1e9)) < 1e-9:
@@ -58,6 +91,7 @@ def count(v):
 
 
 FORMATS = {"money": money, "count": count}
+FORMATS_AR = {"money": money_ar, "count": count_ar}
 
 
 def make_audio(path, seconds, tick_times, event_times, sr=44100, seed=7):
@@ -147,10 +181,14 @@ def main():
     ap.add_argument("--hold-end", type=float, default=4.0)
     ap.add_argument("--fmt", choices=list(FORMATS), default="money")
     ap.add_argument("--no-audio", action="store_true")
+    ap.add_argument("--lang", choices=["en", "ar"], default="en")
     ap.add_argument("--color", action="append", default=[], help="ISO2=#hex, e.g. CN=#FF5A5F (repeatable)")
     a = ap.parse_args()
 
-    fmt = FORMATS[a.fmt]
+    fmt = (FORMATS_AR if a.lang == "ar" else FORMATS)[a.fmt]
+    if a.lang == "ar":
+        plt.rcParams["font.family"] = "Tajawal"
+        a.title, a.subtitle, a.note = ar(a.title), ar(a.subtitle), ar(a.note)
     vals, meta = load(a.data)
     years = sorted({y for s in vals.values() for y in s})
     y_first, y_last = years[0], years[-1]
@@ -161,6 +199,8 @@ def main():
         if meta[c][0] in fixed:
             color[c] = fixed[meta[c][0]]
     events = json.load(open(a.events)) if a.events else []
+    if a.lang == "ar":
+        events = [[y, ar(t)] for y, t in events]
     flags = {}
     for c in ids:
         p = FLAGS / f"{meta[c][0]}.png"
@@ -177,6 +217,8 @@ def main():
                  title=(80, 78, "left", 50), sub=(80, 132, "left", 27), year=(1850, 985, "right", 150),
                  event=(1850, 735, "right", 34), note=(80, 1045, "left", 19), tick_fs=20)
         short = SHORT
+    if a.lang == "ar":                      # Arabic value labels are longer
+        L["xmax"] -= 170 if not a.portrait else 150
     n = a.top
     row = (L["bottom"] - L["top"]) / n
     bar_h = row * 0.74
@@ -236,7 +278,10 @@ def main():
             w = max(cur[c] * scale, 2)
             ax.add_patch(FancyBboxPatch((L["x0"], yc - bar_h / 2), w, bar_h, boxstyle="round,pad=0,rounding_size=8",
                                         fc=color[c], ec="none", alpha=alpha, zorder=2))
-            name = short.get(meta[c][1], meta[c][1])
+            if a.lang == "ar":
+                name = ar((NAMES_AR_P if a.portrait else NAMES_AR).get(meta[c][0], meta[c][1]))
+            else:
+                name = short.get(meta[c][1], meta[c][1])
             ax.text(L["name_x"], yc, name, color="white", fontsize=L["name_fs"], fontweight="bold", ha="right",
                     va="center", alpha=alpha, zorder=3)
             fx = L["x0"] + w + 12

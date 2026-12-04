@@ -68,3 +68,43 @@ class OutroPopPortrait(Scene):
         self.camera.frame_height = 16
         self.camera.background_color = NAVY
         play_outro(self, POP_SOURCES_P, portrait=True, hold=5.0)
+
+
+GDP_SOURCES_AR = [
+    "البنك الدولي، مؤشرات التنمية العالمية: الناتج المحلي الإجمالي (بالدولار الجاري)",
+    "آخر تحديث 11 نوفمبر 2026؛ القيم غير معدّلة حسب التضخم",
+    "صور الأعلام من مكتبة Twemoji برخصة CC-BY 4.0",
+]
+POP_SOURCES_AR = [
+    "البنك الدولي، مؤشرات التنمية العالمية: إجمالي السكان",
+    "آخر تحديث 11 نوفمبر 2026؛ تقديرات الأمم المتحدة قد تختلف بسنة أو سنتين",
+    "صور الأعلام من مكتبة Twemoji برخصة CC-BY 4.0",
+]
+
+
+def _ar_outro(scene, sources, portrait):
+    scene.camera.background_color = NAVY
+    if portrait:
+        scene.camera.frame_width = 9
+        scene.camera.frame_height = 16
+    play_outro(scene, sources, portrait=portrait, hold=5.0, heading="المصادر", font="Tajawal", rtl=True)
+
+
+class OutroGDP_AR(Scene):
+    def construct(self):
+        _ar_outro(self, GDP_SOURCES_AR, False)
+
+
+class OutroGDPPortrait_AR(Scene):
+    def construct(self):
+        _ar_outro(self, GDP_SOURCES_AR, True)
+
+
+class OutroPop_AR(Scene):
+    def construct(self):
+        _ar_outro(self, POP_SOURCES_AR, False)
+
+
+class OutroPopPortrait_AR(Scene):
+    def construct(self):
+        _ar_outro(self, POP_SOURCES_AR, True)
