@@ -1013,3 +1013,58 @@ class ThumbMet05B(_WorkshopThumb):
         d1 = Dot(ax.c2p(0.0525, _ss_curve(0.0525)), radius=0.16, color="#5DADE2")
         d2 = Dot(ax.c2p(0.55, 1.0), radius=0.16, color="#F5B041")
         return VGroup(ax, cv, off, d1, d2)
+
+
+
+class ThumbMet06(_MetLectureThumb):
+    NUM = 6
+    TITLE = [("MAKE METALS", WHITE), ("STRONGER", GOLD)]
+    SUB = "grain size, alloying and cold work"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.2, 0.1, 0])
+        g = VGroup()
+        for j in range(6):
+            for i in range(7):
+                g.add(Circle(0.27, fill_color="#9AA5B1", fill_opacity=1, stroke_color=WHITE, stroke_width=2).move_to(c + np.array([(i - 3) * 0.72, (j - 2.5) * 0.72, 0])))
+        for p in ((-1, 1), (1, -1), (2, 1)):
+            g[(p[1] + 2) * 7 + p[0] + 3].set_fill("#EC7063")
+        wall = Line(c + UP * 2.3 + RIGHT * 1.08, c + DOWN * 2.3 + RIGHT * 1.08, stroke_color=GOLD, stroke_width=12)
+        syms = VGroup(*[VGroup(Line(LEFT * 0.3, RIGHT * 0.3), Line(ORIGIN, UP * 0.5)).set_stroke("#F5B041", 12).move_to(c + np.array([0.6 - k * 0.75, -0.2, 0])) for k in range(3)])
+        for m in syms:
+            m.set_stroke(BLACK, 22, background=True)
+        return VGroup(g, wall, syms)
+
+
+class ThumbMet06A(_WorkshopThumb):
+    NUM, LETTER = 6, "A"
+    TITLE = [("SCHMID'S", WHITE), ("LAW", GOLD)]
+    SUB = "resolved shear stress, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([4.3, 0.2, 0])
+        eq = MathTex(r"\tau_R = \sigma\cos\phi\cos\lambda", font_size=62, color=GOLD).move_to(c + DOWN * 1.7 + LEFT * 0.4)
+        eq.set_stroke(BLACK, 8, background=True)
+        o = c + UP * 0.2 + LEFT * 0.3
+        ax_ = Arrow(o + DOWN * 0.3, o + UP * 2.2, buff=0, color=WHITE, stroke_width=12)
+        n = Arrow(o, o + 1.9 * np.array([-0.707, 0.707, 0]), buff=0, color="#5DADE2", stroke_width=12)
+        d = Arrow(o, o + 1.9 * np.array([0.816, 0.577, 0]), buff=0, color="#58D68D", stroke_width=12)
+        return VGroup(ax_, n, d, eq)
+
+
+class ThumbMet06B(_WorkshopThumb):
+    NUM, LETTER = 6, "B"
+    TITLE = [("HALL-PETCH", WHITE), ("& COLD WORK", GOLD)]
+    SUB = "grain size and %CW, step by step"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        c = np.array([4.2, 0.2, 0])
+        ax = Axes(x_range=[0, 1, 1], y_range=[0, 1, 1], x_length=4.6, y_length=3.6, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c + UP * 0.4)
+        ln = ax.plot(lambda x: 0.2 + 0.7 * x, x_range=[0, 1], color=GOLD, stroke_width=12)
+        eq = MathTex(r"\sigma_y = \sigma_0 + k_y d^{-1/2}", font_size=56, color=WHITE).next_to(ax, DOWN, buff=0.3).shift(LEFT * 0.4)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(ax, ln, eq)

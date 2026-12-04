@@ -44,7 +44,7 @@ class MetLecture(LectureScene):
     def title_card(self):
         kick = T(SERIES.upper(), 26, GREY_B, BOLD)
         num = chip(f"LECTURE {self.NUM:02d}", GOLD, 26)
-        title = T(self.TITLE, 76, WHITE, HEAVY)
+        title = fitw(T(self.TITLE, 76, WHITE, HEAVY), 12.6)
         sub = T(self.SUBTITLE, 32, GOLD, BOLD)
         return VGroup(kick, num, title, sub).arrange(DOWN, buff=0.35).move_to(UP * 0.2)
 

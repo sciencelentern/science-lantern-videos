@@ -14,6 +14,8 @@ WORKSHOPS = {
     3: [("A", "Vacancy calculations"), ("B", "Composition: wt% and at%"), ("C", "Grain size & Burgers vector")],
     4: [("A", "Fick's first law & the Arrhenius law"), ("B", "Fick's second law & the erf table")],
     5: [("A", "Stress, strain, Hooke & Poisson"), ("B", "Reading a stress-strain curve")],
+    6: [("A", "Schmid's law & resolved shear stress"), ("B", "Hall-Petch & cold work")],
+    7: [("A", "Tie lines & the lever rule"), ("B", "Eutectic calculations")],
 }
 
 

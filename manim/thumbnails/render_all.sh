@@ -46,6 +46,9 @@ ThumbMet04B landscape.cfg lectures/metallurgy-04b_fick2-and-erf_EN_16x9
 ThumbMet05 landscape.cfg lectures/metallurgy-05_mechanical-properties_EN_16x9
 ThumbMet05A landscape.cfg lectures/metallurgy-05a_stress-strain-hooke-poisson_EN_16x9
 ThumbMet05B landscape.cfg lectures/metallurgy-05b_reading-a-stress-strain-curve_EN_16x9
+ThumbMet06 landscape.cfg lectures/metallurgy-06_strengthening-mechanisms_EN_16x9
+ThumbMet06A landscape.cfg lectures/metallurgy-06a_schmids-law_EN_16x9
+ThumbMet06B landscape.cfg lectures/metallurgy-06b_hall-petch-and-cold-work_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9
