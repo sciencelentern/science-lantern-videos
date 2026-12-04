@@ -956,3 +956,60 @@ class ThumbMet04B(_WorkshopThumb):
         eq = MathTex(r"1 - \operatorname{erf}\!\left(\tfrac{x}{2\sqrt{Dt}}\right)", font_size=64, color=GOLD).move_to(c + DOWN * 2.6)
         eq.set_stroke(BLACK, 8, background=True)
         return VGroup(ax, curves, eq)
+
+
+def _ss_curve(e):
+    if e <= 0.04:
+        return 0.62 * e / 0.04
+    if e <= 0.55:
+        u = (e - 0.04) / 0.51
+        return 0.62 + 0.38 * (1 - (1 - u) ** 2.2)
+    u = (e - 0.55) / 0.30
+    return 1.0 - 0.18 * u ** 1.6
+
+
+class ThumbMet05(_MetLectureThumb):
+    NUM = 5
+    TITLE = [("BEND IT.", WHITE), ("BREAK IT.", GOLD)]
+    SUB = "stress, strain, strength and ductility"
+    ACCENT = "#EC7063"
+
+    def visual(self):
+        c = np.array([4.0, 0.0, 0])
+        ax = Axes(x_range=[0, 1, 1], y_range=[0, 1.1, 1], x_length=5.4, y_length=4.4, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c)
+        cv = ax.plot(_ss_curve, x_range=[0, 0.85, 0.005], color="#F5B041", stroke_width=12)
+        x = VGroup(Line(UL * 0.3, DR * 0.3), Line(UR * 0.3, DL * 0.3)).set_stroke("#EC7063", 12).move_to(ax.c2p(0.85, _ss_curve(0.85)))
+        return VGroup(ax, cv, x)
+
+
+class ThumbMet05A(_WorkshopThumb):
+    NUM, LETTER = 5, "A"
+    TITLE = [("STRESS &", WHITE), ("STRAIN", GOLD)]
+    SUB = "Hooke, Poisson and design, step by step"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        c = np.array([4.5, 0.3, 0])
+        eq1 = MathTex(r"\sigma = \frac{F}{A_0}", font_size=84, color=WHITE).move_to(c + UP * 1.3 + LEFT * 0.9)
+        eq2 = MathTex(r"\sigma = E\,\varepsilon", font_size=84, color=GOLD).move_to(c + DOWN * 1.3 + RIGHT * 0.3)
+        for e in (eq1, eq2):
+            e.set_stroke(BLACK, 8, background=True)
+        return VGroup(eq1, eq2)
+
+
+class ThumbMet05B(_WorkshopThumb):
+    NUM, LETTER = 5, "B"
+    TITLE = [("READ THE", WHITE), ("CURVE", GOLD)]
+    SUB = "E, yield, TS and ductility, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([4.1, 0.35, 0])
+        ax = Axes(x_range=[0, 1, 1], y_range=[0, 1.1, 1], x_length=5.0, y_length=4.0, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 4}).move_to(c)
+        cv = ax.plot(_ss_curve, x_range=[0, 0.85, 0.005], color=WHITE, stroke_width=9)
+        off = Line(ax.c2p(0.012, 0), ax.c2p(0.012 + 0.8 * 0.04 / 0.62, 0.8), stroke_color="#5DADE2", stroke_width=8)
+        d1 = Dot(ax.c2p(0.0525, _ss_curve(0.0525)), radius=0.16, color="#5DADE2")
+        d2 = Dot(ax.c2p(0.55, 1.0), radius=0.16, color="#F5B041")
+        return VGroup(ax, cv, off, d1, d2)

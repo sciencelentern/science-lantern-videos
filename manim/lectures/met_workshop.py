@@ -13,6 +13,7 @@ WORKSHOPS = {
         ("D", "Density calculations"), ("E", "Miller indices step by step"), ("F", "Linear & planar density")],
     3: [("A", "Vacancy calculations"), ("B", "Composition: wt% and at%"), ("C", "Grain size & Burgers vector")],
     4: [("A", "Fick's first law & the Arrhenius law"), ("B", "Fick's second law & the erf table")],
+    5: [("A", "Stress, strain, Hooke & Poisson"), ("B", "Reading a stress-strain curve")],
 }
 
 
