@@ -289,7 +289,9 @@ class L02Crystals(MetLecture):
         rng = np.random.default_rng(3)
         cry = VGroup(*[ball(LEFT * 3.4 + np.array([(i - 3) * 0.5, (j - 2.5) * 0.5, 0]), 0.21, ATOM_C) for i in range(7) for j in range(6)])
         amo_pts = []
-        while len(amo_pts) < 38:
+        tries = 0
+        while len(amo_pts) < 24 and tries < 20000:
+            tries += 1
             p = np.array([rng.uniform(-1.6, 1.6), rng.uniform(-1.35, 1.35), 0])
             if all(np.linalg.norm(p - q) > 0.46 for q in amo_pts):
                 amo_pts.append(p)
@@ -299,6 +301,7 @@ class L02Crystals(MetLecture):
         grid = VGroup(*[DashedLine(LEFT * 3.4 + np.array([-1.8, (j - 2.5) * 0.5, 0]), LEFT * 3.4 + np.array([1.8, (j - 2.5) * 0.5, 0]),
                                    color=GOLD, stroke_width=1.5, dash_length=0.08) for j in range(6)])
         with self.say("order") as t:
+            self.play(FadeOut(ob), run_time=0.4)
             self.set_chapter(1, "What is a crystal?")
             self.play(LaggedStart(*[FadeIn(b, scale=0.5) for b in cry], lag_ratio=0.02), FadeIn(lc), run_time=1.6)
             self.play(Create(grid), run_time=1.0)
@@ -576,10 +579,10 @@ class L02Crystals(MetLecture):
             nm = fitw(T(name, 24 if b_ - a_ > 300 else 18, WHITE, HEAVY), r.width - 0.1).move_to(r)
             labs.add(nm)
         ticks = VGroup()
-        for T_ in (912, 1394, 1538):
+        for T_, dx in ((912, 0), (1394, -0.45), (1538, 0.45)):
             ticks.add(VGroup(Line([tx(T_), y - 0.45, 0], [tx(T_), y + 0.45, 0], stroke_color=WHITE, stroke_width=3),
-                             T(f"{T_:,} °C", 22, WHITE, BOLD).move_to([tx(T_), y - 0.75, 0])))
-        ttl = T("Pure iron changes crystal structure as it heats", 32, WHITE, HEAVY).move_to(UP * 2.3)
+                             T(f"{T_:,} °C", 22, WHITE, BOLD).move_to([tx(T_) + dx, y - 0.75, 0])))
+        ttl = T("Pure iron changes crystal structure as it heats", 32, WHITE, HEAVY).move_to(UP * 2.55)
         sub1 = T("ferrite", 24, GREY_A).next_to(bar[0], UP, buff=0.15)
         sub2 = T("austenite", 24, GREY_A).next_to(bar[1], UP, buff=0.15)
         ic1 = cube_cell("bcc", -0.4, 0.42, s=1.2, c=[tx(456), -2.0, 0])
@@ -597,8 +600,8 @@ class L02Crystals(MetLecture):
             self.play(GrowFromEdge(bar[3], LEFT), FadeIn(labs[3]), FadeIn(ticks[2]), run_time=0.8)
 
         dens = VGroup(T("BCC: 68 % packed", 26, "#5DADE2", BOLD), T("→", 30, WHITE, HEAVY), T("FCC: 74 % packed", 26, "#E74C3C", BOLD),
-                      T("=  ~1 % smaller volume", 26, GOLD, HEAVY)).arrange(RIGHT, buff=0.25).move_to(UP * 1.45)
-        ar_ = Arrow(UP * 1.15 + RIGHT * tx(912), [tx(912), y + 0.45, 0], buff=0.05, color=GOLD, stroke_width=6)
+                      T("=  ~1 % smaller volume", 26, GOLD, HEAVY)).arrange(RIGHT, buff=0.25).move_to(UP * 1.75)
+        ar_ = Arrow(UP * 1.5 + RIGHT * tx(912), [tx(912), y + 0.45, 0], buff=0.05, color=GOLD, stroke_width=6)
         with self.say("poly2") as t:
             self.play(FadeIn(dens, shift=DOWN * 0.2), GrowArrow(ar_), run_time=1.0)
             self.play(Indicate(ticks[0], color=GOLD), run_time=1.0)
