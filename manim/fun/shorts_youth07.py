@@ -25,7 +25,7 @@ def streak(start, length=2.4, angle=-0.6, color=WHITE, width=6):
 class ShortGeminids(YouthShort):
     ACCENT = SKY
     N = {
-        "hook": "Next weekend, the sky is going to rain shooting stars. Up to a hundred and twenty an hour.",
+        "hook": "This month, the sky is going to rain shooting stars. Up to a hundred and twenty an hour.",
         "when": "It's the Geminid meteor shower. Best night: December thirteenth to fourteenth. And this year the Moon "
                 "is a thin crescent that sets early, so the sky stays dark.",
         "rock": "Here's the weird part. Most meteor showers come from comets. The Geminids come from a rocky asteroid "
