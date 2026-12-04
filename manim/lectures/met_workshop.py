@@ -19,6 +19,8 @@ WORKSHOPS = {
     8: [("A", "The lever rule in steels"), ("B", "Micrographs & steel names")],
     9: [("A", "Heat-treatment temperatures"), ("B", "Tempering & Ms calculations")],
     10: [("A", "Nucleation calculations"), ("B", "Avrami & TTT paths")],
+    11: [("A", "Fracture toughness calculations"), ("B", "Fatigue & creep calculations")],
+    12: [("A", "Cell potentials & galvanic series"), ("B", "Corrosion rates & Faraday's law")],
 }
 
 
