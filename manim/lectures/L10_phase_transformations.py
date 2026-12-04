@@ -354,7 +354,8 @@ class L10PhaseTransformations(MetLecture):
         fll = T("fast → martensite", 20, M_COL, HEAVY).next_to(td2.lc(-0.3, 60), RIGHT, buff=0.15)
         sll = T("slow: crosses the nose → pearlite", 22, P_COL, HEAVY).next_to(td2.lc(1.6, 530), RIGHT, buff=0.3)
         crit = VGroup(T("critical cooling rate", 26, GOLD, HEAVY), T("≈ 140 °C/s for eutectoid steel", 22, WHITE, BOLD), T("(Callister)", 18, GREY_A, BOLD),
-                      T("thick part: surface ≠ core", 22, "#EC7063", HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to(RIGHT * 5.0 + DOWN * 0.6)
+                      T("thick part: surface ≠ core", 22, "#EC7063", HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.15)
+        fitw(crit, 3.4).move_to(RIGHT * 5.0 + DOWN * 0.6).to_edge(RIGHT, buff=0.35)
         with self.say("cct") as t:
             self.clear()
             self.set_chapter(6, "Continuous cooling")
