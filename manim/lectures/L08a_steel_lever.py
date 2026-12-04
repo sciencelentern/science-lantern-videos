@@ -110,16 +110,14 @@ class L08aSteelLever(Workshop):
         g.move_to([X0 + 0.3 + g.width / 2, 1.95, 0])
         return VGroup(h, g)
 
-    def lever(self, y, a, b, c0, la, lb, ca, cb, x_left=-5.6, x_right=-0.9):
-        """Horizontal lever from a to b (wt% C) with the alloy point c0, drawn at height y, in screen units."""
+    def lever(self, y, a, b, c0, la, lb, ca, cb, x_left=-4.9, x_right=-2.0):
+        """Horizontal lever from a to b (wt% C): end labels beside the ends, C0 label above the fulcrum."""
         X = lambda v: np.array([x_left + (v - a) / (b - a) * (x_right - x_left), y, 0])
         bar = Line(X(a), X(b), stroke_color=RED_M, stroke_width=8)
         ful = Triangle(fill_color=WHITE, fill_opacity=1, stroke_width=0).scale(0.16).next_to(X(c0), DOWN, buff=0.02)
-        e1 = T(la, 20, ca, HEAVY).next_to(X(a), DOWN, buff=0.22)
-        e2 = T(lb, 20, cb, HEAVY).next_to(X(b), DOWN, buff=0.22)
-        c = T(f"C0 = {c0:g}", 20, WHITE, HEAVY).next_to(ful, DOWN, buff=0.1)
-        if abs(c.get_x() - e1.get_x()) < 1.2:
-            c.next_to(X(c0), UP, buff=0.15)
+        e1 = T(la, 20, ca, HEAVY).next_to(X(a), LEFT, buff=0.15)
+        e2 = T(lb, 20, cb, HEAVY).next_to(X(b), RIGHT, buff=0.15)
+        c = T(f"C0 = {c0:g}", 20, WHITE, HEAVY).next_to(X(c0), UP, buff=0.15)
         return VGroup(bar, ful, e1, e2, c)
 
     def construct(self):
@@ -152,13 +150,14 @@ class L08aSteelLever(Workshop):
 
         # ---- three levers ----------------------------------------------------------------------------------------------------
         def full_lever(y, a, b, la, lb, ca, cb, title, tcol):
-            X = lambda v: np.array([-5.2 + v / 6.70 * 10.4, y, 0])
+            X = lambda v: np.array([-4.6 + v / 6.70 * 9.4, y, 0])
             bar = Line(X(a), X(b), stroke_color=tcol, stroke_width=9)
             ea = T(la, 20, ca, HEAVY).next_to(X(a), DOWN, buff=0.15)
             eb = T(lb, 20, cb, HEAVY).next_to(X(b), DOWN, buff=0.15)
-            tt = T(title, 22, tcol, HEAVY).next_to(bar, UP, buff=0.12)
-            if a < 0.1 and b < 1:
-                tt.next_to(X(b), RIGHT, buff=0.25).shift(UP * 0.0)
+            tt = T(title, 22, tcol, HEAVY).next_to(bar, UP, buff=0.12).align_to(bar, LEFT)
+            if b - a < 1:
+                ea.next_to(X(a), LEFT, buff=0.12)
+                eb.next_to(X(b), RIGHT, buff=0.12)
             return VGroup(bar, ea, eb, tt)
         lv = VGroup(full_lever(1.4, 0.022, 6.70, "α 0.022", "Fe3C 6.70", F_COL, CEMT, "PHASES: α ↔ Fe3C", "#EC7063"),
                     full_lever(0.0, 0.022, 0.76, "α' 0.022", "pearlite 0.76", F_COL, PCOL, "HYPO (C0 below 0.76): α' ↔ pearlite", "#5DADE2"),
@@ -186,7 +185,7 @@ class L08aSteelLever(Workshop):
         # ---- example 1 ------------------------------------------------------------------------------------------------------
         h1 = self.head("EXAMPLE 1", "0.25 wt% C steel: pearlite and proeutectoid ferrite", "given:  C0 = 0.25 wt% C,  slowly cooled to just below 727 °C")
         lv1 = self.lever(0.6, 0.022, 0.76, 0.25, "α' 0.022", "pearlite 0.76", F_COL, PCOL)
-        hy1 = T("microconstituents, 0.25 below 0.76 → hypoeutectoid", 24, "#5DADE2", HEAVY).move_to([-3.25, 1.35, 0])
+        hy1 = T("0.25 below 0.76 → hypoeutectoid", 24, "#5DADE2", HEAVY).move_to([-3.25, 1.35, 0])
         fitw(hy1, 5.6)
         l1 = self.math_lines([r"W_p = \frac{C_0 - 0.022}{0.76 - 0.022}",
                               r"W_p = \frac{0.25 - 0.022}{0.738} = \frac{0.228}{0.738} = 0.31",
