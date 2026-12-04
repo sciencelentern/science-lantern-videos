@@ -641,3 +641,33 @@ class ThumbFun01AR(_FunThumb):
     SUB = "لماذا تنحني الملعقة وينكسر الكوب؟"
     EP = "علوم ممتعة · 01"
     ARABIC = True
+
+
+class ThumbMet02(_MetLectureThumb):
+    NUM = 2
+    TITLE = [("HOW ATOMS", WHITE), ("STACK", GOLD)]
+    SUB = "crystal structures: BCC, FCC, HCP"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([3.7, -0.2, 0])
+        th, ph, s = 0.55, 0.42, 3.4
+
+        def P(p):
+            x, y, z = np.array(p, float) - 0.5
+            xr, yr = x * np.cos(th) - y * np.sin(th), x * np.sin(th) + y * np.cos(th)
+            return c + s * np.array([xr, z * np.cos(ph) + yr * np.sin(ph), 0]), yr * np.cos(ph) - z * np.sin(ph)
+        V = [np.array([i, j, k]) for k in (0, 1) for j in (0, 1) for i in (0, 1)]
+        E = [(0, 1), (1, 3), (3, 2), (2, 0), (4, 5), (5, 7), (7, 6), (6, 4), (0, 4), (1, 5), (2, 6), (3, 7)]
+        g = VGroup(*[Line(P(V[a])[0], P(V[b])[0], stroke_color=WHITE, stroke_width=5, stroke_opacity=0.8) for a, b in E])
+        pts = [(v, "#AEB6BF") for v in V] + [(np.array(f), "#F5B041") for f in ((0.5, 0.5, 0), (0.5, 0.5, 1), (0.5, 0, 0.5), (0.5, 1, 0.5), (0, 0.5, 0.5), (1, 0.5, 0.5))]
+        balls = []
+        for v, col in pts:
+            pt, d = P(v)
+            b = VGroup(Circle(0.42, fill_color=col, fill_opacity=1, stroke_color=BLACK, stroke_width=3).move_to(pt),
+                       Circle(0.14, fill_color=WHITE, fill_opacity=0.5, stroke_width=0).move_to(pt + np.array([-0.14, 0.14, 0])))
+            balls.append((d, b))
+        for d, b in sorted(balls, key=lambda x: -x[0]):
+            g.add(b)
+        g.add(Polygon(P([1, 0, 0])[0], P([0, 1, 0])[0], P([0, 0, 1])[0], fill_color=GOLD, fill_opacity=0.25, stroke_color=GOLD, stroke_width=6))
+        return g

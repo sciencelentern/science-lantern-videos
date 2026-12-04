@@ -29,6 +29,7 @@ ThumbAlBiruni portrait.cfg golden-age_al-biruni_EN
 ThumbIbnAlHaythamAR portrait.cfg golden-age_ibn-al-haytham_AR
 ThumbAlKhwarizmiAR portrait.cfg golden-age_al-khwarizmi_AR
 ThumbMet01 landscape.cfg lectures/metallurgy-01_atoms-and-bonding_EN_16x9
+ThumbMet02 landscape.cfg lectures/metallurgy-02_crystal-structures_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9
