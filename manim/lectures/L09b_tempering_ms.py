@@ -193,9 +193,9 @@ class L09bTemperingMs(Workshop):
         l2a = self.math_lines([r"P = 823 \times (20 + \log 1) = 16\,460"], x0=-6.0, top=1.25, size=42, w=7.0)
         l2a[0].set_color(TC)
         l2b = self.math_lines([r"500\,^\circ\text{C}:\ 20 + \log t = \frac{16\,460}{773} = 21.29",
-                               r"\log t = 1.29 \ \Rightarrow\ t \approx 19.7\ \text{h}"], x0=-6.0, top=0.35, size=40, w=6.0, buff=0.35)
+                               r"\log t = 1.29 \ \Rightarrow\ t \approx 19.7\ \text{h}"], x0=-6.0, top=0.35, size=40, w=5.6, buff=0.35)
         l2c = self.math_lines([r"600\,^\circ\text{C}:\ 20 + \log t = \frac{16\,460}{873} = 18.85",
-                               r"\log t = -1.15 \ \Rightarrow\ t \approx 0.072\ \text{h} \approx 4\ \text{min}"], x0=0.4, top=0.35, size=40, w=6.0, buff=0.35)
+                               r"\log t = -1.15 \ \Rightarrow\ t \approx 0.072\ \text{h} \approx 4\ \text{min}"], x0=0.4, top=0.35, size=40, w=5.6, buff=0.35)
         l2b[1].set_color(GOLD)
         l2c[1].set_color(GOLD)
         note = T("50 °C cooler → 20× longer", 26, GOLD, HEAVY).move_to(LEFT * 3.0 + DOWN * 2.2)

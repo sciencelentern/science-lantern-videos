@@ -186,9 +186,9 @@ class L10PhaseTransformations(MetLecture):
         gyl = T("ΔG", 24, GREY_A, BOLD).next_to(gax.y_axis, UP, buff=0.1)
         surf = gax.plot(lambda r: 1.5 * r ** 2, x_range=[0, 1.41], color="#EC7063", stroke_width=5)
         vol = gax.plot(lambda r: -1.0 * r ** 3, x_range=[0, 1.44], color=LIQ, stroke_width=5)
-        tot = gax.plot(lambda r: 1.5 * r ** 2 - r ** 3, x_range=[0, 2.4], color=WHITE, stroke_width=7)
+        tot = gax.plot(lambda r: 1.5 * r ** 2 - r ** 3, x_range=[0, 2.15], color=WHITE, stroke_width=7)
         sl = MathTex(r"+4\pi r^2\gamma", font_size=38, color="#EC7063").next_to(gax.c2p(1.35, 2.7), RIGHT, buff=0.1)
-        vl = MathTex(r"\tfrac{4}{3}\pi r^3 \Delta G_v", font_size=38, color=LIQ).next_to(gax.c2p(1.4, -2.75), RIGHT, buff=0.1)
+        vl = MathTex(r"\tfrac{4}{3}\pi r^3 \Delta G_v", font_size=38, color=LIQ).next_to(gax.c2p(1.44, -2.9), LEFT, buff=0.15)
         rs = DashedLine(gax.c2p(1, 0), gax.c2p(1, 0.5), stroke_color=GOLD, stroke_width=3)
         rsl = MathTex(r"r^*", font_size=40, color=GOLD).next_to(gax.c2p(1, 0), DOWN, buff=0.12)
         gs = MathTex(r"\Delta G^*", font_size=40, color=GOLD).next_to(gax.c2p(1, 0.5), UP, buff=0.12)
@@ -262,8 +262,8 @@ class L10PhaseTransformations(MetLecture):
         # ---- 4. kinetics -------------------------------------------------------------------------------------------------------
         kax = Axes(x_range=[0, 10, 2], y_range=[0, 1, 0.5], x_length=6.0, y_length=3.6, tips=False,
                    axis_config={"color": GREY_B, "stroke_width": 3, "include_ticks": False}).move_to(LEFT * 2.8 + DOWN * 0.1)
-        kxl = T("time", 22, GREY_A, BOLD).next_to(kax.x_axis, DOWN, buff=0.15)
-        kyl = T("fraction transformed y", 22, GREY_A, BOLD).next_to(kax.y_axis, UP, buff=0.12)
+        kxl = T("time", 22, GREY_A, BOLD).next_to(kax.c2p(10, 0), DOWN, buff=0.15).shift(LEFT * 0.4)
+        kyl = T("fraction transformed y", 22, GREY_A, BOLD).next_to(kax.y_axis, UP, buff=0.12).align_to(kax.y_axis, LEFT)
         kyt = VGroup(*[T(s, 20, GREY_A).next_to(kax.c2p(0, v), LEFT, buff=0.1) for s, v in (("0", 0), ("0.5", 0.5), ("1", 1))])
         k_, n_ = math.log(2) / 4 ** 3, 3
         sc = kax.plot(lambda x: 1 - math.exp(-k_ * x ** n_), x_range=[0, 10], color=GOLD, stroke_width=6)
@@ -294,9 +294,9 @@ class L10PhaseTransformations(MetLecture):
         cyl = T("T", 24, GREY_A, BOLD).next_to(cax.y_axis, UP, buff=0.1)
         cc = cax.plot_parametric_curve(lambda s: np.array([0.9 * math.sin(math.pi * s) ** 1.5, 0.95 - 0.85 * s, 0]), t_range=[0, 1], color=GOLD, stroke_width=7)
         tel = DashedLine(cax.c2p(0, 0.95), cax.c2p(1, 0.95), stroke_color=WHITE, stroke_width=2)
-        notes = VGroup(T("just below Te: small driving force → slow", 22, "#EC7063", HEAVY).next_to(cax.c2p(0.15, 0.85), RIGHT, buff=0.1),
+        notes = VGroup(T("just below Te: small driving force → slow", 22, "#EC7063", HEAVY).next_to(cax.c2p(0.32, 0.86), RIGHT, buff=0.1),
                        T("nose: fastest", 24, GOLD, HEAVY).next_to(cax.c2p(0.9, 0.52), RIGHT, buff=0.15),
-                       T("low T: slow diffusion → slow", 22, LIQ, HEAVY).next_to(cax.c2p(0.15, 0.15), RIGHT, buff=0.1))
+                       T("low T: slow diffusion → slow", 22, LIQ, HEAVY).next_to(cax.c2p(0.3, 0.14), RIGHT, buff=0.1))
         with self.say("kin2") as t:
             self.clear()
             self.play(Create(cax), FadeIn(cxl), FadeIn(cyl), Create(tel), run_time=0.7)
@@ -351,7 +351,7 @@ class L10PhaseTransformations(MetLecture):
         td2 = TTT(c=LEFT * 1.6 + DOWN * 0.05, w=8.6, h=4.3, labels=False)
         fl = Line(td2.lc(-1, 727), td2.lc(-0.25, 25), stroke_color=M_COL, stroke_width=7)
         sl = Line(td2.lc(-1, 727), td2.lc(2.0, 25), stroke_color=P_COL, stroke_width=7)
-        fll = T("fast: misses the nose → martensite", 22, M_COL, HEAVY).next_to(td2.lc(-0.25, 280), RIGHT, buff=0.2)
+        fll = T("fast → martensite", 20, M_COL, HEAVY).next_to(td2.lc(-0.3, 60), RIGHT, buff=0.15)
         sll = T("slow: crosses the nose → pearlite", 22, P_COL, HEAVY).next_to(td2.lc(1.6, 530), RIGHT, buff=0.3)
         crit = VGroup(T("critical cooling rate", 26, GOLD, HEAVY), T("≈ 140 °C/s for eutectoid steel", 22, WHITE, BOLD), T("(Callister)", 18, GREY_A, BOLD),
                       T("thick part: surface ≠ core", 22, "#EC7063", HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.15).move_to(RIGHT * 5.0 + DOWN * 0.6)

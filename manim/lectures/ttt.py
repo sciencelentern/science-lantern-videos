@@ -67,7 +67,7 @@ class TTT(VGroup):
         self.add(ax, self.xt, self.yt, self.xl, self.yl, self.te, self.tel, self.start, self.half, self.finish, self.ms, self.msl)
         if labels:
             P = self.p
-            lab = [("austenite (γ)", A_COL, (0.5, 690), size), ("γ → pearlite", P_COL, (8, 640), size - 2),
+            lab = [("austenite (γ)", A_COL, (0.5, 690), size), ("γ → pearlite", P_COL, (30, 680), size - 4),
                    ("pearlite", P_COL, (2.5e3, 640), size + 2), ("bainite", B_COL, (3e3, 380), size + 2),
                    ("γ → bainite", B_COL, (50, 300), size - 2), ("martensite", M_COL, (3, 70), size + 2)]
             self.rlab = VGroup(*[Tx(s, z, col, HEAVY).move_to(P(*xy)) for s, col, xy, z in lab])
