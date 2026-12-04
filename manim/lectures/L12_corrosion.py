@@ -178,7 +178,7 @@ class L12Corrosion(MetLecture):
             self.play(LaggedStart(*[FadeIn(c, shift=DOWN * 0.2) for c in four], lag_ratio=0.3), run_time=1.6)
 
         # ---- 2. emf series --------------------------------------------------------------------------------------------
-        sc = NumberLine(x_range=[-2.5, 1.5, 0.5], length=5.6, rotation=PI / 2, color=GREY_B, include_ticks=True, tick_size=0.06).move_to(LEFT * 2.5 + DOWN * 0.1)
+        sc = NumberLine(x_range=[-2.5, 1.5, 0.5], length=5.0, rotation=PI / 2, color=GREY_B, include_ticks=True, tick_size=0.06).move_to(LEFT * 3.0 + DOWN * 0.45)
         data = [("Au", 1.420, GOLD), ("Cu", 0.340, CU), ("H₂ (reference)", 0.0, WHITE), ("Fe", -0.440, FE), ("Zn", -0.763, ZN), ("Al", -1.662, "#D5D8DC"), ("Mg", -2.363, "#F7DC6F")]
         marks = VGroup()
         for nm, v, c in data:
@@ -187,9 +187,10 @@ class L12Corrosion(MetLecture):
         top = VGroup(T("noble", 24, GOLD, HEAVY), T("cathodic", 20, GREY_A, BOLD)).arrange(DOWN, buff=0.05).next_to(sc.n2p(1.5), UP, buff=0.15)
         bot = VGroup(T("active", 24, "#EC7063", HEAVY), T("anodic", 20, GREY_A, BOLD)).arrange(DOWN, buff=0.05).next_to(sc.n2p(-2.5), DOWN, buff=0.12)
         rule = VGroup(T("the more negative metal corrodes", 28, GOLD, HEAVY),
-                      MathTex(r"	ext{Fe-Cu: } 0.340 - (-0.440) = 0.780\ \text{V}", font_size=40),
+                      MathTex(r"\text{Fe-Cu: } 0.340 - (-0.440) = 0.780\ \text{V}", font_size=40),
                       T("→ iron corrodes", 26, "#EC7063", HEAVY),
-                      T("Zn–Fe: zinc corrodes, iron protected", 26, OX, HEAVY)).arrange(DOWN, buff=0.35).move_to(RIGHT * 3.3 + UP * 0.2)
+                      T("Zn–Fe: zinc corrodes, iron protected", 26, OX, HEAVY)).arrange(DOWN, buff=0.35)
+        fitw(rule, 6.0).move_to(RIGHT * 3.7 + UP * 0.1)
         with self.say("emf") as t:
             self.clear()
             self.set_chapter(2, "The emf series")
@@ -211,11 +212,11 @@ class L12Corrosion(MetLecture):
 
         # ---- 3. galvanic series and area effect ---------------------------------------------------------------------------
         gs = ["magnesium", "zinc", "aluminium alloys", "carbon steel, cast iron", "brasses, copper", "nickel (passive)", "stainless steel (passive)", "titanium", "gold, graphite"]
-        grad = Rectangle(width=0.5, height=5.0, stroke_width=0).set_fill(color=["#EC7063", GOLD], opacity=1).set_sheen_direction(UP).move_to(LEFT * 5.2 + DOWN * 0.15)
+        grad = Rectangle(width=0.5, height=4.6, stroke_width=0).set_fill(color=["#EC7063", GOLD], opacity=1).set_sheen_direction(UP).move_to(LEFT * 5.2 + DOWN * 0.4)
         glist = VGroup(*[T(s, 24, WHITE, BOLD) for s in gs[::-1]]).arrange(DOWN, aligned_edge=LEFT, buff=0.2).next_to(grad, RIGHT, buff=0.35)
         gtop = T("noble (cathodic)", 22, GOLD, HEAVY).next_to(grad, UP, buff=0.1).align_to(grad, LEFT)
         gbot = T("active (anodic)", 22, "#EC7063", HEAVY).next_to(grad, DOWN, buff=0.1).align_to(grad, LEFT)
-        gti = T("galvanic series in seawater", 24, GREY_A, BOLD).move_to(UP * 2.55 + LEFT * 1.0)
+        gti = T("galvanic series in seawater", 24, GREY_A, BOLD).next_to(gtop, UP, buff=0.15).align_to(grad, LEFT)
         with self.say("gal") as t:
             self.clear()
             self.set_chapter(3, "The galvanic series")
@@ -289,7 +290,7 @@ class L12Corrosion(MetLecture):
             self.play(Create(sc_), run_time=0.4)
             self.play(FadeOut(sc_), FadeIn(heal), run_time=0.8)
 
-        pbx = Axes(x_range=[0, 4, 1], y_range=[0, 4, 1], x_length=5.0, y_length=3.6, tips=False, axis_config={"color": GREY_B, "stroke_width": 3, "include_ticks": False}).move_to(RIGHT * 3.4 + DOWN * 0.2)
+        pbx = Axes(x_range=[0, 4, 1], y_range=[0, 4, 1], x_length=5.0, y_length=3.6, tips=False, axis_config={"color": GREY_B, "stroke_width": 3, "include_ticks": False}).move_to(RIGHT * 2.9 + DOWN * 0.2)
         pbd = [("Mg", 0.81, "#EC7063"), ("Al", 1.28, OX), ("Ni", 1.52, OX), ("W", 3.40, "#EC7063")]
         bars = VGroup()
         for k, (nm, v, c) in enumerate(pbd):
@@ -298,7 +299,7 @@ class L12Corrosion(MetLecture):
             bars.add(VGroup(b, T(nm, 22, WHITE, HEAVY).next_to(b, DOWN, buff=0.1), T(f"{v:.2f}", 20, c, HEAVY).next_to(b, UP, buff=0.08)))
         band = Rectangle(width=5.0, height=pbx.c2p(0, 2)[1] - pbx.c2p(0, 1)[1], fill_color=OX, fill_opacity=0.12, stroke_width=0).move_to(pbx.c2p(2, 1.5))
         bandl = T("1–2: protective", 20, OX, HEAVY).next_to(band, RIGHT, buff=0.1)
-        fitw(bandl, 1.6)
+        fitw(bandl, 1.4)
         pbt = VGroup(T("Pilling–Bedworth ratio", 24, GOLD, HEAVY), T("oxide volume / metal volume", 20, GREY_A, BOLD)).arrange(DOWN, buff=0.08).next_to(pbx, UP, buff=0.15)
         with self.say("pass2") as t:
             self.play(VGroup(blk, film, bl, fl, heal).animate.scale(0.75).move_to(LEFT * 3.8 + DOWN * 0.2), run_time=0.6)
