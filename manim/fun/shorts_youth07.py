@@ -86,8 +86,8 @@ class ShortGeminids(YouthShort):
             d = self.chip("night of 13 → 14 Dec", SUN, BLACK, 50, UP * 2.6)
             self.pop(d, sound="pop_long")
             self.until(tr, 0.45)
-            moon = VGroup(Circle(1.1, fill_color="#F4F1DE", fill_opacity=1, stroke_width=0),
-                          Circle(1.1, fill_color=BG_, fill_opacity=1, stroke_width=0).shift(LEFT * 0.45)).move_to(DOWN * 0.6)
+            moon = Difference(Circle(1.1), Circle(1.1).shift(LEFT * 0.45), fill_color="#F4F1DE", fill_opacity=1,
+                              stroke_width=0).move_to(DOWN * 0.6 + RIGHT * 0.3)
             self.play(FadeIn(moon, scale=0.4), run_time=0.4)
             self.sfx("pop_bubble", -8)
             cr = self.chip("thin crescent, sets early", GREEN_, BLACK, 40, DOWN * 2.6)
