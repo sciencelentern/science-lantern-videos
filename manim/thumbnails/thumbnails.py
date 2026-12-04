@@ -1068,3 +1068,68 @@ class ThumbMet06B(_WorkshopThumb):
         eq = MathTex(r"\sigma_y = \sigma_0 + k_y d^{-1/2}", font_size=56, color=WHITE).next_to(ax, DOWN, buff=0.3).shift(LEFT * 0.4)
         eq.set_stroke(BLACK, 8, background=True)
         return VGroup(ax, ln, eq)
+
+
+
+def _pbsn_sketch(c, w=5.2, h=4.0, sw=8):
+    ax = Axes(x_range=[0, 100, 100], y_range=[0, 350, 350], x_length=w, y_length=h, tips=False,
+              axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c)
+    P = ax.c2p
+    reg = VGroup(Polygon(P(0, 350), P(0, 327), P(61.9, 183), P(100, 232), P(100, 350), fill_color="#5DADE2", fill_opacity=0.3, stroke_width=0),
+                 Polygon(P(0, 0), P(0, 327), P(18.3, 183), P(2, 0), fill_color="#F5B041", fill_opacity=0.35, stroke_width=0),
+                 Polygon(P(0, 327), P(61.9, 183), P(18.3, 183), fill_color="#AF7AC5", fill_opacity=0.4, stroke_width=0),
+                 Polygon(P(100, 232), P(97.8, 183), P(61.9, 183), fill_color="#AF7AC5", fill_opacity=0.4, stroke_width=0))
+    ln = VGroup(Line(P(0, 327), P(61.9, 183)), Line(P(100, 232), P(61.9, 183)), Line(P(0, 327), P(18.3, 183)),
+                Line(P(18.3, 183), P(97.8, 183)), Line(P(18.3, 183), P(2, 0)), Line(P(97.8, 183), P(99, 0)), Line(P(100, 232), P(97.8, 183))).set_stroke(WHITE, sw)
+    return VGroup(reg, ax, ln), P
+
+
+class ThumbMet07(_MetLectureThumb):
+    NUM = 7
+    TITLE = [("READ THE", WHITE), ("ALLOY MAP", GOLD)]
+    SUB = "phase diagrams, tie lines, the lever rule"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        g, P = _pbsn_sketch(np.array([4.2, 0.1, 0]))
+        e = Dot(P(61.9, 183), radius=0.2, color="#EC7063")
+        return VGroup(g, e)
+
+
+class ThumbMet07A(_WorkshopThumb):
+    NUM, LETTER = 7, "A"
+    TITLE = [("THE LEVER", WHITE), ("RULE", GOLD)]
+    SUB = "tie lines and phase amounts, step by step"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.3, 0.3, 0])
+        bar = Line(c + LEFT * 2.6, c + RIGHT * 2.6, stroke_color="#EC7063", stroke_width=18)
+        ful = Triangle(fill_color=WHITE, fill_opacity=1, stroke_width=0).scale(0.45).next_to(c + LEFT * 0.9, DOWN, buff=0.05)
+        eq = MathTex(r"W_L = \frac{C_\alpha - C_0}{C_\alpha - C_L}", font_size=64, color=WHITE).move_to(c + DOWN * 1.9)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(bar, ful, eq)
+
+
+class ThumbMet07B(_WorkshopThumb):
+    NUM, LETTER = 7, "B"
+    TITLE = [("EUTECTIC", WHITE), ("MATHS", GOLD)]
+    SUB = "phases and microconstituents in Pb–Sn"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        c = np.array([4.3, 0.1, 0])
+        g = VGroup()
+        for i in range(13):
+            g.add(Rectangle(width=0.36, height=5.2, fill_color="#5D6D7E" if i % 2 == 0 else "#D5D8DC", fill_opacity=1, stroke_width=0).move_to(c + RIGHT * (-2.16 + 0.36 * i)))
+        g.rotate(0.5, about_point=c)
+        mask = Difference(Square(7).move_to(c), Circle(2.2).move_to(c), fill_color=BLACK, fill_opacity=0, stroke_width=0)
+        circ = Circle(2.2, stroke_color=WHITE, stroke_width=8).move_to(c)
+        clip = Intersection(Circle(2.2).move_to(c), Square(4.4).move_to(c))
+        out = VGroup()
+        for r in g:
+            x = Intersection(r, Circle(2.2).move_to(c), fill_color=r.get_fill_color(), fill_opacity=1, stroke_width=0)
+            out.add(x)
+        for p in ((-0.8, 0.6), (0.7, -0.6), (0.6, 0.9)):
+            out.add(Circle(0.5, fill_color="#F5B041", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(c + np.array([p[0], p[1], 0])))
+        return VGroup(out, circ)

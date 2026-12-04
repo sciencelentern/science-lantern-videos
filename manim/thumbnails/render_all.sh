@@ -49,6 +49,9 @@ ThumbMet05B landscape.cfg lectures/metallurgy-05b_reading-a-stress-strain-curve_
 ThumbMet06 landscape.cfg lectures/metallurgy-06_strengthening-mechanisms_EN_16x9
 ThumbMet06A landscape.cfg lectures/metallurgy-06a_schmids-law_EN_16x9
 ThumbMet06B landscape.cfg lectures/metallurgy-06b_hall-petch-and-cold-work_EN_16x9
+ThumbMet07 landscape.cfg lectures/metallurgy-07_phase-diagrams_EN_16x9
+ThumbMet07A landscape.cfg lectures/metallurgy-07a_tie-lines-and-lever-rule_EN_16x9
+ThumbMet07B landscape.cfg lectures/metallurgy-07b_eutectic-calculations_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9
