@@ -249,8 +249,9 @@ class L10bAvramiTTT(Workshop):
         gc.move_to(h4[1], aligned_edge=LEFT)
         pc = self.path(d4, 650, times(650)[1], col=P_COL)
         rc = VGroup(T("650 °C: 50 % curve at ≈ 15 s", 22, WHITE, BOLD), T("half → fine pearlite", 22, P_COL, BOLD),
-                    T("other half → martensite on quench", 22, M_COL, BOLD), T("→ 50 % fine pearlite", 26, P_COL, HEAVY),
+                    T("rest → martensite on quench", 22, M_COL, BOLD), T("→ 50 % fine pearlite", 26, P_COL, HEAVY),
                     T("   + 50 % martensite", 26, M_COL, HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.22).move_to(RIGHT * 4.6 + DOWN * 0.2)
+        fitw(rc, 4.2).move_to(RIGHT * 4.75 + DOWN * 0.2)
         with self.say("e4d") as t:
             self.play(FadeOut(rb), FadeOut(pb_), Transform(h4[1], gc), run_time=0.6)
             self.play(Create(pc), run_time=1.6)
