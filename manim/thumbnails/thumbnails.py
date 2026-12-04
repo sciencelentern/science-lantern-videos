@@ -1133,3 +1133,67 @@ class ThumbMet07B(_WorkshopThumb):
         for p in ((-0.8, 0.6), (0.7, -0.6), (0.6, 0.9)):
             out.add(Circle(0.5, fill_color="#F5B041", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(c + np.array([p[0], p[1], 0])))
         return VGroup(out, circ)
+
+
+def _fec_sketch(c, w=5.4, h=4.0, sw=8):
+    """Steel corner of Fe-Fe3C: 0..2.2 wt% C, 500..1100 C."""
+    ax = Axes(x_range=[0, 2.2, 2.2], y_range=[0, 600, 600], x_length=w, y_length=h, tips=False,
+              axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c)
+    P = lambda x, T: ax.c2p(x, T - 500)
+    reg = VGroup(Polygon(P(0, 912), P(0.76, 727), P(1.985, 1100), P(0, 1100), fill_color="#E59866", fill_opacity=0.4, stroke_width=0),
+                 Polygon(P(0.022, 727), P(2.2, 727), P(2.2, 500), P(0.01, 500), fill_color="#BB8FCE", fill_opacity=0.3, stroke_width=0))
+    ln = VGroup(Line(P(0, 912), P(0.76, 727)), Line(P(0.76, 727), P(1.985, 1100)), Line(P(0.022, 727), P(2.2, 727))).set_stroke(WHITE, sw)
+    return VGroup(reg, ax, ln), P
+
+
+def _pearlite_disc(c, r=2.2, kind="pearlite"):
+    g = VGroup()
+    for i in range(19):
+        g.add(Rectangle(width=2 * r * 1.3 / 19, height=2.6 * r, fill_color="#F8C471" if i % 2 == 0 else "#7D3C98", fill_opacity=1, stroke_width=0)
+              .move_to(c + RIGHT * (-1.3 * r + 2.6 * r / 19 * (i + 0.5))))
+    g.rotate(0.55, about_point=c)
+    out = VGroup(*[Intersection(m, Circle(r).move_to(c), fill_color=m.get_fill_color(), fill_opacity=1, stroke_width=0) for m in g])
+    if kind == "hypo":
+        for p in ((-0.9, 0.5), (0.8, -0.7), (0.6, 1.0), (-0.5, -1.0)):
+            out.add(Circle(0.62, fill_color="#F8C471", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(c + np.array([p[0], p[1], 0])))
+    return VGroup(out, Circle(r, stroke_color=WHITE, stroke_width=8).move_to(c))
+
+
+class ThumbMet08(_MetLectureThumb):
+    NUM = 8
+    TITLE = [("IRON +", WHITE), ("CARBON", GOLD)]
+    SUB = "the Fe–C diagram, pearlite, and steels"
+    ACCENT = "#E59866"
+
+    def visual(self):
+        g, P = _fec_sketch(np.array([3.9, 0.1, 0]), w=4.8, h=3.8)
+        e = Dot(P(0.76, 727), radius=0.2, color="#F5B041")
+        return VGroup(g, e)
+
+
+class ThumbMet08A(_WorkshopThumb):
+    NUM, LETTER = 8, "A"
+    TITLE = [("STEEL", WHITE), ("LEVER RULE", GOLD)]
+    SUB = "pearlite and proeutectoid phases, step by step"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.3, 0.3, 0])
+        d = _pearlite_disc(c + UP * 0.35, 1.6)
+        eq = MathTex(r"W_p = \frac{C_0 - 0.022}{0.76 - 0.022}", font_size=48, color=WHITE).move_to(c + DOWN * 2.2 + LEFT * 0.35)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(d, eq)
+
+
+class ThumbMet08B(_WorkshopThumb):
+    NUM, LETTER = 8, "B"
+    TITLE = [("HOW MUCH", WHITE), ("CARBON?", GOLD)]
+    SUB = "from a micrograph to %C, and AISI 10xx names"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        c = np.array([4.3, 0.1, 0])
+        d = _pearlite_disc(c, 2.2, "hypo")
+        q = Text("?", font="Inter", font_size=150, weight=HEAVY, color=WHITE).move_to(c)
+        q.set_stroke(BLACK, 10, background=True)
+        return VGroup(d, q)

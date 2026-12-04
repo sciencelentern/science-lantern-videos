@@ -52,6 +52,9 @@ ThumbMet06B landscape.cfg lectures/metallurgy-06b_hall-petch-and-cold-work_EN_16
 ThumbMet07 landscape.cfg lectures/metallurgy-07_phase-diagrams_EN_16x9
 ThumbMet07A landscape.cfg lectures/metallurgy-07a_tie-lines-and-lever-rule_EN_16x9
 ThumbMet07B landscape.cfg lectures/metallurgy-07b_eutectic-calculations_EN_16x9
+ThumbMet08 landscape.cfg lectures/metallurgy-08_iron-carbon-and-steels_EN_16x9
+ThumbMet08A landscape.cfg lectures/metallurgy-08a_lever-rule-in-steels_EN_16x9
+ThumbMet08B landscape.cfg lectures/metallurgy-08b_micrographs-and-steel-names_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9

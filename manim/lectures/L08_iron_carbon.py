@@ -203,18 +203,18 @@ class L08IronCarbon(MetLecture):
                 self.play(FadeIn(r, shift=RIGHT * 0.2), run_time=0.6)
 
         # ---- 1. phases of iron --------------------------------------------------------------------------------------------
-        y0, y1, Tmin, Tmax = -2.3, 2.3, 20, 1650
-        yT = lambda Tc: y0 + (Tc - Tmin) / (Tmax - Tmin) * (y1 - y0)
-        bands = [(Tmin, 912, F_COL, "α ferrite", "BCC"), (912, 1394, G_COL, "γ austenite", "FCC"),
-                 (1394, 1538, "#F1948A", "δ ferrite", "BCC"), (1538, Tmax, L_COL, "liquid", "")]
+        # schematic band heights (not to scale), so the thin delta band stays readable
+        edges = [-2.3, -0.3, 1.2, 1.85, 2.4]
+        bands = [(F_COL, "α ferrite", "BCC"), (G_COL, "γ austenite", "FCC"), ("#F1948A", "δ ferrite", "BCC"), (L_COL, "liquid", "")]
         col = VGroup()
-        for a, b, cc_, name, st in bands:
-            r = Rectangle(width=1.6, height=yT(b) - yT(a), fill_color=cc_, fill_opacity=0.55, stroke_color=WHITE, stroke_width=2)
-            r.move_to(LEFT * 3.2 + UP * (yT(a) + yT(b)) / 2)
+        for k, (cc_, name, st) in enumerate(bands):
+            r = Rectangle(width=1.6, height=edges[k + 1] - edges[k], fill_color=cc_, fill_opacity=0.55, stroke_color=WHITE, stroke_width=2)
+            r.move_to(LEFT * 3.2 + UP * (edges[k] + edges[k + 1]) / 2)
             lab = VGroup(T(name, 26, cc_, HEAVY), T(st, 22, WHITE, BOLD)).arrange(RIGHT, buff=0.25).next_to(r, RIGHT, buff=0.35)
             col.add(VGroup(r, lab))
-        temps = VGroup(*[T(f"{v} °C", 22, GREY_A, BOLD).next_to(LEFT * 4.0 + UP * yT(v), LEFT, buff=0.1) for v in (912, 1394, 1538)])
-        ticks = VGroup(*[Line(LEFT * 4.05 + UP * yT(v), LEFT * 2.35 + UP * yT(v), stroke_color=WHITE, stroke_width=3) for v in (912, 1394, 1538)])
+        temps = VGroup(*[T(f"{v} °C", 22, GREY_A, BOLD).next_to(LEFT * 4.0 + UP * y, LEFT, buff=0.1) for v, y in zip((912, 1394, 1538), edges[1:4])])
+        ticks = VGroup(*[Line(LEFT * 4.05 + UP * y, LEFT * 2.35 + UP * y, stroke_color=WHITE, stroke_width=3) for y in edges[1:4]])
+        nts = T("not to scale", 18, GREY_B, BOLD).next_to(LEFT * 3.2 + UP * edges[0], DOWN, buff=0.1)
         heat = Arrow(LEFT * 5.9 + DOWN * 2.1, LEFT * 5.9 + UP * 2.1, color=RED_M, stroke_width=6, buff=0)
         heatl = T("heat", 22, RED_M, HEAVY).next_to(heat, LEFT, buff=0.1)
         poly = VGroup(T("pure iron:", 28, WHITE, HEAVY), T("one element,", 26, GREY_A, BOLD), T("several crystal structures", 26, GREY_A, BOLD),
@@ -222,7 +222,7 @@ class L08IronCarbon(MetLecture):
         with self.say("allot") as t:
             self.clear()
             self.set_chapter(1, "The phases of iron")
-            self.play(GrowArrow(heat), FadeIn(heatl), run_time=0.6)
+            self.play(GrowArrow(heat), FadeIn(heatl), FadeIn(nts), run_time=0.6)
             for k, f in enumerate((0.05, 0.25, 0.5, 0.68)):
                 self.at(t, f)
                 anims = [FadeIn(col[k])]
@@ -277,7 +277,8 @@ class L08IronCarbon(MetLecture):
                     MathTex(r"L \rightarrow \gamma + \mathrm{Fe_3C}", font_size=40),
                     VGroup(chip("EUTECTOID", GOLD, 20), T("727 °C, 0.76 % C", 24, WHITE, HEAVY)).arrange(RIGHT, buff=0.2),
                     MathTex(r"\gamma \rightarrow \alpha + \mathrm{Fe_3C}", font_size=40),
-                    T("solid → two solids", 22, GREY_A, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.25).move_to(RIGHT * 4.75 + UP * 0.3)
+                    T("solid → two solids", 22, GREY_A, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+        fitw(rx, 4.2).move_to(RIGHT * 4.45 + UP * 0.3)
         with self.say("points") as t:
             self.play(FadeOut(side), run_time=0.4)
             self.play(FadeIn(eu, scale=2), FadeIn(rx[0]), run_time=0.7)
@@ -307,8 +308,8 @@ class L08IronCarbon(MetLecture):
         # ---- 3. eutectoid & pearlite ---------------------------------------------------------------------------------------
         ma = steel_micro(LEFT * 3.4 + DOWN * 0.4, 1.4, "austenite")
         mp = steel_micro(RIGHT * 2.2 + DOWN * 0.4, 1.4, "pearlite")
-        arr = Arrow(LEFT * 1.7 + DOWN * 0.4, RIGHT * 0.5 + DOWN * 0.4, color=WHITE, stroke_width=6, buff=0)
-        arl = T("cool through 727 °C", 22, WHITE, BOLD).next_to(arr, UP, buff=0.12)
+        arr = Arrow(LEFT * 1.75 + DOWN * 0.4, RIGHT * 0.6 + DOWN * 0.4, color=WHITE, stroke_width=6, buff=0)
+        arl = fitw(T("cool through 727 °C", 22, WHITE, BOLD), 2.2).next_to(arr, UP, buff=0.12)
         mal = T("γ austenite, 0.76 % C", 26, G_COL, HEAVY).next_to(ma, UP, buff=0.25)
         mpl = T("pearlite", 30, GOLD, HEAVY).next_to(mp, UP, buff=0.25)
         key = VGroup(VGroup(Square(0.3, fill_color=FER, fill_opacity=1, stroke_width=0), T("α ferrite", 22, FER, BOLD)).arrange(RIGHT, buff=0.15),

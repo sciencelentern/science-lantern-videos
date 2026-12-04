@@ -150,7 +150,7 @@ class FeC(VGroup):
                 lab = [("L", L_COL, (3.2, 1450), size + 6), ("γ", G_COL, (0.9, 1050), size + 6), ("γ + L", WHITE, (2.75, 1215), size - 4),
                        ("γ + Fe3C", WHITE, (4.0, 950), size - 2), ("α + Fe3C", WHITE, (3.6, 560), size - 2)]
             else:
-                lab = [("γ  austenite", G_COL, (0.6, 1010), size + 2), ("α + γ", WHITE, (0.22, 770), size - 4), ("γ + Fe3C", WHITE, (1.75, 860), size - 2),
+                lab = [("γ  austenite", G_COL, (0.45, 1062), size + 2), ("α + γ", WHITE, (0.22, 770), size - 4), ("γ + Fe3C", WHITE, (1.75, 860), size - 2),
                        ("α + Fe3C", WHITE, (1.1, 600), size)]
             self.rlab = VGroup(*[T(s, z, col, HEAVY).move_to(P(*xy)) for s, col, xy, z in lab])
             self.add(self.rlab)
