@@ -671,3 +671,65 @@ class ThumbMet02(_MetLectureThumb):
             g.add(b)
         g.add(Polygon(P([1, 0, 0])[0], P([0, 1, 0])[0], P([0, 0, 1])[0], fill_color=GOLD, fill_opacity=0.25, stroke_color=GOLD, stroke_width=6))
         return g
+
+
+class _WorkshopThumb(_MetLectureThumb):
+    LETTER = "A"
+
+    def construct(self):
+        Landscape.construct(self)
+        tag = VGroup(chip(f"LECTURE {self.NUM:02d}", GOLD, 30), chip(f"WORKSHOP {self.NUM}{self.LETTER}", "#5DADE2", 30),
+                     MarkupText("STEP BY STEP", font="Inter", weight=HEAVY, font_size=26, color=WHITE)).arrange(RIGHT, buff=0.3).to_corner(UL, buff=0.45)
+        self.add(tag)
+
+
+class ThumbMet02A(_WorkshopThumb):
+    NUM, LETTER = 2, "A"
+    TITLE = [("HOW MANY", WHITE), ("ATOMS?", GOLD)]
+    SUB = "counting atoms in a unit cell"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([3.7, 0.3, 0])
+        th, ph, s = 0.55, 0.42, 3.0
+
+        def P(p):
+            x, y, z = np.array(p, float) - 0.5
+            xr, yr = x * np.cos(th) - y * np.sin(th), x * np.sin(th) + y * np.cos(th)
+            return c + s * np.array([xr, z * np.cos(ph) + yr * np.sin(ph), 0]), yr * np.cos(ph) - z * np.sin(ph)
+        V = [np.array([i, j, k]) for k in (0, 1) for j in (0, 1) for i in (0, 1)]
+        E = [(0, 1), (1, 3), (3, 2), (2, 0), (4, 5), (5, 7), (7, 6), (6, 4), (0, 4), (1, 5), (2, 6), (3, 7)]
+        g = VGroup(*[Line(P(V[a])[0], P(V[b])[0], stroke_color=WHITE, stroke_width=5, stroke_opacity=0.8) for a, b in E])
+        pts = [(v, "#AEB6BF") for v in V] + [(np.array(f), "#F5B041") for f in ((0.5, 0.5, 0), (0.5, 0.5, 1), (0.5, 0, 0.5), (0.5, 1, 0.5), (0, 0.5, 0.5), (1, 0.5, 0.5))]
+        items = []
+        for v, col in pts:
+            pt, d = P(v)
+            items.append((d, VGroup(Circle(0.3, fill_color=col, fill_opacity=1, stroke_color=BLACK, stroke_width=3).move_to(pt),
+                                    Circle(0.1, fill_color=WHITE, fill_opacity=0.5, stroke_width=0).move_to(pt + np.array([-0.1, 0.1, 0])))))
+        for d, b in sorted(items, key=lambda x: -x[0]):
+            g.add(b)
+        eq = MathTex(r"8\cdot\tfrac18 + 6\cdot\tfrac12 = 4", font_size=64, color=GOLD).move_to(c + DOWN * 2.9)
+        eq.set_stroke(BLACK, 8, background=True)
+        g.add(eq)
+        return g
+
+
+class ThumbMet02B(_WorkshopThumb):
+    NUM, LETTER = 2, "B"
+    TITLE = [("a AND R", WHITE), ("MADE EASY", GOLD)]
+    SUB = "relating cell size and atomic radius"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([3.7, 0.4, 0])
+        a = 4.0
+        sq = Square(a, stroke_color=WHITE, stroke_width=6).move_to(c)
+        R = np.sqrt(2) * a / 4
+        g = VGroup(*[Intersection(Circle(R).move_to(sq.get_corner(cn)), sq, fill_color="#AEB6BF", fill_opacity=1, stroke_color=WHITE, stroke_width=3)
+                     for cn in (DL, DR, UL, UR)])
+        g.add(Circle(R, fill_color="#F5B041", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(c), sq)
+        g.add(Line(sq.get_corner(DL), sq.get_corner(UR), stroke_color="#FF5A36", stroke_width=10))
+        eq = MathTex(r"a\sqrt2 = 4R", font_size=72, color=GOLD).move_to(c + DOWN * 2.95)
+        eq.set_stroke(BLACK, 8, background=True)
+        g.add(eq)
+        return g
