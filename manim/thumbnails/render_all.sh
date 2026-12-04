@@ -36,6 +36,13 @@ ThumbMet02C landscape.cfg lectures/metallurgy-02c_coordination-and-packing-facto
 ThumbMet02D landscape.cfg lectures/metallurgy-02d_density-calculations_EN_16x9
 ThumbMet02E landscape.cfg lectures/metallurgy-02e_miller-indices-step-by-step_EN_16x9
 ThumbMet02F landscape.cfg lectures/metallurgy-02f_linear-and-planar-density_EN_16x9
+ThumbMet03 landscape.cfg lectures/metallurgy-03_defects-in-crystals_EN_16x9
+ThumbMet03A landscape.cfg lectures/metallurgy-03a_vacancy-calculations_EN_16x9
+ThumbMet03B landscape.cfg lectures/metallurgy-03b_composition-wt-and-at_EN_16x9
+ThumbMet03C landscape.cfg lectures/metallurgy-03c_grain-size-and-burgers-vector_EN_16x9
+ThumbMet04 landscape.cfg lectures/metallurgy-04_diffusion_EN_16x9
+ThumbMet04A landscape.cfg lectures/metallurgy-04a_fick1-and-arrhenius_EN_16x9
+ThumbMet04B landscape.cfg lectures/metallurgy-04b_fick2-and-erf_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9

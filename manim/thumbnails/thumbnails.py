@@ -828,3 +828,131 @@ class ThumbMet02F(_WorkshopThumb):
         lab = MathTex(r"(1\,1\,1)", font_size=84, color=GOLD).move_to(c + DOWN * 2.9)
         lab.set_stroke(BLACK, 8, background=True)
         return VGroup(g, lab)
+
+
+class ThumbMet03(_MetLectureThumb):
+    NUM = 3
+    TITLE = [("PERFECTLY", WHITE), ("FLAWED", GOLD)]
+    SUB = "defects: vacancies, dislocations, grains"
+    ACCENT = "#EC7063"
+
+    def visual(self):
+        c = RIGHT * 4.15 + DOWN * 0.2
+        dl = dislocation_lattice(0.0, a=0.5, cols=13, rows=10, radius=0.17, center=c, highlight="#F5B041")
+        dl = VGroup(*[m for m in dl if abs(m.get_center()[0] - c[0]) < 2.55])
+        sym = VGroup(Line(LEFT * 0.3, RIGHT * 0.3), Line(ORIGIN, UP * 0.55)).set_stroke("#EC7063", 10).move_to(c + DOWN * 0.15)
+        return VGroup(dl, sym)
+
+
+class ThumbMet03A(_WorkshopThumb):
+    NUM, LETTER = 3, "A"
+    TITLE = [("VACANCY", WHITE), ("MATHS", GOLD)]
+    SUB = "Nv = N exp(−Qv / kT), step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([3.9, 0.15, 0])
+        g = VGroup()
+        for j in range(5):
+            for i in range(5):
+                p = c + 0.88 * np.array([i - 2, j - 2, 0])
+                if (i, j) == (2, 2):
+                    g.add(DashedVMobject(Circle(0.36, stroke_color="#F5B041", stroke_width=6), num_dashes=12).move_to(p))
+                else:
+                    g.add(Circle(0.36, fill_color="#AEB6BF", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(p))
+        eq = MathTex(r"e^{-Q_v/kT}", font_size=96, color=GOLD).move_to(c + DOWN * 2.75)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(g, eq)
+
+
+class ThumbMet03B(_WorkshopThumb):
+    NUM, LETTER = 3, "B"
+    TITLE = [("wt% or", WHITE), ("at%?", GOLD)]
+    SUB = "converting alloy composition, step by step"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        cuset = {(1, 3), (3, 1), (0, 0), (4, 2), (2, 4)}
+        c = np.array([3.9, 0.55, 0])
+        g = VGroup()
+        for j in range(5):
+            for i in range(5):
+                p = c + 0.88 * np.array([i - 2, j - 2, 0])
+                cu = (i, j) in cuset
+                g.add(Circle(0.42 if cu else 0.36, fill_color="#E59866" if cu else "#AEB6BF", fill_opacity=1,
+                             stroke_color=WHITE, stroke_width=3).move_to(p))
+        eq = MathTex(r"C' = \frac{C_1A_2}{C_1A_2 + C_2A_1}", font_size=54, color=GOLD).move_to(c + DOWN * 3.05)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(g, eq)
+
+
+class ThumbMet03C(_WorkshopThumb):
+    NUM, LETTER = 3, "C"
+    TITLE = [("GRAIN SIZE", WHITE), ("& |b|", GOLD)]
+    SUB = "ASTM number and Burgers vector, step by step"
+    ACCENT = "#AF7AC5"
+
+    def visual(self):
+        c = np.array([3.9, 0.35, 0])
+        mg = micrograph(width=3.8, height=3.8, n=26, seed=8, center=c)
+        eq = MathTex(r"N = 2^{\,n-1}", font_size=96, color=GOLD).move_to(c + DOWN * 2.75)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(mg, eq)
+
+
+class ThumbMet04(_MetLectureThumb):
+    NUM = 4
+    TITLE = [("ATOMS", WHITE), ("ON THE MOVE", GOLD)]
+    SUB = "diffusion: Fick's laws, erf and Arrhenius"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        import random
+        rnd = random.Random(3)
+        c = np.array([4.15, -0.1, 0])
+        g = VGroup()
+        for j in range(7):
+            for i in range(7):
+                x = (i - 3) * 0.72
+                p = c + np.array([x, (j - 3) * 0.72, 0])
+                pcu = 0.5 * (1 - np.tanh(x / 0.9))
+                cu = rnd.random() < pcu
+                g.add(Circle(0.3, fill_color="#E59866" if cu else "#AEB6BF", fill_opacity=1, stroke_color=WHITE, stroke_width=3).move_to(p))
+        arr = Arrow(c + LEFT * 2.2 + UP * 2.85, c + RIGHT * 2.2 + UP * 2.85, buff=0, color="#F5B041", stroke_width=14)
+        return VGroup(g, arr)
+
+
+class ThumbMet04A(_WorkshopThumb):
+    NUM, LETTER = 4, "A"
+    TITLE = [("FICK I &", WHITE), ("ARRHENIUS", GOLD)]
+    SUB = "flux and D(T), step by step"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.5, 0.3, 0])
+        eq1 = MathTex(r"J = -D\,\frac{dC}{dx}", font_size=76, color=WHITE).move_to(c + UP * 1.2)
+        eq2 = MathTex(r"D = D_0\, e^{-Q_d/RT}", font_size=62, color=GOLD).move_to(c + DOWN * 1.4)
+        for e in (eq1, eq2):
+            e.set_stroke(BLACK, 8, background=True)
+            if e.width > 4.8:
+                e.scale_to_fit_width(4.8)
+        return VGroup(eq1, eq2)
+
+
+class ThumbMet04B(_WorkshopThumb):
+    NUM, LETTER = 4, "B"
+    TITLE = [("FICK II &", WHITE), ("ERF", GOLD)]
+    SUB = "carburizing problems, step by step"
+    ACCENT = "#AF7AC5"
+
+    def visual(self):
+        from scipy.special import erfc
+        c = np.array([3.9, 0.45, 0])
+        ax = Axes(x_range=[0, 3, 1], y_range=[0, 1.05, 0.5], x_length=5.0, y_length=3.2, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 4}).move_to(c)
+        cols = ["#F9E79F", "#F5B041", "#E67E22"]
+        curves = VGroup(*[ax.plot(lambda x, s=s: 0.1 + 0.85 * erfc(x / s), x_range=[0, 3, 0.02], color=col, stroke_width=8)
+                          for s, col in zip((0.5, 1.0, 1.8), cols)])
+        eq = MathTex(r"1 - \operatorname{erf}\!\left(\tfrac{x}{2\sqrt{Dt}}\right)", font_size=64, color=GOLD).move_to(c + DOWN * 2.6)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(ax, curves, eq)

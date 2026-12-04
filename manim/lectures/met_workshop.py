@@ -11,6 +11,8 @@ C_CORNER, C_FACE, C_INSIDE, C_EDGE = "#AEB6BF", "#F5B041", "#EC7063", "#58D68D"
 WORKSHOPS = {
     2: [("A", "Counting atoms in a unit cell"), ("B", "Relating a and R"), ("C", "Coordination & packing factor"),
         ("D", "Density calculations"), ("E", "Miller indices step by step"), ("F", "Linear & planar density")],
+    3: [("A", "Vacancy calculations"), ("B", "Composition: wt% and at%"), ("C", "Grain size & Burgers vector")],
+    4: [("A", "Fick's first law & the Arrhenius law"), ("B", "Fick's second law & the erf table")],
 }
 
 
