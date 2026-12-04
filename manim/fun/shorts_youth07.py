@@ -143,7 +143,9 @@ class ShortGeminids(YouthShort):
             self.until(tr, 0.78)
             f = self.emo("fire", 1.3).move_to(DOWN * 4.0 + LEFT * 2.6)
             h = self.T("burns ≈ 100 km up", 50, SUN).next_to(f, RIGHT, buff=0.2)
-            self.fit(VGroup(f, h))
+            Group(f, h).move_to(DOWN * 4.0)
+            if Group(f, h).width > 8.2:
+                Group(f, h).scale(8.2 / Group(f, h).width)
             self.pop(f, h, sound="pop_long")
         self.wipe(keep=keep)
 
