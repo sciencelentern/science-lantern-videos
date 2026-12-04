@@ -215,9 +215,9 @@ class L08bMicrographs(Workshop):
         # ---- example 4: names --------------------------------------------------------------------------------------------------
         h4 = self.head("EXAMPLE 4", "Decode AISI 1020 and 1095, predict the microstructure", "given:  AISI / SAE 10xx = plain carbon steel")
         code = VGroup(T("10", 80, WHITE, HEAVY), T("20", 80, GOLD, HEAVY)).arrange(RIGHT, buff=0.15).move_to(LEFT * 3.6 + UP * 0.6)
-        cl = VGroup(T("plain carbon", 22, WHITE, BOLD).next_to(code[0], DOWN, buff=0.2), T("0.20 % C", 22, GOLD, BOLD).next_to(code[1], DOWN, buff=0.2))
+        cl = VGroup(T("10 = plain carbon", 22, WHITE, BOLD), T("20 = 0.20 % C", 22, GOLD, BOLD)).arrange(DOWN, buff=0.12).next_to(code, DOWN, buff=0.2)
         code2 = VGroup(T("10", 80, WHITE, HEAVY), T("95", 80, GOLD, HEAVY)).arrange(RIGHT, buff=0.15).move_to(RIGHT * 3.0 + UP * 0.6)
-        cl2 = VGroup(T("plain carbon", 22, WHITE, BOLD).next_to(code2[0], DOWN, buff=0.2), T("0.95 % C", 22, GOLD, BOLD).next_to(code2[1], DOWN, buff=0.2))
+        cl2 = VGroup(T("10 = plain carbon", 22, WHITE, BOLD), T("95 = 0.95 % C", 22, GOLD, BOLD)).arrange(DOWN, buff=0.12).next_to(code2, DOWN, buff=0.2)
         p1 = MathTex(r"W_p = \frac{0.20 - 0.022}{0.738} = 0.24", font_size=38).move_to(LEFT * 3.4 + DOWN * 1.35)
         p2 = MathTex(r"W_p = \frac{6.70 - 0.95}{5.94} = 0.97", font_size=38).move_to(RIGHT * 3.0 + DOWN * 1.35)
         s1 = T("hypo: mostly ferrite", 22, "#5DADE2", HEAVY).next_to(p1, DOWN, buff=0.2)

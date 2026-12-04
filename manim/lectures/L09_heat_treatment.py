@@ -112,8 +112,8 @@ N = {
                "pearlite. Air cooling, normalizing: fine pearlite. Long hold below A one: spheroidite. Quench: martensite, "
                "hard and brittle. Temper: tough tempered martensite. Hardenability, measured by Jominy, tells how deep "
                "martensite forms. And carburizing gives a hard case on a tough core.",
-    "next": "Next, two step-by-step workshops: heat-treatment temperatures from the diagram, and carburizing calculations "
-            "with Fick's second law. Then lecture ten: phase transformations. This is The Science Lantern.",
+    "next": "Next, two step-by-step workshops: heat-treatment temperatures from the diagram, and tempering and martensite-start "
+            "calculations. Then lecture ten: phase transformations. This is The Science Lantern.",
 }
 CAPS = {
     "temps": "A1 = 727 °C (eutectoid).  A3: α+γ / γ boundary (hypo).  Acm: γ / γ+Fe3C boundary (hyper).",

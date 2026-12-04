@@ -17,6 +17,7 @@ WORKSHOPS = {
     6: [("A", "Schmid's law & resolved shear stress"), ("B", "Hall-Petch & cold work")],
     7: [("A", "Tie lines & the lever rule"), ("B", "Eutectic calculations")],
     8: [("A", "The lever rule in steels"), ("B", "Micrographs & steel names")],
+    9: [("A", "Heat-treatment temperatures"), ("B", "Tempering & Ms calculations")],
 }
 
 
