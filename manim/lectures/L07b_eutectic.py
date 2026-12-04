@@ -149,7 +149,7 @@ class L07bEutectic(Workshop):
             VGroup(T("PHASES", 30, GOLD, HEAVY), T("α and β (the crystals)", 24, WHITE, BOLD), T("lever: α ↔ β", 26, A_COL, HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.25),
             VGroup(T("MICROCONSTITUENTS", 30, GOLD, HEAVY), T("primary α + eutectic", 24, WHITE, BOLD), T("lever: 18.3 ↔ 61.9 (just below 183 °C)", 24, RED_M, HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.25),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.6).move_to(RIGHT * 2.6 + DOWN * 0.1)
-        ml = VGroup(T("primary α", 22, A_COL, BOLD).next_to(mph, UP, buff=0.15).shift(LEFT * 0.6), T("eutectic", 22, GREY_A, BOLD).next_to(mph, UP, buff=0.15).shift(RIGHT * 0.7))
+        ml = VGroup(T("primary α", 22, A_COL, BOLD), T("eutectic", 22, GREY_A, BOLD)).arrange(RIGHT, buff=0.7).next_to(mph, UP, buff=0.2)
         with self.say("two") as t:
             self.clear()
             self.set_chapter(2, "Phases vs microconstituents")

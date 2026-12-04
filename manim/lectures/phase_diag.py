@@ -118,21 +118,21 @@ class FeC(VGroup):
         if full:
             xr, T0, T1, xt_v, yt_v = [0, 7, 1], 400, 1600, (0, 1, 2, 3, 4, 5, 6, 6.7), (400, 600, 800, 1000, 1200, 1400, 1600)
         else:
-            xr, T0, T1, xt_v, yt_v = [0, 2.2, 0.5], 500, 1200, (0, 0.5, 1.0, 1.5, 2.0), (500, 600, 700, 800, 900, 1000, 1100, 1200)
+            xr, T0, T1, xt_v, yt_v = [0, 2.2, 0.5], 500, 1100, (0, 0.5, 1.0, 1.5, 2.0), (500, 600, 700, 800, 900, 1000, 1100)
         self.T0 = T0
         self.ax = Axes(x_range=xr, y_range=[0, T1 - T0, 100], x_length=w, y_length=h, tips=False,
                        axis_config={"color": GREY_B, "stroke_width": 3, "include_ticks": False}).move_to(c)
         ax = self.ax
         self.p = lambda cc, T: ax.c2p(min(cc, xr[1]), T - T0)
         P = self.p
-        segs = [((0.022, 727), (6.70, 727)), ((0, 912), (0.76, 727)), ((0.76, 727), (2.14, 1147)), ((0, 912), (0.022, 727)),
-                ((0.022, 727), (0.006, T0)), ((2.14, 1147), (6.70, 1147))]
+        segs = [((0.022, 727), (6.70, 727)), ((0, 912), (0.76, 727)), ((0, 912), (0.022, 727)), ((0.022, 727), (0.006, T0))]
+        segs += [((0.76, 727), (2.14, 1147)), ((2.14, 1147), (6.70, 1147))] if full else [((0.76, 727), (1.985, 1100))]
         if full:
             segs += [((0, 1538), (4.30, 1147)), ((4.30, 1147), (6.70, 1252)), ((0.17, 1493), (2.14, 1147)), ((0, 1394), (0.09, 1493)), ((0.09, 1493), (0.53, 1493)), ((6.70, T0), (6.70, 1252))]
         self.lines = VGroup(*[Line(P(*a), P(*b)) for a, b in segs]).set_stroke(WHITE, 4)
         fill = dict(stroke_width=0)
         self.Greg = Polygon(P(0, 912), P(0.76, 727), P(2.14, 1147), P(0.17, 1493), P(0, 1394), fill_color=G_COL, fill_opacity=0.22, **fill) if full else \
-            Polygon(P(0, 912), P(0.76, 727), P(1.97, 1100), P(2.2, 1200), P(0, 1200), fill_color=G_COL, fill_opacity=0.22, **fill)
+            Polygon(P(0, 912), P(0.76, 727), P(1.985, 1100), P(0, 1100), fill_color=G_COL, fill_opacity=0.22, **fill)
         self.AFreg = Polygon(P(0.022, 727), P(6.70 if full else 2.2, 727), P(6.70 if full else 2.2, T0), P(0.006, T0), fill_color=C_COL, fill_opacity=0.14, **fill)
         self.Areg = Polygon(P(0, T0), P(0, 912), P(0.022, 727), P(0.006, T0), fill_color=F_COL, fill_opacity=0.35, **fill)
         self.AGreg = Polygon(P(0, 912), P(0.022, 727), P(0.76, 727), fill_color="#F0B27A", fill_opacity=0.12, **fill)
@@ -147,10 +147,10 @@ class FeC(VGroup):
         self.add(self.xt, self.yt, self.xl, self.yl)
         if labels:
             if full:
-                lab = [("L", L_COL, (3.2, 1450), size + 6), ("γ", G_COL, (0.9, 1050), size + 6), ("γ + L", WHITE, (2.6, 1280), size - 2),
-                       ("γ + Fe3C", WHITE, (4.0, 950), size - 2), ("α + Fe3C", WHITE, (3.6, 560), size - 2), ("L + Fe3C", WHITE, (5.6, 1185), size - 6)]
+                lab = [("L", L_COL, (3.2, 1450), size + 6), ("γ", G_COL, (0.9, 1050), size + 6), ("γ + L", WHITE, (2.75, 1215), size - 4),
+                       ("γ + Fe3C", WHITE, (4.0, 950), size - 2), ("α + Fe3C", WHITE, (3.6, 560), size - 2)]
             else:
-                lab = [("γ  austenite", G_COL, (0.75, 1000), size + 2), ("α + γ", WHITE, (0.22, 770), size - 4), ("γ + Fe3C", WHITE, (1.75, 860), size - 2),
+                lab = [("γ  austenite", G_COL, (0.6, 1010), size + 2), ("α + γ", WHITE, (0.22, 770), size - 4), ("γ + Fe3C", WHITE, (1.75, 860), size - 2),
                        ("α + Fe3C", WHITE, (1.1, 600), size)]
             self.rlab = VGroup(*[T(s, z, col, HEAVY).move_to(P(*xy)) for s, col, xy, z in lab])
             self.add(self.rlab)
