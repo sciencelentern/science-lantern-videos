@@ -1,0 +1,18 @@
+# Core animation engine (3Blue1Brown-style)
+manim==0.22.1
+# Manim add-ons
+manim-voiceover[pyttsx3]   # narration synced to animation; extras: [elevenlabs] [gtts] [azure] [openai]
+manim-chemistry            # atoms, molecules, periodic table, orbitals
+# manim-physics pins Shapely<2 (won't build on Python 3.13); install with:
+#   pip install --no-deps manim-physics pymunk
+pymunk
+# Post-production & audio
+moviepy                    # cut/join clips, burn captions, mix music & SFX
+pydub                      # audio trimming, volume, fades
+faster-whisper             # auto-subtitles from voice-over
+edge-tts                   # free Microsoft neural voices (many languages incl. Arabic)
+kokoro-onnx                # free offline neural voice (see tools/kokoro_service.py for model download)
+soundfile
+# Data & maps
+matplotlib
+geopandas                  # historical maps from shapefiles

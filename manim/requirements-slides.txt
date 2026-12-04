@@ -1,0 +1,5 @@
+# Separate environment for manim-slides (click-through lectures / HTML decks).
+# manim-slides 5.7 breaks on manim 0.22 (it sets the removed `write_to_movie`
+# option), so pin manim 0.21 here until it's updated.
+manim==0.21.0
+manim-slides

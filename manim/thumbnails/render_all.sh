@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Render every thumbnail and copy it next to the videos (../../thumbnails/<video-name>.png)
+set -e
+cd "$(dirname "$0")"
+M=${MANIM:-manim}
+OUT=../../thumbnails
+mkdir -p "$OUT"
+while read -r scene cfg name; do
+  [ -z "$scene" ] && continue
+  $M -s --config_file "$cfg" thumbnails.py "$scene" > /dev/null 2>&1 || { echo "FAILED $scene"; continue; }
+  cp "media/images/thumbnails/${scene}_ManimCE_v0.22.1.png" "$OUT/$name.png"
+  echo "ok $name"
+done <<'LIST'
+ThumbAlloy landscape.cfg 2026-12-10_alloy-microstructure_EN_16x9
+ThumbImaging landscape.cfg 2026-12-11_microstructure-imaging_EN_16x9
+ThumbElectricity landscape.cfg 2026-12-12_electricity-from-scratch_EN_16x9
+ThumbFlatEarth landscape.cfg 2026-12-13_is-the-earth-flat_EN_16x9
+ThumbQuantumPhysics landscape.cfg 2026-12-14_quantum-physics-simply_EN_16x9
+ThumbQuantumComputers landscape.cfg 2026-12-15_quantum-computers-simply_EN_16x9
+ThumbAlAndalus landscape.cfg 2026-12-05_al-andalus-story_EN_16x9
+ThumbBirthday portrait.cfg 2026-12-07_birthday-paradox_EN
+ThumbWhatIfMoon portrait.cfg 2026-12-08_what-if-moon-disappeared_EN
+ThumbWhatIfMoonAR portrait.cfg 2026-12-08_what-if-moon-disappeared_AR
+ThumbBridge portrait.cfg 2026-12-09_bridge-resonance_EN
+ThumbBridgeAR portrait.cfg 2026-12-09_bridge-resonance_AR
+ThumbIbnAlHaytham portrait.cfg golden-age_ibn-al-haytham_EN
+ThumbAlKhwarizmi portrait.cfg golden-age_al-khwarizmi_EN
+ThumbAlBiruni portrait.cfg golden-age_al-biruni_EN
+ThumbIbnAlHaythamAR portrait.cfg golden-age_ibn-al-haytham_AR
+ThumbAlKhwarizmiAR portrait.cfg golden-age_al-khwarizmi_AR
+ThumbMet01 landscape.cfg lectures/metallurgy-01_atoms-and-bonding_EN_16x9
+ThumbMet02 landscape.cfg lectures/metallurgy-02_crystal-structures_EN_16x9
+ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
+ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
+ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9
+ThumbAlBiruniAR portrait.cfg golden-age_al-biruni_AR
+ThumbMicrowaveAR portrait.cfg 2026-11-29_how-does-a-microwave-work_AR
+ThumbPenicillinAR portrait.cfg 2026-11-29_penicillin-story_AR
+ThumbPenicillinEN portrait.cfg 2026-11-29_penicillin-story_EN
+ThumbSkyBlueAR portrait.cfg 2026-11-29_why-is-the-sky-blue_AR
+ThumbAnts portrait.cfg 2026-12-01_do-ants-make-sound
+ThumbThermo portrait.cfg 2026-12-02_thermochemical-energy-storage
+ThumbVenus portrait.cfg 2026-12-02_venus-day-longer-than-year_EN
+ThumbHoney portrait.cfg 2026-12-03_honey-never-spoils_EN
+ThumbBanana portrait.cfg 2026-12-03_radioactive-banana_EN
+ThumbOctopus portrait.cfg 2026-12-04_octopus-three-hearts_EN
+ThumbCleopatra portrait.cfg 2026-12-05_cleopatra-closer-to-moon_EN
+ThumbStainless portrait.cfg 2026-12-05_why-stainless-steel-does-not-rust
+ThumbLightning portrait.cfg 2026-12-06_struck-by-lightning-7-times_EN
+LIST
