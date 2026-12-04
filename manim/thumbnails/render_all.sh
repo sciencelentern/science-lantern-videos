@@ -61,6 +61,12 @@ ThumbMet09B landscape.cfg lectures/metallurgy-09b_tempering-and-ms-calculations_
 ThumbMet10 landscape.cfg lectures/metallurgy-10_phase-transformations_EN_16x9
 ThumbMet10A landscape.cfg lectures/metallurgy-10a_nucleation-calculations_EN_16x9
 ThumbMet10B landscape.cfg lectures/metallurgy-10b_avrami-and-ttt-paths_EN_16x9
+ThumbMet11 landscape.cfg lectures/metallurgy-11_failure_EN_16x9
+ThumbMet11A landscape.cfg lectures/metallurgy-11a_fracture-toughness-calculations_EN_16x9
+ThumbMet11B landscape.cfg lectures/metallurgy-11b_fatigue-and-creep-calculations_EN_16x9
+ThumbMet12 landscape.cfg lectures/metallurgy-12_corrosion_EN_16x9
+ThumbMet12A landscape.cfg lectures/metallurgy-12a_cell-potentials_EN_16x9
+ThumbMet12B landscape.cfg lectures/metallurgy-12b_corrosion-rates_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9

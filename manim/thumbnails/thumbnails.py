@@ -1290,3 +1290,91 @@ class ThumbMet10B(_WorkshopThumb):
         eq = MathTex(r"y = 1 - e^{-k t^n}", font_size=56, color=WHITE).move_to(c + DOWN * 2.1)
         eq.set_stroke(BLACK, 8, background=True)
         return VGroup(ax, g, eq)
+
+
+def _eqs(c, items):
+    g = VGroup(*[MathTex(tx, font_size=fs, color=col) for tx, fs, col in items]).arrange(DOWN, buff=0.5).move_to(c)
+    for m in g:
+        m.set_stroke(BLACK, 8, background=True)
+    return g
+
+
+class ThumbMet11(_MetLectureThumb):
+    NUM = 11
+    TITLE = [("WHY METALS", WHITE), ("BREAK", GOLD)]
+    SUB = "fracture, fatigue and creep"
+    ACCENT = "#EC7063"
+
+    def visual(self):
+        c = np.array([4.3, 0.2, 0])
+        top = Polygon(*[c + np.array(p) for p in [(-0.7, 2.2, 0), (0.7, 2.2, 0), (0.7, 0.15, 0), (0.25, 0.05, 0), (0.0, 0.25, 0), (-0.3, 0.05, 0), (-0.7, 0.15, 0)]],
+                      fill_color="#AEB6BF", fill_opacity=1, stroke_color=WHITE, stroke_width=4)
+        bot = Polygon(*[c + np.array(p) for p in [(-0.7, -0.35, 0), (-0.3, -0.55, 0), (0.0, -0.35, 0), (0.25, -0.55, 0), (0.7, -0.45, 0), (0.7, -2.4, 0), (-0.7, -2.4, 0)]],
+                      fill_color="#AEB6BF", fill_opacity=1, stroke_color=WHITE, stroke_width=4).shift(DOWN * 0.15 + RIGHT * 0.15).rotate(-0.08)
+        spark = VGroup(*[Line(c + RIGHT * 0.9, c + RIGHT * 0.9 + 0.6 * np.array([np.cos(a), np.sin(a), 0]), stroke_color="#EC7063", stroke_width=8) for a in (-0.5, 0, 0.5)])
+        return VGroup(top, bot, spark)
+
+
+class ThumbMet11A(_WorkshopThumb):
+    NUM, LETTER = 11, "A"
+    TITLE = [("HOW BIG A", WHITE), ("CRACK?", GOLD)]
+    SUB = "fracture toughness, step by step"
+    ACCENT = "#EC7063"
+
+    def visual(self):
+        return _eqs(np.array([4.3, 0.4, 0]), [(r"K = Y\sigma\sqrt{\pi a}", 64, "#EC7063"), (r"a_c = \frac{1}{\pi}\left(\frac{K_{Ic}}{Y\sigma}\right)^2", 44, WHITE)])
+
+
+class ThumbMet11B(_WorkshopThumb):
+    NUM, LETTER = 11, "B"
+    TITLE = [("FATIGUE", WHITE), ("& CREEP", GOLD)]
+    SUB = "stress cycles and Larson–Miller, step by step"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.3, 0.5, 0])
+        ax = Axes(x_range=[0, 4 * PI, PI], y_range=[-1.2, 1.2, 1], x_length=4.6, y_length=2.0, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c + UP * 0.6)
+        w = ax.plot(np.sin, x_range=[0, 4 * PI], color="#F5B041", stroke_width=10)
+        eq = MathTex(r"P = T\,(20 + \log t_r)", font_size=50, color=WHITE).move_to(c + DOWN * 1.4)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(ax, w, eq)
+
+
+class ThumbMet12(_MetLectureThumb):
+    NUM = 12
+    TITLE = [("WHY METALS", WHITE), ("RUST", GOLD)]
+    SUB = "corrosion, and how we stop it"
+    ACCENT = "#A04000"
+
+    def visual(self):
+        c = np.array([4.3, 0.1, 0])
+        plate = Rectangle(width=4.4, height=0.9, fill_color="#AEB6BF", fill_opacity=1, stroke_color=WHITE, stroke_width=4).move_to(c + DOWN * 0.8)
+        drop = VMobject(fill_color="#5DADE2", fill_opacity=0.5, stroke_color="#5DADE2", stroke_width=6)
+        arc = ArcBetweenPoints(plate.get_top() + LEFT * 1.6, plate.get_top() + RIGHT * 1.6, angle=-PI * 0.6)
+        drop.set_points(arc.get_points())
+        drop.add_line_to(plate.get_top() + LEFT * 1.6)
+        rust = VGroup(*[Dot(plate.get_top() + np.array([x, 0.05, 0]), radius=0.16, color="#A04000") for x in (-1.5, -1.1, 1.1, 1.5)])
+        fe = MathTex(r"\text{Fe} \rightarrow \text{Fe}^{2+} + 2e^-", font_size=46, color=WHITE).move_to(c + UP * 1.9)
+        fe.set_stroke(BLACK, 8, background=True)
+        return VGroup(plate, drop, rust, fe)
+
+
+class ThumbMet12A(_WorkshopThumb):
+    NUM, LETTER = 12, "A"
+    TITLE = [("WHICH METAL", WHITE), ("CORRODES?", GOLD)]
+    SUB = "cell potentials and Nernst, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        return _eqs(np.array([4.3, 0.4, 0]), [(r"\Delta V = V_c - V_a", 62, "#5DADE2"), (r"-\frac{0.0592}{n}\log\frac{[M_1^{n+}]}{[M_2^{n+}]}", 46, WHITE)])
+
+
+class ThumbMet12B(_WorkshopThumb):
+    NUM, LETTER = 12, "B"
+    TITLE = [("HOW FAST", WHITE), ("DOES IT RUST?", GOLD)]
+    SUB = "corrosion rates and Faraday, step by step"
+    ACCENT = "#A04000"
+
+    def visual(self):
+        return _eqs(np.array([4.3, 0.4, 0]), [(r"\text{CPR} = \frac{K W}{\rho A t}", 62, "#E59866"), (r"m = \frac{I t M}{n F}", 62, WHITE)])
