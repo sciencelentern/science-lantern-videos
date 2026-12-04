@@ -32,6 +32,7 @@ ThumbMet01 landscape.cfg lectures/metallurgy-01_atoms-and-bonding_EN_16x9
 ThumbMet02 landscape.cfg lectures/metallurgy-02_crystal-structures_EN_16x9
 ThumbMet02A landscape.cfg lectures/metallurgy-02a_counting-atoms-in-a-unit-cell_EN_16x9
 ThumbMet02B landscape.cfg lectures/metallurgy-02b_relating-a-and-R_EN_16x9
+ThumbMet02C landscape.cfg lectures/metallurgy-02c_coordination-and-packing-factor_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9

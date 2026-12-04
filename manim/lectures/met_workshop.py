@@ -120,6 +120,24 @@ class Workshop(MetLecture):
         box = SurroundingRectangle(m, color=GOLD, buff=0.18, stroke_width=3, corner_radius=0.1)
         return VGroup(box, m).move_to([x, y, 0])
 
+    def math_lines(self, texs, x0=0.4, top=1.9, buff=0.3, size=40, w=6.5, color=WHITE):
+        """Left-aligned stack of MathTex lines, spaced by their real height."""
+        g = VGroup()
+        y = top
+        for tx in texs:
+            m = MathTex(tx, font_size=size, color=color)
+            fitw(m, w)
+            m.move_to([x0 + m.width / 2, y - m.height / 2, 0])
+            y -= m.height + buff
+            g.add(m)
+        return g
+
+    def given(self, rows, x0=-6.7, top=2.15, size=24):
+        """'GIVEN' panel for the left column: rows of plain text."""
+        g = VGroup(chip("GIVEN", "#58D68D", 20), *[T(r, size, WHITE, BOLD) for r in rows]).arrange(DOWN, aligned_edge=LEFT, buff=0.18)
+        fitw(g, 3.6)
+        return g.move_to([x0 + g.width / 2, top - g.height / 2, 0])
+
     def method_card(self, steps, title="The method"):
         head = T(title, 28, GOLD, HEAVY)
         rows = VGroup(*[VGroup(chip(str(i + 1), "#5DADE2", 22), T(s_, 26, WHITE, BOLD)).arrange(RIGHT, buff=0.25) for i, s_ in enumerate(steps)])

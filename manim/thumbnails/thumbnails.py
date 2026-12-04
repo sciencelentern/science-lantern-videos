@@ -733,3 +733,27 @@ class ThumbMet02B(_WorkshopThumb):
         eq.set_stroke(BLACK, 8, background=True)
         g.add(eq)
         return g
+
+
+class ThumbMet02C(_WorkshopThumb):
+    NUM, LETTER = 2, "C"
+    TITLE = [("PACKING", WHITE), ("FACTOR", GOLD)]
+    SUB = "coordination number & APF, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([3.7, 0.25, 0])
+        d = 1.15
+        g = VGroup()
+        for j in range(-2, 3):
+            for i in range(-3, 4):
+                p = c + d * np.array([i + 0.5 * j, j * np.sqrt(3) / 2, 0])
+                r = np.hypot(i + 0.5 * j, j * np.sqrt(3) / 2)
+                if r > 2.1:
+                    continue
+                col = "#F5B041" if r < 0.1 else ("#AEB6BF" if r < 1.1 else "#4A5560")
+                g.add(Circle(d / 2 * 0.97, fill_color=col, fill_opacity=1, stroke_color=WHITE if r < 1.1 else GREY_D, stroke_width=3 if r < 1.1 else 1).move_to(p))
+        eq = MathTex(r"\text{APF} = 0.74", font_size=80, color=GOLD).move_to(c + DOWN * 2.85)
+        eq.set_stroke(BLACK, 8, background=True)
+        g.add(eq)
+        return g
