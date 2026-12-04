@@ -757,3 +757,19 @@ class ThumbMet02C(_WorkshopThumb):
         eq.set_stroke(BLACK, 8, background=True)
         g.add(eq)
         return g
+
+
+class ThumbMet02D(_WorkshopThumb):
+    NUM, LETTER = 2, "D"
+    TITLE = [("DENSITY", WHITE), ("BY HAND", GOLD)]
+    SUB = "from crystal structure to g/cm³"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([3.7, 0.3, 0])
+        rho = MathTex(r"\rho = \frac{n\,A}{V_C\,N_A}", font_size=110, color=GOLD).move_to(c + UP * 0.9)
+        box = SurroundingRectangle(rho, color=GOLD, buff=0.3, corner_radius=0.15, stroke_width=6)
+        cu = MathTex(r"\text{Cu} = 8.90\ \text{g/cm}^3", font_size=72, color=WHITE).move_to(c + DOWN * 1.9)
+        for m in (rho, cu):
+            m.set_stroke(BLACK, 8, background=True)
+        return VGroup(box, rho, cu)
