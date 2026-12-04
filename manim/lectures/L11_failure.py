@@ -321,7 +321,7 @@ class L11Failure(MetLecture):
         tr = DashedLine(dax.c2p(0, 0), dax.c2p(0, 0.9), stroke_color=GOLD, stroke_width=3)
         trl = T("DBTT", 24, GOLD, HEAVY).next_to(dax.c2p(0, 0), UP, buff=0.12).shift(LEFT * 0.55)
         bl_ = VGroup(T("brittle", 22, HOT, HEAVY).next_to(dax.c2p(-75, 0.08), UP, buff=0.12), T("ductile", 22, "#58D68D", HEAVY).next_to(dax.c2p(70, 0.8), DOWN, buff=0.15))
-        cur = VGroup(T("BCC steel", 22, STEEL, HEAVY).next_to(dax.c2p(100, 0.8), RIGHT, buff=0.1), T("FCC: Al, Cu, austenitic", 20, "#58D68D", HEAVY).next_to(dax.c2p(-100, 0.92), UP, buff=0.1).shift(RIGHT * 1.5))
+        cur = VGroup(T("BCC steel", 22, STEEL, HEAVY).next_to(dax.c2p(75, 0.8), DOWN, buff=0.45), T("FCC: Al, Cu, austenitic", 20, "#58D68D", HEAVY).next_to(dax.c2p(-45, 0.88), DOWN, buff=0.15))
         with self.say("dbtt") as t:
             self.clear()
             self.set_chapter(4, "Impact and the DBTT")
@@ -430,8 +430,8 @@ class L11Failure(MetLecture):
         cc = cax.plot(crv, x_range=[0, 9.3], color=HOT, stroke_width=6)
         xr = Cross(scale_factor=0.18, stroke_color=WHITE, stroke_width=5).move_to(cax.c2p(9.3, crv(9.3)))
         div = VGroup(*[DashedLine(cax.c2p(x, 0), cax.c2p(x, 1), stroke_color=GREY_C, stroke_width=2) for x in (1.8, 6.8)])
-        stg = VGroup(*[T(s, 22, WHITE, HEAVY).move_to(cax.c2p(x, 0.9)) for s, x in (("primary", 0.9), ("secondary: steady", 4.3), ("tertiary", 8.3))])
-        rup = T("rupture", 22, WHITE, HEAVY).next_to(xr, LEFT, buff=0.15)
+        stg = VGroup(*[T(s, 22, WHITE, HEAVY).move_to(cax.c2p(x, 1.02)) for s, x in (("primary", 0.9), ("secondary: steady", 4.3), ("tertiary", 8.3))])
+        rup = T("rupture", 22, WHITE, HEAVY).next_to(xr, DOWN, buff=0.15)
         cond = T("T above ≈ 0.4 Tm (kelvin), constant load", 24, GOLD, HEAVY).move_to(UP * 2.5 + RIGHT * 0.6)
         ceq = VGroup(MathTex(r"\dot\varepsilon_s = K\,\sigma^n e^{-Q_c/RT}", font_size=46, color=GOLD),
                      MathTex(r"P_{LM} = T\,(C + \log t_r)", font_size=46, color=GOLD),
