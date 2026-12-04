@@ -320,8 +320,8 @@ class L11Failure(MetLecture):
         fcc = dax.plot(lambda x: 0.92 - 0.0006 * (x + 100), x_range=[-100, 100], color="#58D68D", stroke_width=6)
         tr = DashedLine(dax.c2p(0, 0), dax.c2p(0, 0.9), stroke_color=GOLD, stroke_width=3)
         trl = T("DBTT", 24, GOLD, HEAVY).next_to(dax.c2p(0, 0), UP, buff=0.12).shift(LEFT * 0.55)
-        bl_ = VGroup(T("brittle", 22, HOT, HEAVY).next_to(dax.c2p(-75, 0.08), UP, buff=0.12), T("ductile", 22, "#58D68D", HEAVY).next_to(dax.c2p(70, 0.8), DOWN, buff=0.15))
-        cur = VGroup(T("BCC steel", 22, STEEL, HEAVY).next_to(dax.c2p(75, 0.8), DOWN, buff=0.45), T("FCC: Al, Cu, austenitic", 20, "#58D68D", HEAVY).next_to(dax.c2p(-45, 0.88), DOWN, buff=0.15))
+        bl_ = VGroup(T("brittle", 22, HOT, HEAVY).next_to(dax.c2p(-75, 0.08), UP, buff=0.12), T("ductile", 22, "#58D68D", HEAVY).next_to(dax.c2p(30, 0.76), DOWN, buff=0.15))
+        cur = VGroup(T("BCC steel", 22, STEEL, HEAVY).next_to(dax.c2p(60, 0.5), RIGHT, buff=0.1), T("FCC: Al, Cu, austenitic", 20, "#58D68D", HEAVY).next_to(dax.c2p(-45, 0.88), DOWN, buff=0.15))
         with self.say("dbtt") as t:
             self.clear()
             self.set_chapter(4, "Impact and the DBTT")
