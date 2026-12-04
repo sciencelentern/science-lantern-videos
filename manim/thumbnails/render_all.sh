@@ -55,6 +55,12 @@ ThumbMet07B landscape.cfg lectures/metallurgy-07b_eutectic-calculations_EN_16x9
 ThumbMet08 landscape.cfg lectures/metallurgy-08_iron-carbon-and-steels_EN_16x9
 ThumbMet08A landscape.cfg lectures/metallurgy-08a_lever-rule-in-steels_EN_16x9
 ThumbMet08B landscape.cfg lectures/metallurgy-08b_micrographs-and-steel-names_EN_16x9
+ThumbMet09 landscape.cfg lectures/metallurgy-09_heat-treatment_EN_16x9
+ThumbMet09A landscape.cfg lectures/metallurgy-09a_heat-treatment-temperatures_EN_16x9
+ThumbMet09B landscape.cfg lectures/metallurgy-09b_tempering-and-ms-calculations_EN_16x9
+ThumbMet10 landscape.cfg lectures/metallurgy-10_phase-transformations_EN_16x9
+ThumbMet10A landscape.cfg lectures/metallurgy-10a_nucleation-calculations_EN_16x9
+ThumbMet10B landscape.cfg lectures/metallurgy-10b_avrami-and-ttt-paths_EN_16x9
 ThumbFun01EN landscape.cfg fun/fun-01_spoon-vs-mug_EN_16x9
 ThumbFun01FR landscape.cfg fun/fun-01_spoon-vs-mug_FR_16x9
 ThumbFun01AR landscape.cfg fun/fun-01_spoon-vs-mug_AR_16x9

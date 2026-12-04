@@ -1197,3 +1197,96 @@ class ThumbMet08B(_WorkshopThumb):
         q = Text("?", font="Inter", font_size=150, weight=HEAVY, color=WHITE).move_to(c)
         q.set_stroke(BLACK, 10, background=True)
         return VGroup(d, q)
+
+
+def _tt_curve(c, w=4.8, h=3.6, sw=8):
+    ax = Axes(x_range=[0, 10, 10], y_range=[0, 1000, 1000], x_length=w, y_length=h, tips=False,
+              axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c)
+    return ax
+
+
+class ThumbMet09(_MetLectureThumb):
+    NUM = 9
+    TITLE = [("HEAT", WHITE), ("TREATMENT", GOLD)]
+    SUB = "anneal, normalize, quench, temper"
+    ACCENT = "#EC7063"
+
+    def visual(self):
+        ax = _tt_curve(np.array([4.2, 0.1, 0]))
+        q = ax.plot(lambda x: 860 if x < 1.0 else (max(25, 860 - 2600 * (x - 1.0)) if x < 3 else (25 + 475 * (x - 3) if x < 4 else (500 if x < 8 else max(25, 500 - 400 * (x - 8))))),
+                    x_range=[0.2, 10], color="#EC7063", stroke_width=12, use_smoothing=False)
+        return VGroup(ax, q)
+
+
+class ThumbMet09A(_WorkshopThumb):
+    NUM, LETTER = 9, "A"
+    TITLE = [("WHICH", WHITE), ("TEMPERATURE?", GOLD)]
+    SUB = "A1, A3, Acm: anneal and normalize, step by step"
+    ACCENT = "#5DADE2"
+
+    def visual(self):
+        c = np.array([4.3, 0.4, 0])
+        eq = VGroup(MathTex(r"A_3 = 912 - 243.4\,C", font_size=50, color="#5DADE2"), MathTex(r"+\,50\,^\circ\text{C}", font_size=70, color=WHITE)).arrange(DOWN, buff=0.4).move_to(c)
+        for m in eq:
+            m.set_stroke(BLACK, 8, background=True)
+        return eq
+
+
+class ThumbMet09B(_WorkshopThumb):
+    NUM, LETTER = 9, "B"
+    TITLE = [("TEMPER", WHITE), ("MATHS", GOLD)]
+    SUB = "Hollomon–Jaffe and martensite start, step by step"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.2, 0.4, 0])
+        eq = VGroup(MathTex(r"P = T\,(20 + \log t)", font_size=62, color="#F5B041"), MathTex(r"M_s = 539 - 423\,C - \dots", font_size=50, color="#5DADE2")).arrange(DOWN, buff=0.55).move_to(c)
+        for m in eq:
+            m.set_stroke(BLACK, 8, background=True)
+        return eq
+
+
+class ThumbMet10(_MetLectureThumb):
+    NUM = 10
+    TITLE = [("PHASE", WHITE), ("CHANGES", GOLD)]
+    SUB = "nucleation, Avrami kinetics, TTT diagrams"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        ax = _tt_curve(np.array([4.2, 0.1, 0]))
+        cs = ax.plot_parametric_curve(lambda s: np.array([2 + 6 * (s - 0.5) ** 2 * 4, 950 - 750 * s, 0]), t_range=[0, 1], color=WHITE, stroke_width=12)
+        cf = ax.plot_parametric_curve(lambda s: np.array([4.2 + 6 * (s - 0.5) ** 2 * 4, 950 - 750 * s, 0]), t_range=[0.05, 0.95], color="#F5B041", stroke_width=12)
+        return VGroup(ax, cs, cf)
+
+
+class ThumbMet10A(_WorkshopThumb):
+    NUM, LETTER = 10, "A"
+    TITLE = [("THE CRITICAL", WHITE), ("NUCLEUS", GOLD)]
+    SUB = "r*, ΔG* and atom counts, step by step"
+    ACCENT = "#F5B041"
+
+    def visual(self):
+        c = np.array([4.3, 0.3, 0])
+        ax = Axes(x_range=[0, 1.8, 3], y_range=[-0.6, 0.8, 3], x_length=4.6, y_length=3.0, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c)
+        g = ax.plot(lambda r: 1.5 * r ** 2 - r ** 3, x_range=[0, 1.7], color=WHITE, stroke_width=12)
+        d = Dot(ax.c2p(1, 0.5), radius=0.18, color="#F5B041")
+        eq = MathTex(r"r^* = -\frac{2\gamma}{\Delta G_v}", font_size=56, color=WHITE).move_to(c + DOWN * 2.3 + RIGHT * 0.2)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(ax, g, d, eq)
+
+
+class ThumbMet10B(_WorkshopThumb):
+    NUM, LETTER = 10, "B"
+    TITLE = [("AVRAMI", WHITE), ("& TTT", GOLD)]
+    SUB = "how fast, and what forms, step by step"
+    ACCENT = "#58D68D"
+
+    def visual(self):
+        c = np.array([4.3, 0.3, 0])
+        ax = Axes(x_range=[0, 10, 10], y_range=[0, 1, 1], x_length=4.6, y_length=3.2, tips=False,
+                  axis_config={"stroke_color": GREY_B, "include_ticks": False, "stroke_width": 5}).move_to(c)
+        g = ax.plot(lambda x: 1 - np.exp(-0.0108 * x ** 3), x_range=[0, 10], color="#58D68D", stroke_width=12)
+        eq = MathTex(r"y = 1 - e^{-k t^n}", font_size=56, color=WHITE).move_to(c + DOWN * 2.1)
+        eq.set_stroke(BLACK, 8, background=True)
+        return VGroup(ax, g, eq)
