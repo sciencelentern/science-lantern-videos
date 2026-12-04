@@ -165,7 +165,8 @@ class L09HeatTreatment(MetLecture):
                         fill_color=L_COL, fill_opacity=0.4, stroke_width=0).move_to(tank.get_center() + DOWN * 0.1)
         steam = VGroup(*[Arc(0.25, -PI / 2, PI, stroke_color=GREY_B, stroke_width=4).move_to(UP * 0.3 + RIGHT * x) for x in (-1.0, 0, 1.0)])
         lbl = VGroup(T("glowing hot", 30, "#E67E22", HEAVY), T("quench → very hard, but brittle", 30, WHITE, HEAVY),
-                     T("warm again → tough", 30, GOLD, HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.4).move_to(RIGHT * 4.4 + UP * 0.6)
+                     T("warm again → tough", 30, GOLD, HEAVY)).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
+        fitw(lbl, 4.9).move_to(RIGHT * 4.2 + UP * 0.6)
         tc = self.title_card()
         with self.say("intro") as t:
             self.play(FadeIn(knife), Create(tank), FadeIn(water), FadeIn(lbl[0]), run_time=0.9)
@@ -238,12 +239,12 @@ class L09HeatTreatment(MetLecture):
 
         # ---- 3. annealing family -----------------------------------------------------------------------------------------
         ax, axg = self.tt_axes(LEFT * 2.6 + DOWN * 0.1)
-        full = ax.plot(lambda x: 860 if x < 1.5 else 860 - 820 * (1 - np.exp(-(x - 1.5) / 3.2)), x_range=[0.3, 10], color="#E59866", stroke_width=6)
-        norm = ax.plot(lambda x: 880 if x < 1.5 else 880 - 840 * (1 - np.exp(-(x - 1.5) / 0.9)), x_range=[0.3, 10], color="#5DADE2", stroke_width=6)
-        fl = T("full anneal: furnace cool", 22, "#E59866", HEAVY).next_to(ax.c2p(5.6, 330), UR, buff=0.05)
-        nl = T("normalize: air cool", 22, "#5DADE2", HEAVY).next_to(ax.c2p(2.6, 200), RIGHT, buff=0.15)
-        m_c = ht_micro(RIGHT * 3.4 + UP * 0.9, 0.95, "coarse")
-        m_f = ht_micro(RIGHT * 3.4 + DOWN * 1.35, 0.95, "fine")
+        full = ax.plot(lambda x: 860 if x < 1.5 else 860 - 820 * (1 - np.exp(-(x - 1.5) / 3.2)), x_range=[0.3, 10], color="#E59866", stroke_width=6, use_smoothing=False)
+        norm = ax.plot(lambda x: 880 if x < 1.5 else 880 - 840 * (1 - np.exp(-(x - 1.5) / 0.9)), x_range=[0.3, 10], color="#5DADE2", stroke_width=6, use_smoothing=False)
+        fl = T("full anneal: furnace cool", 22, "#E59866", HEAVY).move_to(ax.c2p(6.3, 950))
+        nl = T("normalize: air cool", 22, "#5DADE2", HEAVY).next_to(fl, DOWN, buff=0.15).align_to(fl, LEFT)
+        m_c = ht_micro(RIGHT * 2.7 + UP * 0.9, 0.95, "coarse")
+        m_f = ht_micro(RIGHT * 2.7 + DOWN * 1.35, 0.95, "fine")
         m_cl = VGroup(T("coarse pearlite", 22, "#E59866", HEAVY), T("soft, ductile", 20, WHITE, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).next_to(m_c, RIGHT, buff=0.25)
         m_fl = VGroup(T("fine pearlite", 22, "#5DADE2", HEAVY), T("stronger, finer grains", 20, WHITE, BOLD)).arrange(DOWN, aligned_edge=LEFT, buff=0.08).next_to(m_f, RIGHT, buff=0.25)
         with self.say("anneal") as t:
@@ -261,7 +262,7 @@ class L09HeatTreatment(MetLecture):
 
         ax2, axg2 = self.tt_axes(LEFT * 2.6 + DOWN * 0.1)
         sph = ax2.plot(lambda x: 700 if x < 8.5 else 700 - 300 * (x - 8.5), x_range=[0.3, 9.8], color="#BB8FCE", stroke_width=6)
-        sphl = T("spheroidize: 15–25 h just below A1", 22, "#BB8FCE", HEAVY).next_to(ax2.c2p(4.5, 700), DOWN, buff=0.25)
+        sphl = T("spheroidize: 15–25 h just below A1", 22, "#BB8FCE", HEAVY).next_to(ax2.c2p(4.5, 700), DOWN, buff=0.4)
         m_s = ht_micro(RIGHT * 3.9 + UP * 0.6, 1.2, "spheroidite")
         m_sl = VGroup(T("spheroidite", 24, "#BB8FCE", HEAVY), T("softest, most machinable", 20, WHITE, BOLD)).arrange(DOWN, buff=0.08).next_to(m_s, DOWN, buff=0.2)
         pa = T("process anneal (below A1): relieve stress after cold work", 22, GREY_A, BOLD).move_to(DOWN * 2.45)
@@ -324,7 +325,7 @@ class L09HeatTreatment(MetLecture):
         tband = Rectangle(width=ax4.c2p(10, 0)[0] - ax4.c2p(0, 0)[0], height=ax4.c2p(0, 650)[1] - ax4.c2p(0, 250)[1], fill_color=GOLD, fill_opacity=0.12, stroke_width=0)
         tband.move_to((ax4.c2p(0, 250) + ax4.c2p(10, 650)) / 2)
         tbl = T("tempering 250–650 °C", 20, GOLD, HEAVY).next_to(ax4.c2p(6, 600), UP, buff=0.05)
-        ql2 = T("quench", 20, "#EC7063", HEAVY).next_to(ax4.c2p(1.3, 400), LEFT, buff=0.1)
+        ql2 = T("quench", 20, "#EC7063", HEAVY).next_to(ax4.c2p(1.45, 400), RIGHT, buff=0.1)
         tm = ht_micro(RIGHT * 3.6 + UP * 0.75, 1.15, "tempered")
         tml = T("tempered martensite: fine Fe3C in ferrite", 20, WHITE, HEAVY).next_to(tm, DOWN, buff=0.15)
         trade = VGroup(T("hardness ↓ a little", 24, "#EC7063", HEAVY), T("toughness ↑ a lot", 24, "#58D68D", HEAVY)).arrange(RIGHT, buff=0.5).move_to(RIGHT * 3.4 + DOWN * 1.75)
@@ -375,7 +376,7 @@ class L09HeatTreatment(MetLecture):
             self.at(t, 0.38)
             self.play(Create(c4340), FadeIn(l4340), run_time=1.2)
             self.at(t, 0.8)
-            self.play(FadeIn(hq.copy().move_to(UP * 2.3)), run_time=0.6)
+            self.play(FadeIn(hq.copy().move_to(RIGHT * 2.3 + UP * 1.6)), run_time=0.6)
 
         # ---- 7. surface hardening ------------------------------------------------------------------------------------------
         gear_c = LEFT * 3.4 + DOWN * 0.15
