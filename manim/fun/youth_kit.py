@@ -83,7 +83,7 @@ class YouthShort(LectureScene):
         t = self.T(text, size, txt_color)
         box = RoundedRectangle(width=t.width + 0.6, height=t.height + 0.45, corner_radius=0.25,
                                fill_color=color or self.ACCENT, fill_opacity=1, stroke_width=0)
-        return VGroup(box, t).move_to(pos)
+        return self.fit(VGroup(box, t), 8.4).move_to(pos)
 
     def until(self, tr, frac):
         """Wait until a fraction of the current voiceover has elapsed."""
