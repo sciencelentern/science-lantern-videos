@@ -65,16 +65,16 @@ class ShortFrElecCO2(FrShort):
         self.wipe()
 
         # bar chart that stays for fossil / mid / low
-        x0, wmax, top, gap = -3.9, 6.2, 4.6, 1.02
+        x0, wmax, top, gap = -3.9, 6.0, 5.6, 1.45
         rows = []
         for i, (nm, v, c) in enumerate(DATA):
             y = top - i * gap
-            lab = self.T(nm, 36, WHITE, BOLD).move_to([x0, y + 0.3, 0], aligned_edge=LEFT)
-            bar = Rectangle(width=max(0.06, wmax * v / 820), height=0.42, fill_color=c, fill_opacity=1, stroke_width=0)
-            bar.move_to([x0, y - 0.15, 0], aligned_edge=LEFT)
-            val = self.T(f"{v} g", 38, c).next_to(bar, RIGHT, buff=0.2)
+            lab = self.T(nm, 44, WHITE, BOLD).move_to([x0, y + 0.38, 0], aligned_edge=LEFT)
+            bar = Rectangle(width=max(0.06, wmax * v / 820), height=0.52, fill_color=c, fill_opacity=1, stroke_width=0)
+            bar.move_to([x0, y - 0.22, 0], aligned_edge=LEFT)
+            val = self.T(f"{v} g", 46, c).next_to(bar, RIGHT, buff=0.2)
             rows.append((lab, bar, val))
-        base = Line([x0, top + 0.8, 0], [x0, top - 7.6 * gap, 0], stroke_color=GREY_B, stroke_width=3)
+        base = Line([x0, top + 0.9, 0], [x0, top - 7.5 * gap, 0], stroke_color=GREY_B, stroke_width=3)
 
         def show(i, sound="pop_hard"):
             lab, bar, val = rows[i]
@@ -97,7 +97,7 @@ class ShortFrElecCO2(FrShort):
             self.until(tr, 0.5)
             show(7, "pop_long")
             self.until(tr, 0.72)
-            self.slam("≈ 70× MOINS", "#2ED573", DOWN * 4.6, 90, sound="whoosh_fast")
+            self.slam("≈ 70× MOINS", "#2ED573", DOWN * 6.0, 80, sound="whoosh_fast")
         self.wipe()
 
         with self.say("fr") as tr:
