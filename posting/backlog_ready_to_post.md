@@ -46,3 +46,10 @@ Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O.
 #shorts #baguette #pain #science #astuce
 
 ## Also waiting (EN): youth-16, youth-17 (EN + AR), race-01 GDP
+
+## fr-09_nucleaire-pourquoi-il-divise_FR_9x16.mp4
+**Titre :** Le nucléaire émet très peu de CO₂… alors pourquoi il divise ? ⚛️
+Sur le CO₂, nucléaire (12 g/kWh) et éolien (11 g) sont presque à égalité. Contre : les déchets à vie longue (le 1er stockage profond démarre à peine en Finlande), le risque d'accident (Tchernobyl, Fukushima), le coût (Flamanville : ≈ 3,3 Md€ prévus pour 2012 → raccordé en 2024, ≈ 19 Md€ selon la Cour des comptes). Pour : très peu de morts par kWh, production stable, présent dans la plupart des scénarios du GIEC. Et toi, pour ou contre ?
+Sources : GIEC AR5 (2014) Annexe III ; GIEC SR1.5 (2018) ; Posiva (Onkalo) ; Cour des comptes (2020), « La filière EPR » ; Markandya & Wilkinson, The Lancet 370, 979 (2007)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #nucleaire #energie #ecologie #debat

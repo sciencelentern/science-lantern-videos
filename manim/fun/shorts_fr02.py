@@ -122,3 +122,110 @@ class ShortFrElecCO2(FrShort):
             self.until(tr, 0.5)
             self.pop(self.follow(DOWN * 1.8), sound="pop_long")
         self.outro(hold=1.8)
+
+
+class ShortFrNucleaireDebat(FrShort):
+    """Balanced: arguments against and for, no verdict.
+    Facts: IPCC AR5 medians nuclear 12 / wind 11 g CO2eq/kWh; Onkalo (Finland) first deep geological repository;
+    Flamanville 3: planned 2012 at ~3.3 bn EUR, grid connection Dec 2024; Cour des comptes (2020): ~19.1 bn EUR incl. financing.
+    Deaths per TWh: Markandya & Wilkinson, Lancet 370 (2007); nuclear comparable to wind/solar, far below coal/gas."""
+    ACCENT = "#AF7AC5"
+    N = {
+        "hook": "Le nucléaire émet presque aussi peu de CO2 que l'éolien. Alors pourquoi tant d'écologistes sont contre ?",
+        "dechets": "Premier argument : les déchets. Certains restent dangereux pendant des dizaines de milliers d'années. "
+                   "Et le premier stockage profond au monde démarre à peine, en Finlande.",
+        "risque": "Deuxième : le risque d'accident. C'est rare, mais Tchernobyl et Fukushima ont rendu des zones entières inhabitables.",
+        "cout": "Troisième : le coût. L'EPR de Flamanville devait coûter environ trois milliards d'euros et démarrer en deux mille douze. "
+                "Il a été raccordé en deux mille vingt-quatre, et la Cour des comptes estime son coût à environ dix-neuf milliards, financement compris.",
+        "pour": "Mais ses défenseurs répondent : très peu de morts par kilowattheure, comme l'éolien et le solaire. "
+                "Une production stable, jour et nuit. Et le GIEC l'inclut dans la plupart de ses scénarios pour le climat.",
+        "bilan": "Bref : sur le CO2, presque tout le monde est d'accord. Le vrai débat, c'est les déchets, le risque, le coût… et le choix de société.",
+        "end": "Et toi, pour ou contre ? Dis-le en commentaire. Abonne-toi pour plus de science !",
+    }
+    CAPS = {"cout": "Flamanville 3 : prévu ≈ 3,3 Md€ pour 2012 → raccordé en 2024, ≈ 19 Md€ (Cour des comptes 2020)."}
+    SOURCES = [
+        "GIEC (IPCC), AR5 Groupe III (2014), Annexe III : nucléaire 12, éolien 11 g CO₂eq/kWh (médianes)",
+        "Posiva (Finlande) : Onkalo, premier stockage géologique profond de combustible usé",
+        "Cour des comptes (2020), « La filière EPR » ; EDF : raccordement de Flamanville 3 (déc. 2024)",
+        "Markandya & Wilkinson, « Electricity generation and health », The Lancet 370, 979 (2007)",
+        "GIEC, SR1.5 (2018) : la plupart des trajectoires 1,5 °C augmentent le nucléaire",
+        "Emoji : Microsoft Fluent Emoji (MIT)",
+    ]
+
+    def construct(self):
+        self.setup_lecture()
+        R, Gn = "#FF4757", "#2ED573"
+        with self.say("hook") as tr:
+            self.pop(self.chip("nucléaire 12 g", "#AF7AC5", BLACK, 48, UP * 4.6), sound="pop_bubble")
+            self.pop(self.chip("éolien 11 g", Gn, BLACK, 48, UP * 3.2), sound="pop_bubble")
+            self.pop(self.T("CO₂ / kWh", 44, GREY_B).move_to(UP * 2.0), sound=None)
+            self.until(tr, 0.5)
+            self.slam("POURQUOI IL DIVISE ?", SUN, DOWN * 0.6, 76, sound="whoosh_fast")
+            self.pop(self.emo("thinking_face", 2.0).move_to(DOWN * 3.2), sound="pop_long")
+        self.wipe()
+
+        def head(txt, col):
+            self.pop(self.chip(txt, col, BLACK if col != R else WHITE, 46, UP * 5.6), sound="whoosh_air")
+
+        with self.say("dechets") as tr:
+            head("CONTRE n°1 : les déchets", R)
+            self.pop(self.emo("warning", 2.2).move_to(UP * 2.8), sound="pop_hard")
+            self.until(tr, 0.3)
+            self.pop(self.fit(self.T("des dizaines de milliers d'années", 50, SUN)).move_to(UP * 0.4), sound="pop_bubble")
+            self.until(tr, 0.7)
+            self.pop(self.chip("1er stockage profond : Finlande (à peine)", SKY, BLACK, 38, DOWN * 1.8), sound="pop_bubble")
+        self.wipe()
+
+        with self.say("risque") as tr:
+            head("CONTRE n°2 : les accidents", R)
+            self.until(tr, 0.3)
+            ev = VGroup(self.chip("Tchernobyl 1986", HOT, WHITE, 50, ORIGIN), self.chip("Fukushima 2011", HOT, WHITE, 50, ORIGIN)).arrange(DOWN, buff=0.5).move_to(UP * 2.0)
+            for e in ev:
+                self.pop(e, sound="pop_hard")
+            self.until(tr, 0.65)
+            self.pop(self.fit(self.T("rares… mais des zones inhabitables", 48, SUN)).move_to(DOWN * 1.4), sound="pop_long")
+        self.wipe()
+
+        with self.say("cout") as tr:
+            head("CONTRE n°3 : le coût", R)
+            self.pop(self.T("EPR de Flamanville", 54, WHITE).move_to(UP * 4.0), sound="whoosh_air")
+            b1 = Rectangle(width=1.4, height=3.3 * 0.3, fill_color=SKY, fill_opacity=1, stroke_width=0)
+            b2 = Rectangle(width=1.4, height=19 * 0.3, fill_color=HOT, fill_opacity=1, stroke_width=0)
+            base_y = -4.6
+            b1.move_to([-1.6, base_y, 0], aligned_edge=DOWN)
+            b2.move_to([1.6, base_y, 0], aligned_edge=DOWN)
+            l1 = VGroup(self.T("prévu", 36, GREY_B), self.T("3,3 Md€ · 2012", 40, SKY)).arrange(DOWN, buff=0.1).next_to(b1, UP, buff=0.2)
+            l2 = VGroup(self.T("réel (Cour des comptes)", 32, GREY_B), self.T("≈ 19 Md€ · 2024", 40, HOT)).arrange(DOWN, buff=0.1).next_to(b2, UP, buff=0.2)
+            self.until(tr, 0.15)
+            self.play(GrowFromEdge(b1, DOWN), FadeIn(l1), run_time=0.6)
+            self.sfx("pop_bubble", -8)
+            self.until(tr, 0.6)
+            self.sfx("whoosh_fast", -8)
+            self.play(GrowFromEdge(b2, DOWN), run_time=1.0)
+            self.play(FadeIn(l2, scale=1.3), run_time=0.3)
+        self.wipe()
+
+        with self.say("pour") as tr:
+            head("POUR : ce que répondent les défenseurs", Gn)
+            items = [("très peu de morts / kWh", Gn), ("stable jour et nuit", SKY), ("dans les scénarios du GIEC", SUN)]
+            for i, (t, c) in enumerate(items):
+                self.until(tr, 0.08 + 0.3 * i)
+                self.pop(self.chip(t, c, BLACK, 46, UP * (3.0 - 2.0 * i)), sound="pop_hard")
+        self.wipe()
+
+        with self.say("bilan") as tr:
+            self.pop(self.chip("CO₂ : presque tout le monde d'accord", Gn, BLACK, 40, UP * 4.6), sound="pop_bubble")
+            self.until(tr, 0.4)
+            self.pop(self.T("le vrai débat :", 56, WHITE).move_to(UP * 2.6), sound="whoosh_air")
+            words = VGroup(*[self.chip(w, c, BLACK, 44, ORIGIN) for w, c in (("déchets", HOT), ("risque", SUN), ("coût", SKY), ("choix de société", "#AF7AC5"))]).arrange(DOWN, buff=0.35).move_to(DOWN * 0.8)
+            for k, w in enumerate(words):
+                self.until(tr, 0.5 + 0.11 * k)
+                self.pop(w, sound="pop_bubble")
+        self.wipe()
+
+        with self.say("end") as tr:
+            self.pop(self.emo("thinking_face", 2.2).move_to(UP * 3.2), sound="pop_hard")
+            self.pop(self.chip("Pour ou contre ? Commente !", SUN, BLACK, 42, UP * 0.6), sound=None)
+            self.until(tr, 0.45)
+            self.pop(self.follow(DOWN * 1.8), sound="pop_long")
+        self.outro(hold=2.0)
