@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrystalCalc — Crystallographic Lengths & Measurements</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--line:#2a3550;--tx:#e6ebf5;--mu:#93a0bd;--ac:#5cc8ff;--ac2:#ffb454;--ok:#6be3a0;--bad:#ff7b7b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:26px}h1 span{color:var(--ac)}
+header p{color:var(--mu);margin:6px 0 0}
+nav{max-width:1100px;margin:16px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:var(--card);color:var(--mu);border:1px solid var(--line);padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{color:var(--bg);background:var(--ac);border-color:var(--ac);font-weight:600}
+main{max-width:1100px;margin:16px auto 60px;padding:0 20px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:17px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+input,select{width:100%;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:#0e1422;color:var(--tx);font:inherit}
+input:disabled{opacity:.5}
+.res{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:14px}
+.res div{background:#0e1422;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.res small{display:block;color:var(--mu);font-size:11.5px}
+.res b{font-size:18px;color:var(--ac2);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:500;font-size:12.5px;position:sticky;top:0;background:var(--card)}
+.scroll{max-height:380px;overflow:auto}
+.note{color:var(--mu);font-size:13px;margin-top:8px}
+.err{color:var(--bad)}
+canvas{width:100%;height:200px;background:#0e1422;border:1px solid var(--line);border-radius:8px;display:block}
+.atoms{display:grid;gap:8px;grid-template-columns:70px 1fr 1fr 1fr}
+.atoms span{align-self:center;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:12px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Crystal<span>Calc</span></h1>
+  <p>Unit-cell geometry, d-spacings, Bragg angles, interatomic distances, bond angles and powder patterns — all in your browser.</p>
+</header>
+<nav id="tabs">
+  <button data-t="cell" class="on">Unit cell & d-spacing</button>
+  <button data-t="powder">Powder pattern</button>
+  <button data-t="bond">Bond length & angle</button>
+  <button data-t="struct">Common structures</button>
+</nav>
+<main>
+
+<!-- Shared cell -->
+<div class="card">
+  <h2>Unit cell</h2>
+  <div class="grid">
+    <div><label>Crystal system</label>
+      <select id="sys">
+        <option value="cubic">Cubic</option><option value="tetragonal">Tetragonal</option>
+        <option value="orthorhombic">Orthorhombic</option><option value="hexagonal">Hexagonal</option>
+        <option value="trigonal">Trigonal (rhombohedral axes)</option>
+        <option value="monoclinic">Monoclinic</option><option value="triclinic">Triclinic</option>
+      </select></div>
+    <div><label>a (Å)</label><input id="a" type="number" step="any" value="4.05"></div>
+    <div><label>b (Å)</label><input id="b" type="number" step="any" value="4.05"></div>
+    <div><label>c (Å)</label><input id="c" type="number" step="any" value="4.05"></div>
+    <div><label>α (°)</label><input id="al" type="number" step="any" value="90"></div>
+    <div><label>β (°)</label><input id="be" type="number" step="any" value="90"></div>
+    <div><label>γ (°)</label><input id="ga" type="number" step="any" value="90"></div>
+  </div>
+  <div class="res" id="cellres"></div>
+</div>
+
+<section id="cell" class="on">
+  <div class="card">
+    <h2>d-spacing & Bragg angle for (hkl)</h2>
+    <div class="grid">
+      <div><label>h</label><input id="h" type="number" step="1" value="1"></div>
+      <div><label>k</label><input id="k" type="number" step="1" value="1"></div>
+      <div><label>l</label><input id="l" type="number" step="1" value="1"></div>
+      <div><label>Radiation</label><select id="wlsel"></select></div>
+      <div><label>Wavelength λ (Å)</label><input id="wl" type="number" step="any" value="1.5406"></div>
+      <div><label>Order n</label><input id="n" type="number" step="1" min="1" value="1"></div>
+    </div>
+    <div class="res" id="dres"></div>
+    <p class="note">Bragg's law: nλ = 2 d sin θ. d is computed from the reciprocal metric tensor, so it is valid for all seven crystal systems.</p>
+  </div>
+  <div class="card">
+    <h2>Density from the cell</h2>
+    <div class="grid">
+      <div><label>Z (formula units / cell)</label><input id="Z" type="number" step="any" value="4"></div>
+      <div><label>Molar mass M (g/mol)</label><input id="M" type="number" step="any" value="26.98"></div>
+    </div>
+    <div class="res" id="rhores"></div>
+    <p class="note">ρ = Z·M / (N<sub>A</sub>·V). Defaults are aluminium (FCC, Z = 4).</p>
+  </div>
+</section>
+
+<section id="powder">
+  <div class="card">
+    <h2>Predicted powder diffraction peaks</h2>
+    <div class="grid">
+      <div><label>Lattice centring</label>
+        <select id="cent">
+          <option value="P">P – primitive</option><option value="I">I – body-centred</option>
+          <option value="F">F – face-centred</option><option value="A">A – centred</option>
+          <option value="B">B – centred</option><option value="C">C – centred</option>
+          <option value="R">R – rhombohedral (hex. axes)</option>
+        </select></div>
+      <div><label>Wavelength λ (Å)</label><input id="wl2" type="number" step="any" value="1.5406"></div>
+      <div><label>Max 2θ (°)</label><input id="tmax" type="number" step="any" value="120"></div>
+    </div>
+    <canvas id="pat" width="1000" height="200"></canvas>
+    <div class="scroll" style="margin-top:12px"><table id="ptab"></table></div>
+    <p class="note">Uses the unit cell above. Intensities are not computed — heights are proportional to multiplicity only. Systematic absences follow the lattice centring. Uses hexagonal axes for R only if you pick the hexagonal system.</p>
+  </div>
+</section>
+
+<section id="bond">
+  <div class="card">
+    <h2>Distance & angle from fractional coordinates</h2>
+    <p class="note" style="margin-top:0">Enter fractional coordinates (x, y, z) of up to three atoms. Distance A–B and B–C and the angle A–B–C are computed in the cell above (triclinic-safe).</p>
+    <div class="atoms">
+      <span>Atom A</span><input id="ax" type="number" step="any" value="0"><input id="ay" type="number" step="any" value="0"><input id="az" type="number" step="any" value="0">
+      <span>Atom B</span><input id="bx" type="number" step="any" value="0.5"><input id="by" type="number" step="any" value="0.5"><input id="bz" type="number" step="any" value="0">
+      <span>Atom C</span><input id="cx" type="number" step="any" value="0.5"><input id="cy" type="number" step="any" value="0"><input id="cz" type="number" step="any" value="0.5">
+    </div>
+    <label style="margin-top:12px"><input type="checkbox" id="mic" checked style="width:auto"> Use shortest periodic image (minimum image)</label>
+    <div class="res" id="bres"></div>
+  </div>
+</section>
+
+<section id="struct">
+  <div class="card">
+    <h2>Cubic structures — lattice parameter ↔ atomic radius</h2>
+    <div class="grid">
+      <div><label>Structure</label>
+        <select id="st">
+          <option value="sc">Simple cubic</option><option value="bcc">BCC</option>
+          <option value="fcc" selected>FCC</option><option value="dia">Diamond cubic</option>
+        </select></div>
+      <div><label>Lattice parameter a (Å)</label><input id="sa" type="number" step="any" value="4.05"></div>
+      <div><label>— or atomic radius r (Å)</label><input id="sr" type="number" step="any" placeholder="enter to solve a"></div>
+    </div>
+    <div class="res" id="sres"></div>
+  </div>
+  <div class="card">
+    <h2>Reference</h2>
+    <div class="scroll"><table>
+      <tr><th>Structure</th><th>Atoms/cell</th><th>CN</th><th>Contact</th><th>a vs r</th><th>APF</th></tr>
+      <tr><td>Simple cubic</td><td>1</td><td>6</td><td>edge</td><td>a = 2r</td><td>0.524</td></tr>
+      <tr><td>BCC</td><td>2</td><td>8</td><td>body diagonal</td><td>a = 4r/√3</td><td>0.680</td></tr>
+      <tr><td>FCC</td><td>4</td><td>12</td><td>face diagonal</td><td>a = 2√2 r</td><td>0.740</td></tr>
+      <tr><td>HCP (ideal)</td><td>6 (hex cell)</td><td>12</td><td>basal</td><td>c/a = 1.633</td><td>0.740</td></tr>
+      <tr><td>Diamond cubic</td><td>8</td><td>4</td><td>¼ body diagonal</td><td>a = 8r/√3</td><td>0.340</td></tr>
+    </table></div>
+  </div>
+</section>
+</main>
+<footer>CrystalCalc · standalone page, no external dependencies</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const NA=6.02214076e23;
+const WL={"Cu Kα1":1.5406,"Cu Kα (avg)":1.5418,"Mo Kα1":0.70930,"Co Kα1":1.78897,"Fe Kα1":1.93604,"Cr Kα1":2.28970,"Ag Kα1":0.55941,"Neutron 1.54 Å":1.54,"Custom":null};
+$('wlsel').innerHTML=Object.keys(WL).map(k=>`<option>${k}</option>`).join('');
+$('wlsel').onchange=()=>{const v=WL[$('wlsel').value];if(v){$('wl').value=v;$('wl2').value=v;}update()};
+$('wl').oninput=()=>{$('wl2').value=$('wl').value;$('wlsel').value='Custom'};
+$('wl2').oninput=()=>{$('wl').value=$('wl2').value;$('wlsel').value='Custom'};
+
+const f=(x,p=4)=>Number.isFinite(x)?(+x.toPrecision(p+2)).toFixed(p):'—';
+const out=(el,items)=>$(el).innerHTML=items.map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('');
+
+function sync(){
+  const s=$('sys').value,a=$('a'),b=$('b'),c=$('c'),al=$('al'),be=$('be'),ga=$('ga');
+  [a,b,c,al,be,ga].forEach(e=>e.disabled=false);
+  const lock=(e,v)=>{e.value=v;e.disabled=true};
+  if(s==='cubic'){b.value=c.value=a.value;lock(b,a.value);lock(c,a.value);lock(al,90);lock(be,90);lock(ga,90)}
+  else if(s==='tetragonal'){lock(b,a.value);lock(al,90);lock(be,90);lock(ga,90)}
+  else if(s==='orthorhombic'){lock(al,90);lock(be,90);lock(ga,90)}
+  else if(s==='hexagonal'){lock(b,a.value);lock(al,90);lock(be,90);lock(ga,120)}
+  else if(s==='trigonal'){lock(b,a.value);lock(c,a.value);lock(be,al.value);lock(ga,al.value)}
+  else if(s==='monoclinic'){lock(al,90);lock(ga,90)}
+}
+function cell(){
+  const v=id=>parseFloat($(id).value);
+  return {a:v('a'),b:v('b'),c:v('c'),al:rad(v('al')),be:rad(v('be')),ga:rad(v('ga'))};
+}
+function metric(C){
+  const {a,b,c,al,be,ga}=C;
+  return [[a*a,a*b*Math.cos(ga),a*c*Math.cos(be)],
+          [a*b*Math.cos(ga),b*b,b*c*Math.cos(al)],
+          [a*c*Math.cos(be),b*c*Math.cos(al),c*c]];
+}
+const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+function inv(m){
+  const D=det(m),r=[[],[],[]];
+  r[0][0]=(m[1][1]*m[2][2]-m[1][2]*m[2][1])/D; r[0][1]=(m[0][2]*m[2][1]-m[0][1]*m[2][2])/D; r[0][2]=(m[0][1]*m[1][2]-m[0][2]*m[1][1])/D;
+  r[1][0]=(m[1][2]*m[2][0]-m[1][0]*m[2][2])/D; r[1][1]=(m[0][0]*m[2][2]-m[0][2]*m[2][0])/D; r[1][2]=(m[0][2]*m[1][0]-m[0][0]*m[1][2])/D;
+  r[2][0]=(m[1][0]*m[2][1]-m[1][1]*m[2][0])/D; r[2][1]=(m[0][1]*m[2][0]-m[0][0]*m[2][1])/D; r[2][2]=(m[0][0]*m[1][1]-m[0][1]*m[1][0])/D;
+  return r;
+}
+const quad=(m,x)=>{let s=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=x[i]*m[i][j]*x[j];return s};
+function valid(C){return [C.a,C.b,C.c].every(x=>x>0)&&det(metric(C))>1e-9}
+const dsp=(Gi,h,k,l)=>1/Math.sqrt(quad(Gi,[h,k,l]));
+
+function update(){
+  sync();
+  const C=cell();
+  if(!valid(C)){
+    ['cellres','dres','rhores','bres','sres'].forEach(i=>{if($(i))$(i).innerHTML='<div class="err">Invalid cell (check lengths > 0 and angles).</div>'});
+    return;
+  }
+  const G=metric(C),Gi=inv(G),V=Math.sqrt(det(G));
+  out('cellres',[['Volume V',f(V,3)+' Å³'],['a* , b* , c*',[Math.sqrt(Gi[0][0]),Math.sqrt(Gi[1][1]),Math.sqrt(Gi[2][2])].map(x=>f(x,4)).join(' , ')+' Å⁻¹'],
+    ['b/a , c/a',f(C.b/C.a,4)+' , '+f(C.c/C.a,4)]]);
+  // d-spacing
+  const h=+$('h').value,k=+$('k').value,l=+$('l').value,n=Math.max(1,+$('n').value||1),wl=+$('wl').value;
+  if(!h&&!k&&!l){out('dres',[['Error','hkl cannot be (0 0 0)']])}
+  else{
+    const d=dsp(Gi,h,k,l),s=n*wl/(2*d);
+    const items=[['d(hkl)',f(d,5)+' Å'],['1/d (Q/2π)',f(1/d,5)+' Å⁻¹'],['Q = 2π/d',f(2*Math.PI/d,4)+' Å⁻¹']];
+    if(s<=1){const th=deg(Math.asin(s));items.push(['Bragg θ',f(th,4)+'°'],['Diffraction angle 2θ',f(2*th,4)+'°'])}
+    else items.push(['Bragg angle','not reachable (nλ > 2d)']);
+    out('dres',items);
+  }
+  // density
+  const Z=+$('Z').value,M=+$('M').value;
+  const rho=Z*M/(NA*V*1e-24);
+  out('rhores',[['Density ρ',f(rho,4)+' g/cm³'],['Atoms/volume',f(Z/V,5)+' Å⁻³']]);
+  powder(C,Gi);bond(C,G);struct();
+}
+
+function allowed(c,h,k,l){
+  const e=x=>x%2===0;
+  switch(c){
+    case 'P':return true;
+    case 'I':return e(h+k+l);
+    case 'F':return e(h+k)&&e(k+l)&&e(h+l);
+    case 'A':return e(k+l);case 'B':return e(h+l);case 'C':return e(h+k);
+    case 'R':return ((-h+k+l)%3+3)%3===0;
+  }
+}
+function powder(C,Gi){
+  const wl=+$('wl2').value,tmax=+$('tmax').value,cent=$('cent').value;
+  const dmin=wl/(2*Math.sin(rad(Math.min(tmax,179.9)/2)));
+  const N=Math.min(14,Math.ceil(Math.max(C.a,C.b,C.c)/dmin)+1);
+  const groups=new Map();
+  for(let h=-N;h<=N;h++)for(let k=-N;k<=N;k++)for(let l=-N;l<=N;l++){
+    if(!h&&!k&&!l)continue;
+    if(!(h>0||(h===0&&k>0)||(h===0&&k===0&&l>0)))continue;
+    if(!allowed(cent,h,k,l))continue;
+    const d=dsp(Gi,h,k,l);if(d<dmin)continue;
+    const key=d.toFixed(4);
+    const g=groups.get(key)||{d,m:0,hkl:[h,k,l]};
+    g.m+=2;
+    // prefer representative with positive indices
+    if(h>=0&&k>=0&&l>=0&&(g.hkl.some(x=>x<0)))g.hkl=[h,k,l];
+    groups.set(key,g);
+  }
+  const rows=[...groups.values()].sort((x,y)=>y.d-x.d).slice(0,200);
+  const pk=rows.map(r=>({...r,tt:2*deg(Math.asin(wl/(2*r.d)))}));
+  $('ptab').innerHTML='<tr><th>{hkl}</th><th>d (Å)</th><th>2θ (°)</th><th>mult.</th></tr>'+
+    pk.map(p=>`<tr><td>${p.hkl.join(' ')}</td><td>${f(p.d,4)}</td><td>${f(p.tt,3)}</td><td>${p.m}</td></tr>`).join('');
+  // plot
+  const cv=$('pat'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
+  x.clearRect(0,0,W,H);x.font='12px system-ui';x.fillStyle='#93a0bd';x.strokeStyle='#2a3550';
+  const L=40,R=W-10,T=10,B=H-24;
+  x.beginPath();x.moveTo(L,B);x.lineTo(R,B);x.stroke();
+  for(let t=0;t<=tmax;t+=Math.max(10,Math.round(tmax/10/10)*10)){const px=L+(R-L)*t/tmax;x.fillText(t,px-8,H-8);x.beginPath();x.moveTo(px,B);x.lineTo(px,B+4);x.stroke()}
+  const mm=Math.max(1,...pk.map(p=>p.m));x.strokeStyle='#5cc8ff';x.lineWidth=2;
+  pk.forEach(p=>{const px=L+(R-L)*p.tt/tmax,hh=(B-T)*(0.25+0.75*p.m/mm);x.beginPath();x.moveTo(px,B);x.lineTo(px,B-hh);x.stroke()});
+  x.lineWidth=1;x.fillStyle='#93a0bd';x.fillText('2θ (°)',R-40,B-6);
+}
+
+function bond(C,G){
+  const p=id=>[+$(id+'x').value,+$(id+'y').value,+$(id+'z').value];
+  const A=p('a'),Bp=p('b'),Cp=p('c');
+  const sub=(u,v)=>u.map((x,i)=>x-v[i]);
+  const mic=$('mic').checked;
+  const wrap=d=>mic?d.map(x=>Math.abs(x)>0.5+1e-9?x-Math.round(x):x):d;
+  const dAB=wrap(sub(Bp,A)),dBC=wrap(sub(Cp,Bp)),dBA=dAB.map(x=>-x);
+  const len=d=>Math.sqrt(quad(G,d));
+  const dot=(u,v)=>{let s=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=u[i]*G[i][j]*v[j];return s};
+  const l1=len(dAB),l2=len(dBC);
+  const items=[['Distance A–B',f(l1,4)+' Å'],['Distance B–C',f(l2,4)+' Å'],['Distance A–C',f(len(wrap(sub(Cp,A))),4)+' Å']];
+  if(l1>1e-9&&l2>1e-9){const cs=Math.max(-1,Math.min(1,dot(dBA,dBC)/(l1*l2)));items.push(['Angle A–B–C',f(deg(Math.acos(cs)),3)+'°'])}
+  else items.push(['Angle A–B–C','undefined (coincident atoms)']);
+  out('bres',items);
+}
+
+function struct(){
+  const st=$('st').value;
+  const k={sc:{n:1,cn:6,apf:Math.PI/6,rf:a=>a/2,af:r=>2*r},
+           bcc:{n:2,cn:8,apf:Math.PI*Math.sqrt(3)/8,rf:a=>a*Math.sqrt(3)/4,af:r=>4*r/Math.sqrt(3)},
+           fcc:{n:4,cn:12,apf:Math.PI/(3*Math.sqrt(2)),rf:a=>a*Math.sqrt(2)/4,af:r=>2*Math.sqrt(2)*r},
+           dia:{n:8,cn:4,apf:Math.PI*Math.sqrt(3)/16,rf:a=>a*Math.sqrt(3)/8,af:r=>8*r/Math.sqrt(3)}}[st];
+  const r0=parseFloat($('sr').value);
+  let a=parseFloat($('sa').value);
+  if(Number.isFinite(r0)&&r0>0){a=k.af(r0);}
+  if(!(a>0)){$('sres').innerHTML='';return}
+  const r=k.rf(a);
+  out('sres',[['Lattice parameter a',f(a,4)+' Å'],['Atomic radius r',f(r,4)+' Å'],['Nearest-neighbour distance',f(2*r,4)+' Å'],
+    ['Atoms per cell',k.n],['Coordination number',k.cn],['Packing fraction',f(k.apf,4)],['Cell volume',f(a**3,3)+' Å³']]);
+}
+
+document.querySelectorAll('input,select').forEach(e=>{if(!e.onchange&&!e.oninput)e.addEventListener('input',update)});
+$('wlsel').addEventListener('change',update);$('wl').addEventListener('input',update);$('wl2').addEventListener('input',update);
+$('sys').addEventListener('change',()=>{$('b').value=$('c').value=$('a').value;update()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+});
+update();
+</script>
+</body>
+</html>
