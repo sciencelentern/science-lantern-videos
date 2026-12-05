@@ -211,7 +211,7 @@ class ShortFrEmmental(FrShort):
         self.wipe()
 
         with self.say("hay") as tr:
-            self.pop(self.T("2015 : Agroscope (Suisse)", 52, SKY).move_to(UP * 5.0), sound="whoosh_air")
+            self.pop(self.fit(self.T("2015 : Agroscope (Suisse)", 52, SKY)).move_to(UP * 5.0), sound="whoosh_air")
             self.pop(self.emo("magnifying_glass_tilted_left", 1.8).move_to(UP * 2.8), sound="pop_bubble")
             self.until(tr, 0.35)
             self.pop(self.chip("particules de foin", SUN, BLACK, 48, UP * 0.6), sound="pop_hard")
