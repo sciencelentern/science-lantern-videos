@@ -28,7 +28,7 @@ class FrShort(YouthShort):
         self.set_speech_service(EdgeTTSService(voice="fr-FR-DeniseNeural", rate="+6%"))
 
     def follow(self, pos=DOWN * 3.9):
-        return self.chip("Abonne-toi pour plus de science !", SUN, BLACK, 38, pos)
+        return self.chip("Abonne-toi pour plus de science !", SUN, BLACK, 33, pos)
 
 
 def can(color, label, h=2.6):
@@ -94,8 +94,8 @@ class ShortFrCocaFlotte(FrShort):
         with self.say("sucre") as tr:
             a = can("#D32F2F", "NORMAL", 3.4).move_to(LEFT * 2.2 + UP * 2.6)
             self.pop(a, sound="whoosh_air")
-            g = self.T("≈ 35 g de sucre", 70, SUN).move_to(RIGHT * 1.3 + UP * 4.9)
-            self.fit(g)
+            g = self.T("≈ 35 g de sucre", 64, SUN)
+            self.fit(g, 7.6).move_to(UP * 5.4)
             self.until(tr, 0.3)
             self.play(FadeIn(g, scale=1.4), run_time=0.3)
             self.sfx("pop_hard", -8)
@@ -119,7 +119,7 @@ class ShortFrCocaFlotte(FrShort):
             piv = Triangle(fill_color=GREY_B, fill_opacity=1, stroke_width=0).scale(0.4).next_to(beam, DOWN, buff=0)
             l = can("#D32F2F", "NORMAL", 1.8).next_to(beam.get_left(), UP, buff=0).shift(RIGHT * 0.7)
             r = Square(1.3, fill_color=WATER, fill_opacity=0.8, stroke_color=WHITE, stroke_width=3).next_to(beam.get_right(), UP, buff=0).shift(LEFT * 0.8)
-            rl = self.T("même volume d'eau", 30, SKY, BOLD).next_to(r, DOWN, buff=0.5)
+            rl = self.T("même volume d'eau", 30, SKY, BOLD).next_to(r, DOWN, buff=1.1)
             self.play(FadeIn(beam), FadeIn(piv), FadeIn(l), FadeIn(r), FadeIn(rl), run_time=0.4)
             grp = VGroup(beam, l, r)
             self.play(Rotate(grp, angle=0.12, about_point=beam.get_center()), rl.animate.shift(UP * 0.35), run_time=0.8)
@@ -147,7 +147,7 @@ class ShortFrCocaFlotte(FrShort):
             t = self.T("poussée d'Archimède", 64, SKY).move_to(UP * 4.4)
             self.fit(t)
             self.pop(t, sound="whoosh_fast")
-            bowl = self.emo("steaming_bowl", 2.2).move_to(UP * 1.6)
+            bowl = self.emo("droplet", 2.0).move_to(UP * 1.6)
             self.until(tr, 0.3)
             self.pop(bowl, sound="pop_bubble")
             self.pop(self.chip("Ça marche chez toi ?", SUN, BLACK, 44, DOWN * 0.8), sound=None)
@@ -213,8 +213,8 @@ class ShortFrSodaTiede(FrShort):
             base = DOWN * 2.6
             cold = Rectangle(width=2.0, height=4.0, fill_color=SKY, fill_opacity=0.9, stroke_width=0).move_to(base + LEFT * 1.8, aligned_edge=DOWN)
             warm = Rectangle(width=2.0, height=4.0 * 1.45 / 2.8, fill_color=HOT, fill_opacity=0.9, stroke_width=0).move_to(base + RIGHT * 1.8, aligned_edge=DOWN)
-            l1 = VGroup(self.emo("snowflake", 1.0), self.T("5 °C", 46, SKY)).arrange(RIGHT, buff=0.15).next_to(base + LEFT * 1.8, DOWN, buff=0.3)
-            l2 = VGroup(self.emo("thermometer", 1.0), self.T("25 °C", 46, HOT)).arrange(RIGHT, buff=0.15).next_to(base + RIGHT * 1.8, DOWN, buff=0.3)
+            l1 = Group(self.emo("snowflake", 1.0), self.T("5 °C", 46, SKY)).arrange(RIGHT, buff=0.15).next_to(base + LEFT * 1.8, DOWN, buff=0.3)
+            l2 = Group(self.emo("thermometer", 1.0), self.T("25 °C", 46, HOT)).arrange(RIGHT, buff=0.15).next_to(base + RIGHT * 1.8, DOWN, buff=0.3)
             v1 = self.T("2,8 g/L", 40, WHITE).next_to(cold, UP, buff=0.2)
             v2 = self.T("1,45 g/L", 40, WHITE).next_to(warm, UP, buff=0.2)
             self.until(tr, 0.35)
@@ -360,9 +360,9 @@ class ShortFrRaisinsDansent(FrShort):
         self.wipe(keep=keep)
 
         with self.say("end") as tr:
-            m = self.emo("candy", 1.8).move_to(UP * 2.4 + LEFT * 1.3)
-            pl = self.T("=", 90, WHITE).move_to(UP * 2.4)
-            rr = self.raisin(1.3).move_to(UP * 2.4 + RIGHT * 1.3)
+            m = self.emo("candy", 1.8).move_to(UP * 4.9 + LEFT * 1.6)
+            pl = self.T("=", 90, WHITE).move_to(UP * 4.9)
+            rr = self.raisin(1.3).move_to(UP * 4.9 + RIGHT * 1.6)
             self.pop(m, pl, rr, sound="pop_bubble")
             self.pop(self.chip("des bulles + un point de départ", SKY, BLACK, 38, UP * 0.3), sound=None)
             self.until(tr, 0.6)
