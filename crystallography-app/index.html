@@ -3,609 +3,554 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CrystalCalc — Crystallographic Lengths & Measurements</title>
+<title>CrystalCalc — a, d, n, ρ, hkl and XRD peak indexing</title>
 <style>
-:root{--bg:#0f1420;--card:#171e2e;--line:#2a3550;--tx:#e6ebf5;--mu:#93a0bd;--ac:#5cc8ff;--ac2:#ffb454;--ok:#6be3a0;--bad:#ff7b7b}
+:root{--bg:#0f1420;--card:#171e2e;--line:#2a3550;--tx:#e6ebf5;--mu:#93a0bd;--ac:#5cc8ff;--ac2:#ffb454;--ok:#6be3a0;--bad:#ff7b7b;--pk:#ff7bd5}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
-header{padding:28px 20px 8px;max-width:1100px;margin:auto}
-h1{margin:0;font-size:26px}h1 span{color:var(--ac)}
-header p{color:var(--mu);margin:6px 0 0}
-nav{max-width:1100px;margin:16px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+header{padding:24px 20px 4px;max-width:1150px;margin:auto}
+h1{margin:0;font-size:25px}h1 span{color:var(--ac)}
+header p{color:var(--mu);margin:4px 0 0}
+nav{max-width:1150px;margin:14px auto 0;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
 nav button{background:var(--card);color:var(--mu);border:1px solid var(--line);padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}
 nav button.on{color:var(--bg);background:var(--ac);border-color:var(--ac);font-weight:600}
-main{max-width:1100px;margin:16px auto 60px;padding:0 20px}
+main{max-width:1150px;margin:14px auto 60px;padding:0 20px}
 section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-.card h2{margin:0 0 12px;font-size:17px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:16px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
 label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
-input,select{width:100%;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:#0e1422;color:var(--tx);font:inherit}
+input,select,textarea{width:100%;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:#0e1422;color:var(--tx);font:inherit}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+input[type=checkbox]{width:auto}
 input:disabled{opacity:.5}
-.res{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:14px}
-.res div{background:#0e1422;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.res{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:12px}
+.res div{background:#0e1422;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
 .res small{display:block;color:var(--mu);font-size:11.5px}
-.res b{font-size:18px;color:var(--ac2);font-variant-numeric:tabular-nums}
+.res b{font-size:17px;color:var(--ac2);font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:500;font-size:12.5px;position:sticky;top:0;background:var(--card)}
-.scroll{max-height:380px;overflow:auto}
+th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:500;font-size:12.5px}
+tr.sel td{background:#1d2942}tr.clk{cursor:pointer}tr.clk:hover td{background:#1a243a}
+.scroll{max-height:420px;overflow:auto}
 .note{color:var(--mu);font-size:13px;margin-top:8px}
-.err{color:var(--bad)}
-canvas{width:100%;height:200px;background:#0e1422;border:1px solid var(--line);border-radius:8px;display:block}
-.atoms{display:grid;gap:8px;grid-template-columns:70px 1fr 1fr 1fr}
-.atoms span{align-self:center;color:var(--mu)}
-.two{display:grid;gap:16px;grid-template-columns:1fr 1fr}@media(max-width:820px){.two{grid-template-columns:1fr}}
-canvas.big{height:440px;touch-action:none}
+.err{color:var(--bad)}.ok{color:var(--ok)}.mu{color:var(--mu)}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}@media(max-width:850px){.two{grid-template-columns:1fr}}
+canvas{width:100%;display:block;background:#0e1422;border:1px solid var(--line);border-radius:8px}
+canvas.big{height:430px;touch-action:none}canvas.mid{height:300px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--mu)}
 .legend i,i.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.step{border-left:3px solid var(--ac);padding:2px 0 2px 12px;margin-bottom:12px}
-.step h3{margin:0 0 4px;font-size:14px;color:var(--ac)}
+.step{border-left:3px solid var(--ac);padding:2px 0 2px 12px;margin-bottom:11px}
+.step h3{margin:0 0 3px;font-size:14px;color:var(--ac)}
 .eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7}
-.mu{color:var(--mu)}
-.btn{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
-footer{text-align:center;color:var(--mu);font-size:12px;padding-bottom:30px}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:#26324d;color:var(--tx);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--ac)}
+.gold{color:var(--ac2)}
 </style>
 </head>
 <body>
 <header>
   <h1>Crystal<span>Calc</span></h1>
-  <p>3D unit cells and 2D projections, atoms per cell, packing factor, density, linear &amp; planar density, d-spacings, Bragg angles, bond lengths and powder patterns — all in your browser.</p>
+  <p>Lattice parameter a · atoms per cell · density · d-spacing · reading hkl from a plane · indexing XRD peaks.</p>
 </header>
 <nav id="tabs">
-  <button data-t="explore" class="on">3D cell & 2D view</button>
-  <button data-t="calc">Calculations</button>
-  <button data-t="cell">d-spacing & cell</button>
-  <button data-t="powder">Powder pattern</button>
-  <button data-t="bond">Bond length & angle</button>
+  <button data-t="t1" class="on">① Cell: a, n, ρ</button>
+  <button data-t="t2">② Planes: hkl ↔ d</button>
+  <button data-t="t3">③ XRD peaks → hkl</button>
 </nav>
 <main>
 
-<!-- Shared cell -->
-<div class="card" id="matcard">
-  <h2>Material</h2>
-  <div class="grid">
-    <div><label>Element / preset</label><select id="mel"></select></div>
-    <div><label>Crystal structure</label>
-      <select id="mst"><option value="sc">Simple cubic (SC)</option><option value="bcc">Body-centred cubic (BCC)</option><option value="fcc" selected>Face-centred cubic (FCC)</option><option value="hcp">Hexagonal close-packed (HCP)</option><option value="dia">Diamond cubic</option></select></div>
-    <div><label>Known quantity</label><select id="mmode"><option value="a">Lattice parameter a</option><option value="R">Atomic radius R</option></select></div>
-    <div><label id="mvallab">a (Å)</label><input id="mval" type="number" step="any" value="3.615"></div>
-    <div id="mcawrap" style="display:none"><label>c/a ratio</label><input id="mca" type="number" step="any" value="1.633"></div>
-    <div><label>Atomic mass A (g/mol)</label><input id="mA" type="number" step="any" value="63.55"></div>
-    <div><label>Measured ρ (g/cm³, optional)</label><input id="mrho" type="number" step="any" value="8.96"></div>
-  </div>
-</div>
-<div class="card" id="cellcard" style="display:none">
-  <h2>Unit cell</h2>
-  <div class="grid">
-    <div><label>Crystal system</label>
-      <select id="sys">
-        <option value="cubic">Cubic</option><option value="tetragonal">Tetragonal</option>
-        <option value="orthorhombic">Orthorhombic</option><option value="hexagonal">Hexagonal</option>
-        <option value="trigonal">Trigonal (rhombohedral axes)</option>
-        <option value="monoclinic">Monoclinic</option><option value="triclinic">Triclinic</option>
-      </select></div>
-    <div><label>a (Å)</label><input id="a" type="number" step="any" value="4.05"></div>
-    <div><label>b (Å)</label><input id="b" type="number" step="any" value="4.05"></div>
-    <div><label>c (Å)</label><input id="c" type="number" step="any" value="4.05"></div>
-    <div><label>α (°)</label><input id="al" type="number" step="any" value="90"></div>
-    <div><label>β (°)</label><input id="be" type="number" step="any" value="90"></div>
-    <div><label>γ (°)</label><input id="ga" type="number" step="any" value="90"></div>
-  </div>
-  <div class="res" id="cellres"></div>
-</div>
-
-<section id="cell">
+<!-- ================= TAB 1 ================= -->
+<section id="t1" class="on">
   <div class="card">
-    <h2>d-spacing & Bragg angle for (hkl)</h2>
+    <h2>Material</h2>
     <div class="grid">
-      <div><label>h</label><input id="h" type="number" step="1" value="1"></div>
-      <div><label>k</label><input id="k" type="number" step="1" value="1"></div>
-      <div><label>l</label><input id="l" type="number" step="1" value="1"></div>
-      <div><label>Radiation</label><select id="wlsel"></select></div>
-      <div><label>Wavelength λ (Å)</label><input id="wl" type="number" step="any" value="1.5406"></div>
-      <div><label>Order n</label><input id="n" type="number" step="1" min="1" value="1"></div>
+      <div><label>Element / preset</label><select id="mel"></select></div>
+      <div><label>Crystal structure</label>
+        <select id="mst"><option value="sc">Simple cubic (SC)</option><option value="bcc">Body-centred cubic (BCC)</option><option value="fcc" selected>Face-centred cubic (FCC)</option><option value="hcp">Hexagonal close-packed (HCP)</option><option value="dia">Diamond cubic</option></select></div>
+      <div><label>Known quantity</label><select id="mmode"><option value="a">Lattice parameter a</option><option value="R">Atomic radius R</option></select></div>
+      <div><label id="mvallab">a (Å)</label><input id="mval" type="number" step="any" value="3.615"></div>
+      <div id="mcawrap" style="display:none"><label>c/a ratio</label><input id="mca" type="number" step="any" value="1.633"></div>
+      <div><label>Atomic mass A (g/mol)</label><input id="mA" type="number" step="any" value="63.55"></div>
+      <div><label>Measured ρ (g/cm³, optional)</label><input id="mrho" type="number" step="any" value="8.96"></div>
     </div>
-    <div class="res" id="dres"></div>
-    <p class="note">Bragg's law: nλ = 2 d sin θ. d is computed from the reciprocal metric tensor, so it is valid for all seven crystal systems.</p>
   </div>
   <div class="card">
-    <h2>Density from the cell</h2>
+    <h2>Interactive 3D cell and the 2D geometry behind the formula</h2>
     <div class="grid">
-      <div><label>Z (formula units / cell)</label><input id="Z" type="number" step="any" value="4"></div>
-      <div><label>Molar mass M (g/mol)</label><input id="M" type="number" step="any" value="26.98"></div>
+      <div><label>Spheres</label><select id="rep"><option value="ball">Reduced spheres + bonds</option><option value="space">Hard spheres (touching)</option><option value="pts">Lattice points only</option></select></div>
+      <div style="align-self:end"><label><input type="checkbox" id="geo" checked> Show how a relates to R</label>
+        <label><input type="checkbox" id="cnt1"> Count atoms (share in cell)</label></div>
+      <div style="align-self:end"><label><input type="checkbox" id="edg" checked> Cell edges</label>
+        <label><input type="checkbox" id="aut"> Auto-rotate</label></div>
     </div>
-    <div class="res" id="rhores"></div>
-    <p class="note">ρ = Z·M / (N<sub>A</sub>·V). Defaults are aluminium (FCC, Z = 4).</p>
-  </div>
-</section>
-
-<section id="powder">
-  <div class="card">
-    <h2>Predicted powder diffraction peaks</h2>
-    <div class="grid">
-      <div><label>Lattice centring</label>
-        <select id="cent">
-          <option value="P">P – primitive</option><option value="I">I – body-centred</option>
-          <option value="F">F – face-centred</option><option value="A">A – centred</option>
-          <option value="B">B – centred</option><option value="C">C – centred</option>
-          <option value="R">R – rhombohedral (hex. axes)</option>
-        </select></div>
-      <div><label>Wavelength λ (Å)</label><input id="wl2" type="number" step="any" value="1.5406"></div>
-      <div><label>Max 2θ (°)</label><input id="tmax" type="number" step="any" value="120"></div>
-    </div>
-    <canvas id="pat" width="1000" height="200"></canvas>
-    <div class="scroll" style="margin-top:12px"><table id="ptab"></table></div>
-    <p class="note">Uses the unit cell above. Intensities are not computed — heights are proportional to multiplicity only. Systematic absences follow the lattice centring. Uses hexagonal axes for R only if you pick the hexagonal system.</p>
-  </div>
-</section>
-
-<section id="bond">
-  <div class="card">
-    <h2>Distance & angle from fractional coordinates</h2>
-    <p class="note" style="margin-top:0">Enter fractional coordinates (x, y, z) of up to three atoms. Distance A–B and B–C and the angle A–B–C are computed in the cell above (triclinic-safe).</p>
-    <div class="atoms">
-      <span>Atom A</span><input id="ax" type="number" step="any" value="0"><input id="ay" type="number" step="any" value="0"><input id="az" type="number" step="any" value="0">
-      <span>Atom B</span><input id="bx" type="number" step="any" value="0.5"><input id="by" type="number" step="any" value="0.5"><input id="bz" type="number" step="any" value="0">
-      <span>Atom C</span><input id="cx" type="number" step="any" value="0.5"><input id="cy" type="number" step="any" value="0"><input id="cz" type="number" step="any" value="0.5">
-    </div>
-    <label style="margin-top:12px"><input type="checkbox" id="mic" checked style="width:auto"> Use shortest periodic image (minimum image)</label>
-    <div class="res" id="bres"></div>
-  </div>
-</section>
-
-<section id="explore" class="on">
-  <div class="card">
-    <h2>3D unit cell & 2D projection</h2>
-    <div class="grid">
-      <div><label>Representation</label>
-        <select id="rep"><option value="space">Hard spheres (touching)</option><option value="ball">Reduced spheres + bonds</option><option value="pts">Lattice points only</option></select></div>
-      <div><label>Colour by</label>
-        <select id="col"><option value="share">Share of atom inside cell</option><option value="layer">Height layer</option><option value="uni">Uniform</option></select></div>
-      <div><label>Show</label>
-        <select id="til"><option value="1">One unit cell</option><option value="2">Supercell (2 cells per direction)</option></select></div>
-      <div><label>Highlight plane (cubic)</label>
-        <select id="pln"><option value="">none</option><option value="100">(100)</option><option value="110">(110)</option><option value="111">(111)</option></select></div>
-      <div><label>2D projection along</label><select id="vw"></select></div>
-      <div style="align-self:end"><label style="display:inline-block;margin-right:12px"><input type="checkbox" id="edg" checked style="width:auto"> Cell edges</label>
-        <label style="display:inline-block"><input type="checkbox" id="aut" checked style="width:auto"> Auto-rotate</label></div>
-    </div>
-    <div class="two" style="margin-top:14px">
-      <div><canvas id="c3d" class="big"></canvas><div class="legend" id="leg3"></div><div class="note">Drag to rotate · scroll to zoom. Spheres are drawn whole; only the fraction inside the cell is counted.</div></div>
-      <div><canvas id="c2d" class="big"></canvas><div class="legend" id="leg2"></div><div class="note">Orthographic projection. Circle colour = depth layer (distance from the back of the cell, in units of a).</div></div>
+    <div class="two" style="margin-top:12px">
+      <div><canvas id="c3a" class="big"></canvas><div class="legend" id="leg1"></div><div class="note">Drag to rotate · scroll to zoom. Gold lines = the geometry that gives a in terms of R.</div></div>
+      <div><canvas id="c2a" class="big"></canvas><div class="note" id="cap2"></div></div>
     </div>
   </div>
-  <div class="card"><h2>Atoms in one unit cell</h2><div id="cnt"></div></div>
-</section>
-
-<section id="calc">
+  <div class="card"><h2>Calculation, step by step</h2><div id="steps"></div><div class="res" id="cres"></div></div>
   <div class="card">
-    <h2>Step-by-step calculation</h2>
-    <div id="steps"></div>
-    <div class="res" id="cres"></div>
-    <p><button class="btn" id="useCell">Use this cell in the d-spacing / powder tools →</button></p>
-  </div>
-  <div class="card"><h2>Linear & planar density</h2><div id="dens"></div></div>
-  <div class="card"><h2>Interstitial sites</h2><div id="inter"></div></div>
-  <div class="card">
-    <h2>Reverse problems — unknown metal / which structure?</h2>
+    <h2>Reverse problem — which structure? which metal?</h2>
     <div class="grid">
       <div><label>Measured density ρ (g/cm³)</label><input id="rv_rho" type="number" step="any" value="7.87"></div>
       <div><label>Lattice parameter a (Å)</label><input id="rv_a" type="number" step="any" value="2.866"></div>
-      <div><label>Atomic mass A (g/mol) – optional</label><input id="rv_A" type="number" step="any" value="55.85"></div>
+      <div><label>Atomic mass A (g/mol) — optional</label><input id="rv_A" type="number" step="any" value="55.85"></div>
     </div>
     <div class="res" id="rvres"></div>
-    <p class="note">n = ρ·V·N<sub>A</sub> / A must come out close to a whole number: 1 → SC, 2 → BCC, 4 → FCC, 8 → diamond cubic, 6 → HCP. The volume V uses the structure chosen in the Material card.</p>
+    <p class="note">n = ρ·V·N<sub>A</sub>/A should be a whole number: 1 → SC, 2 → BCC, 4 → FCC, 6 → HCP, 8 → diamond cubic.</p>
   </div>
-  <div class="card"><h2>Formula sheet</h2>
-    <div class="scroll"><table>
-      <tr><th>Structure</th><th>n</th><th>CN</th><th>a in terms of R</th><th>Atoms touch along</th><th>APF</th></tr>
-      <tr><td>Simple cubic</td><td>1</td><td>6</td><td>a = 2R</td><td>cube edge</td><td>0.524</td></tr>
-      <tr><td>BCC</td><td>2</td><td>8</td><td>a = 4R/√3</td><td>body diagonal</td><td>0.680</td></tr>
-      <tr><td>FCC</td><td>4</td><td>12</td><td>a = 2√2 R</td><td>face diagonal</td><td>0.740</td></tr>
-      <tr><td>HCP (ideal)</td><td>6</td><td>12</td><td>a = 2R, c/a = 1.633</td><td>basal plane</td><td>0.740</td></tr>
-      <tr><td>Diamond cubic</td><td>8</td><td>4</td><td>a = 8R/√3</td><td>¼ of body diagonal</td><td>0.340</td></tr>
-    </table></div>
-    <p class="note">ρ = n·A / (V<sub>c</sub>·N<sub>A</sub>) &nbsp;·&nbsp; APF = n·(4/3)πR³ / V<sub>c</sub> &nbsp;·&nbsp; V<sub>c</sub> = a³ (cubic), (3√3/2)·a²·c (hexagonal)</p>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section id="t2">
+  <div class="card">
+    <h2>Cell, plane and radiation</h2>
+    <div class="grid">
+      <div><label>Crystal system</label><select id="sys2"><option value="cubic">Cubic</option><option value="tetragonal">Tetragonal</option><option value="orthorhombic">Orthorhombic</option><option value="hexagonal">Hexagonal</option></select></div>
+      <div><label>a (Å)</label><input id="a2" type="number" step="any" value="4.05"></div>
+      <div><label>b (Å)</label><input id="b2" type="number" step="any" value="4.05"></div>
+      <div><label>c (Å)</label><input id="c2" type="number" step="any" value="4.05"></div>
+      <div><label>Lattice centring</label><select id="cen2"><option value="P">P – primitive</option><option value="I">I – body-centred</option><option value="F">F – face-centred</option></select></div>
+      <div><label>Wavelength λ (Å)</label><input id="wl2" type="number" step="any" value="1.5406"></div>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div><label>h</label><input id="h2" type="number" step="1" value="1"></div>
+      <div><label>k</label><input id="k2" type="number" step="1" value="1"></div>
+      <div><label>l</label><input id="l2" type="number" step="1" value="1"></div>
+      <div><label>Order n</label><input id="n2" type="number" step="1" min="1" value="1"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Plane family (hkl) in the cell</h2>
+    <div class="two">
+      <div><canvas id="c3b" class="big"></canvas>
+        <div class="legend"><span><i style="background:#ffd666"></i>plane nearest the origin (intercepts 1/h, 1/k, 1/l)</span><span><i style="background:#5cc8ff"></i>parallel planes of the family</span><span><i style="background:#ff7bd5"></i>d = distance between planes</span></div>
+        <div class="note">Drag to rotate · scroll to zoom.</div></div>
+      <div><canvas id="c2b" class="big"></canvas><div class="note" id="cap2b"></div></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="card"><h2>d-spacing and Bragg angle</h2><div id="r2"></div><div class="res" id="r2t"></div></div>
+    <div class="card">
+      <h2>Get hkl from a drawing (intercept method)</h2>
+      <p class="note" style="margin-top:0">Read where the plane cuts the three axes (in units of a, b, c; “inf” if it is parallel to an axis) and type them in.</p>
+      <div class="grid">
+        <div><label>x-intercept</label><input id="ix" list="icp" value="1"></div>
+        <div><label>y-intercept</label><input id="iy" list="icp" value="1"></div>
+        <div><label>z-intercept</label><input id="iz" list="icp" value="1"></div>
+      </div>
+      <datalist id="icp"><option>1</option><option>1/2</option><option>1/3</option><option>2/3</option><option>-1</option><option>-1/2</option><option>inf</option></datalist>
+      <div class="row"><button class="btn" id="getHKL">Get (hkl) and draw it</button></div>
+      <div id="steps2" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section id="t3">
+  <div class="card">
+    <h2>Enter the diffraction peaks</h2>
+    <div class="two">
+      <div>
+        <label>Peak positions 2θ (°) — one per line, optional intensity after a comma</label>
+        <textarea id="pk" spellcheck="false">43.30
+50.43
+74.13
+89.93
+95.14</textarea>
+        <div class="row">
+          <button class="btn sec" data-ex="cu">Example: Cu (FCC)</button>
+          <button class="btn sec" data-ex="fe">Example: α-Fe (BCC)</button>
+          <button class="btn sec" data-ex="si">Example: Si (diamond)</button>
+          <button class="btn sec" data-ex="po">Example: SC</button>
+        </div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div><label>Wavelength λ (Å)</label><input id="wl3" type="number" step="any" value="1.5406"></div>
+        <div><label>Radiation</label><select id="wls3"></select></div>
+        <div><label>Lattice type</label><select id="ty3"><option value="auto">Auto-detect</option><option value="sc">Simple cubic</option><option value="bcc">BCC</option><option value="fcc">FCC</option><option value="dia">Diamond cubic</option></select></div>
+        <div><label>a (Å) if already known</label><input id="ak3" type="number" step="any" placeholder="leave empty"></div>
+      </div>
+    </div>
+    <p class="note">Indexing assumes a <b>cubic</b> crystal: d = a/√(h²+k²+l²). With ≥ 3 peaks the lattice type can be recognised from the ratios of sin²θ.</p>
+  </div>
+  <div class="card"><h2>Result</h2><div id="verdict"></div>
+    <canvas id="c3p" class="mid" style="margin-top:10px"></canvas>
+    <div class="note">Click a peak or a table row to see exactly how its hkl was found.</div>
+    <div class="scroll" style="margin-top:10px"><table id="ptab"></table></div></div>
+  <div class="two">
+    <div class="card"><h2>How hkl is found for one peak</h2><div id="one"></div><div class="row"><button class="btn" id="show3d">Show this plane in 3D →</button></div></div>
+    <div class="card"><h2>Other lattice types that also fit</h2><div id="alts"></div>
+      <details><summary>The method in 5 steps</summary>
+      <ol class="note"><li>Bragg: d = λ / (2 sin θ) for every peak.</li><li>For a cubic cell: sin²θ = (λ²/4a²)·(h²+k²+l²), so sin²θ ∝ N = h²+k²+l².</li><li>Divide every sin²θ by the first one: the ratios are N<sub>i</sub>/N<sub>1</sub>.</li><li>Compare with the allowed sequences: SC 1,2,3,4,5,6,8… · BCC 2,4,6,8,10,12… · FCC 3,4,8,11,12,16… · diamond 3,8,11,16,19…</li><li>Pick the N values that fit, read hkl from N (N = 3 → 111, 4 → 200, 8 → 220, 11 → 311…), then a = d·√N.</li></ol></details>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Predict the peaks of a known structure</h2>
+    <div class="grid">
+      <div><label>Lattice type</label><select id="pt"><option value="fcc">FCC</option><option value="bcc">BCC</option><option value="sc">SC</option><option value="dia">Diamond cubic</option></select></div>
+      <div><label>a (Å)</label><input id="pa" type="number" step="any" value="3.615"></div>
+      <div><label>Max 2θ (°)</label><input id="pm" type="number" step="any" value="120"></div>
+    </div>
+    <div class="scroll" style="margin-top:10px"><table id="ptab2"></table></div>
+    <div class="row"><button class="btn sec" id="sendPk">Send these peaks to the analysis ↑</button></div>
   </div>
 </section>
 </main>
-<footer>CrystalCalc · standalone page, no external dependencies</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
-const NA=6.02214076e23;
-const WL={"Cu Kα1":1.5406,"Cu Kα (avg)":1.5418,"Mo Kα1":0.70930,"Co Kα1":1.78897,"Fe Kα1":1.93604,"Cr Kα1":2.28970,"Ag Kα1":0.55941,"Neutron 1.54 Å":1.54,"Custom":null};
-$('wlsel').innerHTML=Object.keys(WL).map(k=>`<option>${k}</option>`).join('');
-$('wlsel').onchange=()=>{const v=WL[$('wlsel').value];if(v){$('wl').value=v;$('wl2').value=v;}update()};
-$('wl').oninput=()=>{$('wl2').value=$('wl').value;$('wlsel').value='Custom'};
-$('wl2').oninput=()=>{$('wl').value=$('wl2').value;$('wlsel').value='Custom'};
-
-const f=(x,p=4)=>Number.isFinite(x)?(+x.toPrecision(p+2)).toFixed(p):'—';
+const NA=6.02214076e23,S3=Math.sqrt(3),rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const pr=(x,p=4)=>String(+x.toPrecision(p));
+function sci(x,p=4){if(!isFinite(x))return'—';if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>-3&&e<6)return String(+x.toPrecision(p));
+  const m=+(x/Math.pow(10,e)).toPrecision(p);return m+'×10'+String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);}
+const fr=w=>w>=1-1e-9?'1':'1/'+Math.round(1/w);
+const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(a,b,t)=>{const p=hx(a),q=hx(b);return'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*t)).join(',')+')'};
 const out=(el,items)=>$(el).innerHTML=items.map(([l,v])=>`<div><small>${l}</small><b>${v}</b></div>`).join('');
+const step=(t,b)=>`<div class="step"><h3>${t}</h3><div class="eq">${b}</div></div>`;
+function fit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return d}
+const WL={"Cu Kα1":1.5406,"Cu Kα (avg)":1.5418,"Mo Kα1":0.7093,"Co Kα1":1.78897,"Fe Kα1":1.93604,"Cr Kα1":2.2897,"Ag Kα1":0.55941};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
 
-function sync(){
-  const s=$('sys').value,a=$('a'),b=$('b'),c=$('c'),al=$('al'),be=$('be'),ga=$('ga');
-  [a,b,c,al,be,ga].forEach(e=>e.disabled=false);
-  const lock=(e,v)=>{e.value=v;e.disabled=true};
-  if(s==='cubic'){b.value=c.value=a.value;lock(b,a.value);lock(c,a.value);lock(al,90);lock(be,90);lock(ga,90)}
-  else if(s==='tetragonal'){lock(b,a.value);lock(al,90);lock(be,90);lock(ga,90)}
-  else if(s==='orthorhombic'){lock(al,90);lock(be,90);lock(ga,90)}
-  else if(s==='hexagonal'){lock(b,a.value);lock(al,90);lock(be,90);lock(ga,120)}
-  else if(s==='trigonal'){lock(b,a.value);lock(c,a.value);lock(be,al.value);lock(ga,al.value)}
-  else if(s==='monoclinic'){lock(al,90);lock(ga,90)}
+/* ============ generic interactive 3D viewer ============ */
+const VIEWERS=[];
+function Viewer(cv,scene){
+  const V={yaw:.7,pitch:.45,zoom:1,drag:false,dirty:true,auto:false};let px,py;
+  cv.addEventListener('pointerdown',e=>{V.drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!V.drag)return;V.yaw+=(e.clientX-px)*.01;V.pitch=Math.max(-1.5,Math.min(1.5,V.pitch+(e.clientY-py)*.01));px=e.clientX;py=e.clientY;V.dirty=true});
+  cv.addEventListener('pointerup',()=>V.drag=false);cv.addEventListener('pointercancel',()=>V.drag=false);
+  cv.addEventListener('wheel',e=>{e.preventDefault();V.zoom=Math.max(.4,Math.min(4,V.zoom*(e.deltaY<0?1.1:.9)));V.dirty=true},{passive:false});
+  V.draw=()=>{
+    const d=fit(cv),x=cv.getContext('2d'),W=cv.width,H=cv.height;if(!W)return;x.clearRect(0,0,W,H);
+    const S=scene();if(!S)return;
+    const cy=Math.cos(V.yaw),sy=Math.sin(V.yaw),cx=Math.cos(V.pitch),sx=Math.sin(V.pitch),sc=.4*Math.min(W,H)/S.rb*V.zoom,D=S.rb*7;
+    const pj=p=>{const q=[p[0]-S.c[0],p[1]-S.c[1],p[2]-S.c[2]],x1=q[0]*cy-q[1]*sy,y1=q[0]*sy+q[1]*cy,z2=q[2]*cx-y1*sx,y2=q[2]*sx+y1*cx,f=D/(D+y2);return{X:W/2+x1*sc*f,Y:H/2-z2*sc*f,d:y2,f}};
+    const it=[];
+    (S.polys||[]).forEach(p=>{const q=p.pts.map(pj);it.push({d:q.reduce((s,a)=>s+a.d,0)/q.length,t:'p',q,p})});
+    (S.lines||[]).forEach(l=>{const a=pj(l.a),b=pj(l.b);it.push({d:(a.d+b.d)/2,t:'l',a,b,l})});
+    (S.spheres||[]).forEach(s=>{const p=pj(s.p);it.push({d:p.d,t:'s',p,r:s.r*sc*p.f,s})});
+    it.sort((u,v)=>v.d-u.d);
+    it.forEach(i=>{
+      if(i.t==='p'){x.fillStyle=i.p.fill;x.strokeStyle=i.p.stroke;x.lineWidth=(i.p.w||1.5)*d;x.beginPath();i.q.forEach((p,k)=>k?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y));x.closePath();x.fill();x.stroke()}
+      else if(i.t==='l'){x.strokeStyle=i.l.c;x.lineWidth=(i.l.w||1.3)*d;x.lineCap='round';x.setLineDash(i.l.dash?[6*d,5*d]:[]);x.beginPath();x.moveTo(i.a.X,i.a.Y);x.lineTo(i.b.X,i.b.Y);x.stroke();x.setLineDash([])}
+      else{const g=x.createRadialGradient(i.p.X-i.r*.35,i.p.Y-i.r*.35,i.r*.08,i.p.X,i.p.Y,i.r),c=i.s.c;g.addColorStop(0,mix(c,'#ffffff',.6));g.addColorStop(.55,c);g.addColorStop(1,mix(c,'#000000',.5));
+        x.globalAlpha=i.s.alpha||1;x.fillStyle=g;x.beginPath();x.arc(i.p.X,i.p.Y,Math.max(i.r,1),0,6.2832);x.fill();x.globalAlpha=1}
+    });
+    x.font=`${12*d}px system-ui`;x.textAlign='center';x.textBaseline='middle';
+    (S.labels||[]).forEach(l=>{const p=pj(l.p),w=x.measureText(l.t).width+8*d;x.fillStyle='rgba(15,20,32,.82)';x.fillRect(p.X-w/2,p.Y-9*d,w,18*d);x.fillStyle=l.c||'#ffd666';x.fillText(l.t,p.X,p.Y)});
+  };
+  VIEWERS.push({V,cv});return V;
 }
-function cell(){
-  const v=id=>parseFloat($(id).value);
-  return {a:v('a'),b:v('b'),c:v('c'),al:rad(v('al')),be:rad(v('be')),ga:rad(v('ga'))};
-}
-function metric(C){
-  const {a,b,c,al,be,ga}=C;
-  return [[a*a,a*b*Math.cos(ga),a*c*Math.cos(be)],
-          [a*b*Math.cos(ga),b*b,b*c*Math.cos(al)],
-          [a*c*Math.cos(be),b*c*Math.cos(al),c*c]];
-}
-const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
-function inv(m){
-  const D=det(m),r=[[],[],[]];
-  r[0][0]=(m[1][1]*m[2][2]-m[1][2]*m[2][1])/D; r[0][1]=(m[0][2]*m[2][1]-m[0][1]*m[2][2])/D; r[0][2]=(m[0][1]*m[1][2]-m[0][2]*m[1][1])/D;
-  r[1][0]=(m[1][2]*m[2][0]-m[1][0]*m[2][2])/D; r[1][1]=(m[0][0]*m[2][2]-m[0][2]*m[2][0])/D; r[1][2]=(m[0][2]*m[1][0]-m[0][0]*m[1][2])/D;
-  r[2][0]=(m[1][0]*m[2][1]-m[1][1]*m[2][0])/D; r[2][1]=(m[0][1]*m[2][0]-m[0][0]*m[2][1])/D; r[2][2]=(m[0][0]*m[1][1]-m[0][1]*m[1][0])/D;
-  return r;
-}
-const quad=(m,x)=>{let s=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=x[i]*m[i][j]*x[j];return s};
-function valid(C){return [C.a,C.b,C.c].every(x=>x>0)&&det(metric(C))>1e-9}
-const dsp=(Gi,h,k,l)=>1/Math.sqrt(quad(Gi,[h,k,l]));
+(function loop(t){requestAnimationFrame(loop);VIEWERS.forEach(o=>{if(!o.cv.offsetParent)return;if(o.V.auto&&!o.V.drag){o.V.yaw+=.006;o.V.dirty=true}if(o.V.dirty){o.V.dirty=false;o.V.draw()}})})(0);
 
-function update(){
-  sync();
-  const C=cell();
-  if(!valid(C)){
-    ['cellres','dres','rhores','bres'].forEach(i=>{if($(i))$(i).innerHTML='<div class="err">Invalid cell (check lengths > 0 and angles).</div>'});
-    return;
-  }
-  const G=metric(C),Gi=inv(G),V=Math.sqrt(det(G));
-  out('cellres',[['Volume V',f(V,3)+' Å³'],['a* , b* , c*',[Math.sqrt(Gi[0][0]),Math.sqrt(Gi[1][1]),Math.sqrt(Gi[2][2])].map(x=>f(x,4)).join(' , ')+' Å⁻¹'],
-    ['b/a , c/a',f(C.b/C.a,4)+' , '+f(C.c/C.a,4)]]);
-  // d-spacing
-  const h=+$('h').value,k=+$('k').value,l=+$('l').value,n=Math.max(1,+$('n').value||1),wl=+$('wl').value;
-  if(!h&&!k&&!l){out('dres',[['Error','hkl cannot be (0 0 0)']])}
-  else{
-    const d=dsp(Gi,h,k,l),s=n*wl/(2*d);
-    const items=[['d(hkl)',f(d,5)+' Å'],['1/d (Q/2π)',f(1/d,5)+' Å⁻¹'],['Q = 2π/d',f(2*Math.PI/d,4)+' Å⁻¹']];
-    if(s<=1){const th=deg(Math.asin(s));items.push(['Bragg θ',f(th,4)+'°'],['Diffraction angle 2θ',f(2*th,4)+'°'])}
-    else items.push(['Bragg angle','not reachable (nλ > 2d)']);
-    out('dres',items);
-  }
-  // density
-  const Z=+$('Z').value,M=+$('M').value;
-  const rho=Z*M/(NA*V*1e-24);
-  out('rhores',[['Density ρ',f(rho,4)+' g/cm³'],['Atoms/volume',f(Z/V,5)+' Å⁻³']]);
-  powder(C,Gi);bond(C,G);
-}
-
-function allowed(c,h,k,l){
-  const e=x=>x%2===0;
-  switch(c){
-    case 'P':return true;
-    case 'I':return e(h+k+l);
-    case 'F':return e(h+k)&&e(k+l)&&e(h+l);
-    case 'A':return e(k+l);case 'B':return e(h+l);case 'C':return e(h+k);
-    case 'R':return ((-h+k+l)%3+3)%3===0;
-  }
-}
-function powder(C,Gi){
-  const wl=+$('wl2').value,tmax=+$('tmax').value,cent=$('cent').value;
-  const dmin=wl/(2*Math.sin(rad(Math.min(tmax,179.9)/2)));
-  const N=Math.min(14,Math.ceil(Math.max(C.a,C.b,C.c)/dmin)+1);
-  const groups=new Map();
-  for(let h=-N;h<=N;h++)for(let k=-N;k<=N;k++)for(let l=-N;l<=N;l++){
-    if(!h&&!k&&!l)continue;
-    if(!(h>0||(h===0&&k>0)||(h===0&&k===0&&l>0)))continue;
-    if(!allowed(cent,h,k,l))continue;
-    const d=dsp(Gi,h,k,l);if(d<dmin)continue;
-    const key=d.toFixed(4);
-    const g=groups.get(key)||{d,m:0,hkl:[h,k,l]};
-    g.m+=2;
-    // prefer representative with positive indices
-    if(h>=0&&k>=0&&l>=0&&(g.hkl.some(x=>x<0)))g.hkl=[h,k,l];
-    groups.set(key,g);
-  }
-  const rows=[...groups.values()].sort((x,y)=>y.d-x.d).slice(0,200);
-  const pk=rows.map(r=>({...r,tt:2*deg(Math.asin(wl/(2*r.d)))}));
-  $('ptab').innerHTML='<tr><th>{hkl}</th><th>d (Å)</th><th>2θ (°)</th><th>mult.</th></tr>'+
-    pk.map(p=>`<tr><td>${p.hkl.join(' ')}</td><td>${f(p.d,4)}</td><td>${f(p.tt,3)}</td><td>${p.m}</td></tr>`).join('');
-  // plot
-  const cv=$('pat'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
-  x.clearRect(0,0,W,H);x.font='12px system-ui';x.fillStyle='#93a0bd';x.strokeStyle='#2a3550';
-  const L=40,R=W-10,T=10,B=H-24;
-  x.beginPath();x.moveTo(L,B);x.lineTo(R,B);x.stroke();
-  for(let t=0;t<=tmax;t+=Math.max(10,Math.round(tmax/10/10)*10)){const px=L+(R-L)*t/tmax;x.fillText(t,px-8,H-8);x.beginPath();x.moveTo(px,B);x.lineTo(px,B+4);x.stroke()}
-  const mm=Math.max(1,...pk.map(p=>p.m));x.strokeStyle='#5cc8ff';x.lineWidth=2;
-  pk.forEach(p=>{const px=L+(R-L)*p.tt/tmax,hh=(B-T)*(0.25+0.75*p.m/mm);x.beginPath();x.moveTo(px,B);x.lineTo(px,B-hh);x.stroke()});
-  x.lineWidth=1;x.fillStyle='#93a0bd';x.fillText('2θ (°)',R-40,B-6);
-}
-
-function bond(C,G){
-  const p=id=>[+$(id+'x').value,+$(id+'y').value,+$(id+'z').value];
-  const A=p('a'),Bp=p('b'),Cp=p('c');
-  const sub=(u,v)=>u.map((x,i)=>x-v[i]);
-  const mic=$('mic').checked;
-  const wrap=d=>mic?d.map(x=>Math.abs(x)>0.5+1e-9?x-Math.round(x):x):d;
-  const dAB=wrap(sub(Bp,A)),dBC=wrap(sub(Cp,Bp)),dBA=dAB.map(x=>-x);
-  const len=d=>Math.sqrt(quad(G,d));
-  const dot=(u,v)=>{let s=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=u[i]*G[i][j]*v[j];return s};
-  const l1=len(dAB),l2=len(dBC);
-  const items=[['Distance A–B',f(l1,4)+' Å'],['Distance B–C',f(l2,4)+' Å'],['Distance A–C',f(len(wrap(sub(Cp,A))),4)+' Å']];
-  if(l1>1e-9&&l2>1e-9){const cs=Math.max(-1,Math.min(1,dot(dBA,dBC)/(l1*l2)));items.push(['Angle A–B–C',f(deg(Math.acos(cs)),3)+'°'])}
-  else items.push(['Angle A–B–C','undefined (coincident atoms)']);
-  out('bres',items);
-}
-
-
-document.querySelectorAll('input,select').forEach(e=>{if(!e.onchange&&!e.oninput)e.addEventListener('input',update)});
-$('wlsel').addEventListener('change',update);$('wl').addEventListener('input',update);$('wl2').addEventListener('input',update);
-$('sys').addEventListener('change',()=>{$('b').value=$('c').value=$('a').value;update()});
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
-  const t=b.dataset.t;
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
-  $('cellcard').style.display=['cell','powder','bond'].includes(t)?'':'none';
-  $('matcard').style.display=['explore','calc'].includes(t)?'':'none';
-  if(typeof onTab==='function')onTab(t);
-});
-update();
-</script>
-<script>
-/* ===== Materials, structures, 3D/2D viewer and calculations ===== */
+/* ============ TAB 1 ============ */
 const EL={
- 'Cu':{s:'fcc',a:3.615,A:63.55,rho:8.96},'Al':{s:'fcc',a:4.050,A:26.98,rho:2.70},'Ni':{s:'fcc',a:3.524,A:58.69,rho:8.90},
- 'Au':{s:'fcc',a:4.078,A:196.97,rho:19.32},'Ag':{s:'fcc',a:4.086,A:107.87,rho:10.49},'Pb':{s:'fcc',a:4.950,A:207.2,rho:11.34},
- 'Fe (α)':{s:'bcc',a:2.866,A:55.85,rho:7.87},'Cr':{s:'bcc',a:2.885,A:52.00,rho:7.19},'W':{s:'bcc',a:3.165,A:183.84,rho:19.25},
- 'Mo':{s:'bcc',a:3.147,A:95.95,rho:10.22},'Na':{s:'bcc',a:4.291,A:22.99,rho:0.97},
+ 'Cu':{s:'fcc',a:3.615,A:63.55,rho:8.96},'Al':{s:'fcc',a:4.050,A:26.98,rho:2.70},'Ni':{s:'fcc',a:3.524,A:58.69,rho:8.90},'Au':{s:'fcc',a:4.078,A:196.97,rho:19.32},'Ag':{s:'fcc',a:4.086,A:107.87,rho:10.49},'Pb':{s:'fcc',a:4.950,A:207.2,rho:11.34},
+ 'Fe (α)':{s:'bcc',a:2.866,A:55.85,rho:7.87},'Cr':{s:'bcc',a:2.885,A:52.00,rho:7.19},'W':{s:'bcc',a:3.165,A:183.84,rho:19.25},'Mo':{s:'bcc',a:3.147,A:95.95,rho:10.22},'Na':{s:'bcc',a:4.291,A:22.99,rho:0.97},
  'Mg':{s:'hcp',a:3.209,ca:1.624,A:24.31,rho:1.74},'Ti (α)':{s:'hcp',a:2.951,ca:1.587,A:47.87,rho:4.51},'Zn':{s:'hcp',a:2.665,ca:1.856,A:65.38,rho:7.14},
- 'Si':{s:'dia',a:5.431,A:28.09,rho:2.33},'Ge':{s:'dia',a:5.658,A:72.63,rho:5.32},'C (diamond)':{s:'dia',a:3.567,A:12.01,rho:3.51},
- 'Po (α)':{s:'sc',a:3.359,A:208.98,rho:9.20},
+ 'Si':{s:'dia',a:5.431,A:28.09,rho:2.33},'Ge':{s:'dia',a:5.658,A:72.63,rho:5.32},'C (diamond)':{s:'dia',a:3.567,A:12.01,rho:3.51},'Po (α)':{s:'sc',a:3.359,A:208.98,rho:9.20},
  'Cr — video example (R = 0.125 nm)':{s:'bcc',R:1.25,A:52.00,rho:7.19}
 };
 $('mel').innerHTML='<option value="">Custom…</option>'+Object.keys(EL).map(k=>`<option>${k}</option>`).join('');
-const S3=Math.sqrt(3);
 const GEO={
- sc:{n:1,cn:6,name:'Simple cubic',aR:R=>2*R,Ra:a=>a/2,f:'a = 2R',touch:'the cube edge'},
+ sc:{n:1,cn:6,name:'Simple cubic',aR:R=>2*R,Ra:a=>a/2,f:'a = 2R',touch:'the cube edge (a = 2R)'},
  bcc:{n:2,cn:8,name:'BCC',aR:R=>4*R/S3,Ra:a=>a*S3/4,f:'a = 4R/√3',touch:'the body diagonal (a√3 = 4R)'},
  fcc:{n:4,cn:12,name:'FCC',aR:R=>2*Math.SQRT2*R,Ra:a=>a/(2*Math.SQRT2),f:'a = 2√2·R',touch:'the face diagonal (a√2 = 4R)'},
  hcp:{n:6,cn:12,name:'HCP',aR:R=>2*R,Ra:a=>a/2,f:'a = 2R,  c = (c/a)·a',touch:'the basal plane (a = 2R)'},
  dia:{n:8,cn:4,name:'Diamond cubic',aR:R=>8*R/S3,Ra:a=>a*S3/8,f:'a = 8R/√3',touch:'¼ of the body diagonal (a√3/4 = 2R)'}
 };
-const fr=w=>w>=1-1e-9?'1':'1/'+Math.round(1/w);
-function sci(x,p=4){if(!isFinite(x))return'—';if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>-3&&e<6)return String(+x.toPrecision(p));
-  const m=+(x/Math.pow(10,e)).toPrecision(p);return m+'×10'+String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);}
-const pr=(x,p=4)=>String(+x.toPrecision(p));
-
 let LAST={a:3.615,R:1.278};
 function readMat(){
-  const st=$('mst').value,mode=$('mmode').value,val=parseFloat($('mval').value);
-  const ca=st==='hcp'?(parseFloat($('mca').value)||1.633):1.633,g=GEO[st];
+  const st=$('mst').value,mode=$('mmode').value,val=parseFloat($('mval').value),ca=st==='hcp'?(parseFloat($('mca').value)||1.633):1.633,g=GEO[st];
   let a,R;if(mode==='R'){R=val;a=g.aR(R)}else{a=val;R=g.Ra(a)}
-  LAST={a,R};
-  return {st,a,R,ca,c:a*ca,A:parseFloat($('mA').value),rho:parseFloat($('mrho').value),g};
+  LAST={a,R};return{st,a,R,ca,c:a*ca,A:parseFloat($('mA').value),rho:parseFloat($('mrho').value),g};
 }
-function setPreset(){
-  const e=EL[$('mel').value];if(!e)return;
-  $('mst').value=e.s;$('mmode').value=e.R?'R':'a';$('mval').value=e.R||e.a;$('mca').value=e.ca||1.633;$('mA').value=e.A;$('mrho').value=e.rho;
-  afterMat();
-}
-function afterMat(){
-  const m=readMat();
-  $('mcawrap').style.display=m.st==='hcp'?'':'none';
-  $('mvallab').textContent=($('mmode').value==='a'?'a':'R')+' (Å)';
-  rebuild();calc();
-}
+function setPreset(){const e=EL[$('mel').value];if(!e)return;$('mst').value=e.s;$('mmode').value=e.R?'R':'a';$('mval').value=e.R||e.a;$('mca').value=e.ca||1.633;$('mA').value=e.A;$('mrho').value=e.rho;afterMat()}
+function afterMat(){const m=readMat();$('mcawrap').style.display=m.st==='hcp'?'':'none';$('mvallab').textContent=($('mmode').value==='a'?'a':'R')+' (Å)';rebuild1();calc()}
 $('mel').onchange=setPreset;
 ['mst','mval','mca','mA','mrho'].forEach(i=>$(i).addEventListener('input',()=>{$('mel').value='';afterMat()}));
-$('mmode').onchange=()=>{readMat();const m=$('mmode').value;$('mval').value=+LAST[m].toPrecision(6);afterMat()};
+$('mmode').onchange=()=>{readMat();$('mval').value=+LAST[$('mmode').value].toPrecision(6);afterMat()};
 
-/* ---------- structure model (units of a = 1) ---------- */
 function build(st,ca){
   const A=[],E=[],add=(p,k,w)=>A.push({p,k,w});
   if(st==='hcp'){
-    const c=ca,hv=z=>[0,1,2,3,4,5].map(i=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3),z]);
-    const b=hv(0),t=hv(c);
-    b.concat(t).forEach(p=>add(p,'corner',1/6));
-    add([0,0,0],'face',.5);add([0,0,c],'face',.5);
-    [30,150,270].forEach(d=>add([Math.cos(d*Math.PI/180)/S3,Math.sin(d*Math.PI/180)/S3,c/2],'body',1));
-    for(let i=0;i<6;i++){E.push([b[i],b[(i+1)%6]],[t[i],t[(i+1)%6]],[b[i],t[i]])}
-    return {atoms:A,edges:E,tr:[[0,0,0],[0,0,c]],hex:true};
+    const hv=z=>[0,1,2,3,4,5].map(i=>[Math.cos(i*Math.PI/3),Math.sin(i*Math.PI/3),z]),b=hv(0),t=hv(ca);
+    b.concat(t).forEach(p=>add(p,'corner',1/6));add([0,0,0],'face',.5);add([0,0,ca],'face',.5);
+    [30,150,270].forEach(d=>add([Math.cos(rad(d))/S3,Math.sin(rad(d))/S3,ca/2],'body',1));
+    for(let i=0;i<6;i++)E.push([b[i],b[(i+1)%6]],[t[i],t[(i+1)%6]],[b[i],t[i]]);
+    return{atoms:A,edges:E};
   }
   for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)add([i,j,k],'corner',1/8);
   if(st==='bcc')add([.5,.5,.5],'body',1);
   if(st==='fcc'||st==='dia')[[.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]].forEach(p=>add(p,'face',.5));
   if(st==='dia')[[.25,.25,.25],[.75,.75,.25],[.75,.25,.75],[.25,.75,.75]].forEach(p=>add(p,'body',1));
-  for(let i=0;i<2;i++)for(let j=0;j<2;j++){E.push([[0,i,j],[1,i,j]],[[i,0,j],[i,1,j]],[[i,j,0],[i,j,1]])}
-  const tr=[];for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)tr.push([i,j,k]);
-  return {atoms:A,edges:E,tr:[[0,0,0]].concat(tr.slice(1)),hex:false};
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++)E.push([[0,i,j],[1,i,j]],[[i,0,j],[i,1,j]],[[i,j,0],[i,j,1]]);
+  return{atoms:A,edges:E};
 }
-const key=p=>p.map(x=>Math.round(x*1000)).join(',');
-const KC={corner:'#ff8a8a',face:'#ffb454',body:'#6be3a0'};
-const LC=['#5cc8ff','#ffb454','#6be3a0','#c792ff','#ff8a8a','#f0e68c','#8fd3c0','#e39ad0'];
+const KC={corner:'#ff8a8a',face:'#ffb454',body:'#6be3a0'},LC=['#5cc8ff','#ffb454','#6be3a0','#c792ff','#ff8a8a','#f0e68c'];
 const KN=(k,n)=>k==='corner'?'corner atoms':k==='face'?(n===1?'face-centre atom':'face-centre atoms'):(n===1?'body-centre atom':'inside atoms');
-const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
-const crs=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-const nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
-const VIEWS={
- cub:[['[001] (top)',[0,0,1],[1,0,0],[0,1,0]],['[100] (side)',[1,0,0],[0,1,0],[0,0,1]],['[110] (diagonal)',nrm([1,1,0]),nrm([-1,1,0]),[0,0,1]],['[111] (body diagonal)',nrm([1,1,1]),nrm([1,-1,0]),nrm([1,1,-2])]],
- hex:[['[0001] (top)',[0,0,1],[1,0,0],[0,1,0]],['side view A',[0,-1,0],[1,0,0],[0,0,1]],['side view B',[1,0,0],[0,1,0],[0,0,1]]]
-};
-let MD=null;
-function rebuild(){
-  const m=readMat(),b=build(m.st,m.ca),tile=+$('til').value;
-  const atoms=[],seen=new Set(),edges=[],es=new Set();
-  const trs=tile===1?[[0,0,0]]:b.tr;
-  trs.forEach(t=>{
-    b.atoms.forEach(a=>{const p=[a.p[0]+t[0],a.p[1]+t[1],a.p[2]+t[2]],k=key(p);if(!seen.has(k)){seen.add(k);atoms.push({p,k:a.k,w:a.w})}});
-    b.edges.forEach(e=>{const q=e.map(p=>[p[0]+t[0],p[1]+t[1],p[2]+t[2]]),a=key(q[0]),c=key(q[1]),kk=a<c?a+'|'+c:c+'|'+a;if(!es.has(kk)){es.add(kk);edges.push(q)}});
-  });
-  // nearest-neighbour distance from base cell
-  let dn=1e9;for(let i=0;i<b.atoms.length;i++)for(let j=i+1;j<b.atoms.length;j++){const d=Math.hypot(...b.atoms[i].p.map((x,n)=>x-b.atoms[j].p[n]));if(d>1e-6&&d<dn)dn=d}
-  const bonds=[];for(let i=0;i<atoms.length;i++)for(let j=i+1;j<atoms.length;j++){const d=Math.hypot(...atoms[i].p.map((x,n)=>x-atoms[j].p[n]));if(Math.abs(d-dn)<0.003)bonds.push([atoms[i].p,atoms[j].p])}
-  const all=atoms.map(a=>a.p).concat(edges.flat());
-  const lo=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(p=>p[i])));
-  const c=lo.map((x,i)=>(x+hi[i])/2),rb=Math.max(...all.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])))+dn/2;
-  const zs=[...new Set(atoms.map(a=>Math.round(a.p[2]*1000)))].sort((x,y)=>x-y);
-  const P={'100':[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],'110':[[1,0,0],[0,1,0],[0,1,1],[1,0,1]],'111':[[1,0,0],[0,1,0],[0,0,1]]};
-  MD={atoms,edges,bonds,c,rb,rn:dn/2,zs,hex:b.hex,base:b,poly:(!b.hex&&$('pln').value)?P[$('pln').value]:null,tile};
-  // views
-  const vs=VIEWS[b.hex?'hex':'cub'],cur=$('vw').dataset.hex;
-  if(cur!==String(b.hex)){$('vw').innerHTML=vs.map((v,i)=>`<option value="${i}">${v[0]}</option>`).join('');$('vw').dataset.hex=String(b.hex)}
-  $('pln').disabled=b.hex;
-  // legends & count table
-  const sh=$('col').value==='share'&&tile===1;
-  let leg='';
-  if(sh){const ks=[...new Set(b.atoms.map(a=>a.k))];leg=ks.map(k=>`<span><i style="background:${KC[k]}"></i>${KN(k,2).replace('atoms','')} · ${fr(b.atoms.find(a=>a.k===k).w)}</span>`).join('')}
-  else if($('col').value==='share')leg='<span>share colours only for a single cell</span>';
-  $('leg3').innerHTML=leg;
-  const g={};b.atoms.forEach(a=>{(g[a.k]=g[a.k]||{k:a.k,w:a.w,n:0}).n++});
-  const gs=Object.values(g),tot=gs.reduce((s,q)=>s+q.n*q.w,0);
-  $('cnt').innerHTML='<table><tr><th>Site</th><th>Number in drawing</th><th>Share inside cell</th><th>Contribution</th></tr>'+
-    gs.map(q=>`<tr><td><i class="dot" style="background:${KC[q.k]}"></i>${KN(q.k,q.n)}</td><td>${q.n}</td><td>${fr(q.w)}</td><td>${pr(q.n*q.w)}</td></tr>`).join('')+
-    `<tr><td><b>Total atoms per cell, n</b></td><td></td><td></td><td><b>${pr(tot)}</b></td></tr></table>
-    <p class="note"><b>n = ${gs.map(q=>`${q.n} × ${fr(q.w)}`).join(' + ')} = ${pr(tot)}</b> &nbsp;·&nbsp; coordination number ${m.g.cn} &nbsp;·&nbsp; atoms touch along ${m.g.touch}</p>`;
-  V3.dirty=true;draw2D();
+let B1=null;
+function rebuild1(){
+  const m=readMat(),b=build(m.st,m.ca);let dn=1e9;
+  for(let i=0;i<b.atoms.length;i++)for(let j=i+1;j<b.atoms.length;j++){const d=Math.hypot(...b.atoms[i].p.map((x,n)=>x-b.atoms[j].p[n]));if(d>1e-6&&d<dn)dn=d}
+  const bonds=[];for(let i=0;i<b.atoms.length;i++)for(let j=i+1;j<b.atoms.length;j++){const d=Math.hypot(...b.atoms[i].p.map((x,n)=>x-b.atoms[j].p[n]));if(Math.abs(d-dn)<.003)bonds.push([b.atoms[i].p,b.atoms[j].p])}
+  const all=b.atoms.map(a=>a.p),lo=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(p=>p[i]))),c=lo.map((v,i)=>(v+hi[i])/2);
+  B1={st:m.st,ca:m.ca,b,dn,bonds,c,rb:Math.max(...all.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])))+dn/2};
+  const leg=$('cnt1').checked?[...new Set(b.atoms.map(a=>a.k))].map(k=>`<span><i style="background:${KC[k]}"></i>${KN(k,2).replace(' atoms','')} · counts ${fr(b.atoms.find(a=>a.k===k).w)}</span>`).join(''):'';
+  $('leg1').innerHTML=leg;V1.dirty=true;draw2a();
 }
-/* ---------- 3D renderer ---------- */
-const V3={yaw:0.7,pitch:0.45,zoom:1,dirty:true,drag:false};
-function fit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}return d}
-const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
-const mix=(a,b,t)=>{const p=hx(a),q=hx(b);return'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*t)).join(',')+')'};
-function sphere(x,X,Y,r,col){const g=x.createRadialGradient(X-r*.35,Y-r*.35,r*.08,X,Y,r);g.addColorStop(0,mix(col,'#ffffff',.6));g.addColorStop(.55,col);g.addColorStop(1,mix(col,'#000000',.5));x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,6.2832);x.fill()}
-function atomColor(a){const c=$('col').value;if(c==='uni'||(c==='share'&&MD.tile>1))return LC[0];if(c==='share')return KC[a.k];return LC[MD.zs.indexOf(Math.round(a.p[2]*1000))%LC.length]}
-function draw3D(){
-  const cv=$('c3d'),d=fit(cv),x=cv.getContext('2d'),W=cv.width,H=cv.height;if(!W||!MD)return;
-  x.clearRect(0,0,W,H);
-  const cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cx=Math.cos(V3.pitch),sx=Math.sin(V3.pitch);
-  const sc=0.4*Math.min(W,H)/MD.rb*V3.zoom,D=MD.rb*7;
-  const pj=p=>{const q=[p[0]-MD.c[0],p[1]-MD.c[1],p[2]-MD.c[2]],x1=q[0]*cy-q[1]*sy,y1=q[0]*sy+q[1]*cy,z2=q[2]*cx-y1*sx,y2=q[2]*sx+y1*cx,f=D/(D+y2);return{X:W/2+x1*sc*f,Y:H/2-z2*sc*f,d:y2,f}};
-  const rep=$('rep').value,items=[];
-  if($('edg').checked)MD.edges.forEach(e=>{const a=pj(e[0]),b=pj(e[1]);items.push({d:(a.d+b.d)/2+MD.rn*0.2,t:'l',a,b,c:'rgba(147,160,189,.85)',w:1.3*d})});
-  if(rep==='ball')MD.bonds.forEach(e=>{const a=pj(e[0]),b=pj(e[1]);items.push({d:(a.d+b.d)/2,t:'l',a,b,c:'#c9d3ea',w:4*d})});
-  if(MD.poly){const q=MD.poly.map(pj);items.push({d:q.reduce((s,p)=>s+p.d,0)/q.length,t:'p',q})}
-  MD.atoms.forEach(a=>{const p=pj(a.p),r=(rep==='space'?MD.rn:rep==='ball'?MD.rn*0.34:MD.rn*0.13)*sc*p.f;items.push({d:p.d,t:'a',p,r,c:atomColor(a)})});
-  items.sort((u,v)=>v.d-u.d);
-  items.forEach(i=>{
-    if(i.t==='l'){x.strokeStyle=i.c;x.lineWidth=i.w;x.lineCap='round';x.beginPath();x.moveTo(i.a.X,i.a.Y);x.lineTo(i.b.X,i.b.Y);x.stroke()}
-    else if(i.t==='p'){x.fillStyle='rgba(255,214,102,.28)';x.strokeStyle='rgba(255,214,102,.9)';x.lineWidth=2*d;x.beginPath();i.q.forEach((p,k)=>k?x.lineTo(p.X,p.Y):x.moveTo(p.X,p.Y));x.closePath();x.fill();x.stroke()}
-    else sphere(x,i.p.X,i.p.Y,i.r,i.c);
-  });
+function geomOverlay(st,ca){
+  const G='#ffd666',L=[],T=[];const ln=(a,b,dash,w)=>L.push({a,b,c:G,w:w||3,dash});const lb=(p,t)=>T.push({p,t});
+  if(st==='sc'){ln([0,0,0],[1,0,0]);lb([.5,0,0],'a = 2R')}
+  if(st==='bcc'){ln([0,0,0],[1,1,1]);ln([0,0,0],[1,1,0],true,2);ln([1,1,0],[1,1,1],true,2);lb([.5,.5,.5],'√3·a = 4R');lb([.5,.5,0],'√2·a');lb([1,1,.5],'a')}
+  if(st==='fcc'){ln([0,0,0],[1,1,0]);ln([0,0,0],[1,0,0],true,2);ln([1,0,0],[1,1,0],true,2);lb([.5,.5,0],'√2·a = 4R');lb([.5,0,0],'a');lb([1,.5,0],'a')}
+  if(st==='dia'){ln([0,0,0],[.25,.25,.25]);ln([0,0,0],[1,1,1],true,1.5);lb([.125,.125,.125],'√3a/4 = 2R');lb([.75,.75,.75],'√3·a')}
+  if(st==='hcp'){ln([1,0,0],[.5,.866,0]);ln([0,0,0],[0,0,ca]);lb([.75,.433,0],'a = 2R');lb([0,0,ca/2],'c')}
+  return{L,T};
 }
-(()=>{const cv=$('c3d');let px,py;
- cv.addEventListener('pointerdown',e=>{V3.drag=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
- cv.addEventListener('pointermove',e=>{if(!V3.drag)return;V3.yaw+=(e.clientX-px)*0.01;V3.pitch=Math.max(-1.5,Math.min(1.5,V3.pitch+(e.clientY-py)*0.01));px=e.clientX;py=e.clientY;V3.dirty=true});
- cv.addEventListener('pointerup',()=>V3.drag=false);cv.addEventListener('pointercancel',()=>V3.drag=false);
- cv.addEventListener('wheel',e=>{e.preventDefault();V3.zoom=Math.max(.4,Math.min(4,V3.zoom*(e.deltaY<0?1.1:.9)));V3.dirty=true},{passive:false});
- let last=0;(function loop(t){requestAnimationFrame(loop);if(!$('explore').classList.contains('on')){last=t;return}
-  if($('aut').checked&&!V3.drag){V3.yaw+=(t-last)*0.0004;V3.dirty=true}last=t;
-  if(V3.dirty){V3.dirty=false;draw3D()}})(0);
-})();
-/* ---------- 2D projection ---------- */
-function niceFrac(t){for(const q of [1,2,3,4,6,8]){const n=Math.round(t*q);if(Math.abs(t*q-n)<1e-3){if(n===0)return'0';if(q===1)return String(n);const g=(a,b)=>b?g(b,a%b):a,k=g(n,q);return(n/k)+'/'+(q/k)}}return t.toFixed(2)}
-function draw2D(){
-  const cv=$('c2d'),d=fit(cv),x=cv.getContext('2d'),W=cv.width,H=cv.height;if(!W||!MD)return;
-  x.clearRect(0,0,W,H);
-  const vs=VIEWS[MD.hex?'hex':'cub'],v=vs[+$('vw').value||0],w=v[1],u=v[2],vv=v[3];
-  const P=p=>[dot(p,u),dot(p,vv),dot(p,w)];
-  const at=MD.atoms.map(a=>({q:P(a.p)})),r=MD.rn;
-  const es=MD.edges.map(e=>e.map(P));
-  const xs=at.map(a=>a.q[0]).concat(es.flat().map(q=>q[0])),ys=at.map(a=>a.q[1]).concat(es.flat().map(q=>q[1]));
-  const x0=Math.min(...xs)-r,x1=Math.max(...xs)+r,y0=Math.min(...ys)-r,y1=Math.max(...ys)+r;
-  const s=Math.min((W*.92)/(x1-x0),(H*.92)/(y1-y0)),ox=W/2-s*(x0+x1)/2,oy=H/2+s*(y0+y1)/2;
-  const X=q=>ox+q[0]*s,Y=q=>oy-q[1]*s;
-  const dz=[...new Set(at.map(a=>Math.round(a.q[2]*1000)))].sort((a,b)=>a-b),zmin=dz[0]/1000;
-  x.strokeStyle='rgba(147,160,189,.9)';x.lineWidth=1.3*d;x.setLineDash([5*d,4*d]);
-  if($('edg').checked)es.forEach(e=>{x.beginPath();x.moveTo(X(e[0]),Y(e[0]));x.lineTo(X(e[1]),Y(e[1]));x.stroke()});
-  x.setLineDash([]);
-  at.sort((a,b)=>a.q[2]-b.q[2]);
-  at.forEach(a=>{const li=dz.indexOf(Math.round(a.q[2]*1000)),c=LC[li%LC.length];
-    x.fillStyle=mix(c,'#0e1422',.0);x.globalAlpha=.78;x.beginPath();x.arc(X(a.q),Y(a.q),r*s,0,6.2832);x.fill();x.globalAlpha=1;
-    x.strokeStyle=mix(c,'#000000',.45);x.lineWidth=1.5*d;x.stroke();});
-  $('leg2').innerHTML=dz.slice().reverse().map((z,i)=>{const li=dz.indexOf(z);return`<span><i style="background:${LC[li%LC.length]}"></i>depth ${niceFrac(z/1000-zmin)}a${i===0?' (front)':''}</span>`}).join('');
+function scene1(){
+  if(!B1)return null;const rep=$('rep').value,cnt=$('cnt1').checked,geo=$('geo').checked;
+  const rr=B1.dn/2*(rep==='space'?1:rep==='ball'?.34:.13);
+  const S={c:B1.c,rb:B1.rb,spheres:[],lines:[],labels:[],polys:[]};
+  B1.b.atoms.forEach(a=>{S.spheres.push({p:a.p,r:rr,c:cnt?KC[a.k]:LC[0],alpha:(rep==='space'&&geo)?.62:1});if(cnt)S.labels.push({p:a.p,t:fr(a.w),c:'#fff'})});
+  if($('edg').checked)B1.b.edges.forEach(e=>S.lines.push({a:e[0],b:e[1],c:'rgba(147,160,189,.85)',w:1.3}));
+  if(rep==='ball')B1.bonds.forEach(e=>S.lines.push({a:e[0],b:e[1],c:'#c9d3ea',w:4}));
+  if(geo){const o=geomOverlay(B1.st,B1.ca);o.L.forEach(l=>S.lines.push(l));o.T.forEach(t=>S.labels.push(t))}
+  return S;
 }
-$('vw').onchange=draw2D;
-['rep','col','til','pln','edg'].forEach(i=>$(i).addEventListener('input',()=>{rebuild()}));
-$('aut').addEventListener('input',()=>{});
-window.addEventListener('resize',()=>{V3.dirty=true;draw2D()});
-
-/* ---------- lattice sums: linear & planar density ---------- */
-const FCC4=[[0,0,0],[.5,.5,0],[.5,0,.5],[0,.5,.5]];
-const BAS={sc:[[0,0,0]],bcc:[[0,0,0],[.5,.5,.5]],fcc:FCC4,dia:FCC4.concat([[.25,.25,.25],[.75,.75,.25],[.75,.25,.75],[.25,.75,.75]])};
-const TRN={sc:[[0,0,0]],bcc:[[0,0,0],[.5,.5,.5]],fcc:FCC4,dia:FCC4};
-function pts(st,R){const o=[];for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++)for(let k=-R;k<=R;k++)BAS[st].forEach(b=>o.push([i+b[0],j+b[1],k+b[2]]));return o}
-function linDens(st,dv){const L=Math.hypot(...dv),dd=dot(dv,dv);let n=0;pts(st,3).forEach(p=>{const c=crs(p,dv);if(Math.hypot(...c)<1e-6){const t=dot(p,dv)/dd;if(t>-1e-9&&t<1-1e-9)n++}});return n/L}
-function planeDens(st,h){
-  const P=pts(st,4).filter(p=>Math.abs(dot(p,h))<1e-6),T=[];
-  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)TRN[st].forEach(b=>{const t=[i+b[0],j+b[1],k+b[2]];if(Math.abs(dot(t,h))<1e-6&&Math.hypot(...t)>1e-6)T.push(t)});
-  T.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));
-  const t1=T[0],t2=T.find(t=>Math.hypot(...crs(t1,t))>1e-6);
-  const g11=dot(t1,t1),g12=dot(t1,t2),g22=dot(t2,t2),det=g11*g22-g12*g12,area=Math.hypot(...crs(t1,t2));let n=0;
-  P.forEach(p=>{const b1=dot(p,t1),b2=dot(p,t2),s=(b1*g22-b2*g12)/det,u=(g11*b2-g12*b1)/det;if(s>-1e-9&&s<1-1e-9&&u>-1e-9&&u<1-1e-9)n++});
-  return n/area;
+const V1=Viewer($('c3a'),scene1);
+['rep','geo','cnt1','edg'].forEach(i=>$(i).addEventListener('input',rebuild1));
+$('aut').addEventListener('input',()=>V1.auto=$('aut').checked);
+/* 2D diagram of the geometry */
+function draw2a(){
+  const cv=$('c2a'),d=fit(cv),x=cv.getContext('2d'),W=cv.width,H=cv.height;if(!W||!B1)return;x.clearRect(0,0,W,H);
+  const st=B1.st,g=GEO[st];x.font=`${14*d}px system-ui`;x.textAlign='center';x.textBaseline='middle';
+  const cap=$('cap2');
+  const circ=(X,Y,r,c)=>{x.globalAlpha=.6;x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,6.2832);x.fill();x.globalAlpha=1;x.strokeStyle=mix(c,'#000000',.45);x.lineWidth=1.5*d;x.stroke()};
+  const txt=(t,X,Y,c)=>{x.fillStyle=c||'#e6ebf5';x.fillText(t,X,Y)};
+  if(st==='sc'||st==='fcc'||st==='bcc'){
+    const wm=st==='bcc'?Math.SQRT2:1,hm=1,r=st==='sc'?.5:st==='fcc'?Math.SQRT2/4:S3/4;
+    const s=Math.min(W*.86/(wm+2*r),H*.8/(hm+2*r)),ox=(W-wm*s)/2,oy=(H+hm*s)/2,P=(px,py)=>[ox+px*s,oy-py*s];
+    x.setLineDash([6*d,5*d]);x.strokeStyle='#93a0bd';x.lineWidth=1.3*d;const a0=P(0,0),a1=P(wm,hm);x.strokeRect(a0[0],a1[1],a1[0]-a0[0],a0[1]-a1[1]);x.setLineDash([]);
+    const at=[[0,0],[wm,0],[0,hm],[wm,hm]].map(q=>({q,c:KC.corner}));if(st!=='sc')at.push({q:[wm/2,hm/2],c:st==='bcc'?KC.body:KC.body});
+    at.forEach(o=>{const p=P(...o.q);circ(p[0],p[1],r*s,o.c)});
+    const A=P(0,0),B=P(wm,hm);x.strokeStyle='#ffd666';x.lineWidth=3.5*d;x.beginPath();
+    if(st==='sc'){const e=P(1,0);x.moveTo(A[0],A[1]);x.lineTo(e[0],e[1])}else{x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}x.stroke();
+    // R marker
+    const c0=P(...at[0].q);x.strokeStyle='#fff';x.lineWidth=2*d;x.beginPath();x.moveTo(c0[0],c0[1]);x.lineTo(c0[0]+r*s*Math.cos(-.5),c0[1]+r*s*Math.sin(-.5));x.stroke();
+    txt('R',c0[0]+r*s*.62,c0[1]-r*s*.12,'#fff');
+    const bx=P(wm/2,0),ry=P(wm,hm/2);
+    if(st==='sc'){txt('a = 2R',bx[0],bx[1]+r*s+20*d,'#ffd666');cap.innerHTML='Atoms touch along the edge: <b>a = 2R</b>. Only the 1/8 of each corner atom inside the cell counts → n = 8 × 1/8 = 1.'}
+    if(st==='fcc'){txt('a',bx[0],bx[1]+r*s+20*d);txt('a',ry[0]+r*s+16*d,ry[1]);const m=P(wm*.28,hm*.5);txt('4R = a√2',m[0]-6*d,m[1]-26*d,'#ffd666');cap.innerHTML='Face of the FCC cell: atoms touch along the diagonal (R + 2R + R = <b>4R</b>). Right triangle: a² + a² = (4R)² → <b>a = 2√2·R</b>.'}
+    if(st==='bcc'){txt('a√2',bx[0],bx[1]+r*s+20*d);txt('a',ry[0]+r*s+16*d,ry[1]);const m=P(wm*.28,hm*.5);txt('4R = a√3',m[0]-12*d,m[1]-26*d,'#ffd666');cap.innerHTML='Diagonal plane of the BCC cell: atoms touch along the body diagonal (<b>4R = a√3</b>). Right triangle: a² + (a√2)² = (4R)² → <b>a = 4R/√3</b>.'}
+  }else{
+    const b=B1.b,hex=st==='hcp',pts=b.atoms.map(a=>a.p),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),r=B1.dn/2;
+    const x0=Math.min(...xs)-r,x1=Math.max(...xs)+r,y0=Math.min(...ys)-r,y1=Math.max(...ys)+r,s=Math.min(W*.9/(x1-x0),H*.9/(y1-y0)),ox=W/2-s*(x0+x1)/2,oy=H/2+s*(y0+y1)/2;
+    const zl=[...new Set(pts.map(p=>Math.round(p[2]*1000)))].sort((p,q)=>p-q);
+    x.strokeStyle='#93a0bd';x.setLineDash([6*d,5*d]);b.edges.forEach(e=>{x.beginPath();x.moveTo(ox+e[0][0]*s,oy-e[0][1]*s);x.lineTo(ox+e[1][0]*s,oy-e[1][1]*s);x.stroke()});x.setLineDash([]);
+    b.atoms.slice().sort((p,q)=>p.p[2]-q.p[2]).forEach(a=>circ(ox+a.p[0]*s,oy-a.p[1]*s,r*s,LC[zl.indexOf(Math.round(a.p[2]*1000))%LC.length]));
+    cap.innerHTML=hex?'Top view of the HCP cell (colours = height). In-plane atoms touch: <b>a = 2R</b>; ideal c/a = 1.633; n = 12×1/6 + 2×1/2 + 3 = 6.':'Top view of the diamond cell (colours = height). Atoms touch along ¼ of the body diagonal: √3·a/4 = 2R → <b>a = 8R/√3</b>; n = 8.';
+  }
 }
-/* ---------- calculation tab ---------- */
 function calc(){
   const m=readMat(),g=m.g;
-  if(!(m.a>0)||!(m.A>0)){$('steps').innerHTML='<div class="err">Enter a positive lattice parameter / radius and atomic mass.</div>';$('cres').innerHTML='';$('dens').innerHTML='';$('inter').innerHTML='';$('rvres').innerHTML='';return}
-  const gs={};build(m.st,m.ca).atoms.forEach(a=>{(gs[a.k]=gs[a.k]||{k:a.k,w:a.w,n:0}).n++});
-  const grp=Object.values(gs),n=grp.reduce((s,q)=>s+q.n*q.w,0);
-  const hex=m.st==='hcp',V=hex?1.5*S3*m.a*m.a*m.c:m.a**3,Vcm=V*1e-24,mass=n*m.A/NA,rho=n*m.A/(Vcm*NA);
-  const vat=n*4/3*Math.PI*m.R**3,apf=vat/V,given=$('mmode').value;
-  const diff=Number.isFinite(m.rho)&&m.rho>0?(rho-m.rho)/m.rho*100:NaN;
-  const step=(t,body)=>`<div class="step"><h3>${t}</h3><div class="eq">${body}</div></div>`;
-  let h='';
-  h+=step('1 · Atoms per unit cell',`n = ${grp.map(q=>`${q.n} × ${fr(q.w)}`).join(' + ')} = <b>${pr(n)}</b><br><span class="mu">${grp.map(q=>`${q.n} ${KN(q.k,q.n)}`).join(', ')} · coordination number = ${g.cn}</span>`);
-  h+=step(`2 · ${given==='R'?'Lattice parameter from the atomic radius':'Atomic radius from the lattice parameter'}`,
-    `${g.name}: atoms touch along ${g.touch}.<br>${g.f}`+(given==='R'?`<br>R = ${pr(m.R)} Å → <b>a = ${pr(m.a)} Å = ${pr(m.a/10)} nm</b>`:`<br>a = ${pr(m.a)} Å → <b>R = ${pr(m.R)} Å = ${pr(m.R/10)} nm</b>`)+(hex?`<br>c = (c/a)·a = ${pr(m.ca)} × ${pr(m.a)} = <b>${pr(m.c)} Å</b>`:''));
-  h+=step('3 · Volume of the unit cell',hex?`V<sub>c</sub> = (3√3/2)·a²·c = 2.598 × ${pr(m.a)}² × ${pr(m.c)} = <b>${pr(V)} Å³</b>`:`V<sub>c</sub> = a³ = ${pr(m.a)}³ = <b>${pr(V)} Å³</b>`);
-  h+=step('4 · Atomic packing factor',`APF = n·(4/3)πR³ / V<sub>c</sub> = ${pr(n)} × 4.189 × ${pr(m.R)}³ / ${pr(V)} = <b>${pr(apf,3)}</b> <span class="mu">(${pr(apf*100,3)} % of the cell is filled, ${pr((1-apf)*100,3)} % is empty space)</span>`);
-  h+=step('5 · Theoretical density',`ρ = n·A / (V<sub>c</sub>·N<sub>A</sub>)<br>ρ = ${pr(n)} × ${pr(m.A,5)} / (${sci(Vcm)} cm³ × 6.022×10²³) = <b>${pr(rho)} g/cm³</b> = ${pr(rho*1000)} kg/m³`+
-    (Number.isFinite(diff)?`<br><span class="mu">measured ${pr(m.rho)} g/cm³ → difference ${diff>=0?'+':''}${pr(diff,2)} %</span>`:''));
+  if(!(m.a>0)||!(m.A>0)){$('steps').innerHTML='<div class="err">Enter a positive lattice parameter / radius and atomic mass.</div>';$('cres').innerHTML='';return}
+  const gs={};build(m.st,m.ca).atoms.forEach(a=>{(gs[a.k]=gs[a.k]||{k:a.k,w:a.w,n:0}).n++});const grp=Object.values(gs),n=grp.reduce((s,q)=>s+q.n*q.w,0);
+  const hex=m.st==='hcp',V=hex?1.5*S3*m.a*m.a*m.c:m.a**3,Vcm=V*1e-24,mass=n*m.A/NA,rho=n*m.A/(Vcm*NA),vat=n*4/3*Math.PI*m.R**3,apf=vat/V,given=$('mmode').value;
+  const diff=m.rho>0?(rho-m.rho)/m.rho*100:NaN;
+  let h=step('1 · Atoms per unit cell (n)',`n = ${grp.map(q=>`${q.n} × ${fr(q.w)}`).join(' + ')} = <b>${pr(n)}</b><br><span class="mu">${grp.map(q=>`${q.n} ${KN(q.k,q.n)}`).join(', ')} · coordination number ${g.cn}</span>`);
+  h+=step(`2 · ${given==='R'?'Lattice parameter a from R':'Atomic radius R from a'}`,`${g.name}: atoms touch along ${g.touch}.<br>${g.f}`+(given==='R'?`<br>R = ${pr(m.R)} Å → <b>a = ${pr(m.a)} Å = ${pr(m.a/10)} nm</b>`:`<br>a = ${pr(m.a)} Å → <b>R = ${pr(m.R)} Å = ${pr(m.R/10)} nm</b>`)+(hex?`<br>c = (c/a)·a = ${pr(m.ca)} × ${pr(m.a)} = <b>${pr(m.c)} Å</b>`:''));
+  h+=step('3 · Cell volume',hex?`V = (3√3/2)·a²·c = 2.598 × ${pr(m.a)}² × ${pr(m.c)} = <b>${pr(V)} Å³</b>`:`V = a³ = ${pr(m.a)}³ = <b>${pr(V)} Å³</b>`);
+  h+=step('4 · Atomic packing factor',`APF = n·(4/3)πR³ / V = ${pr(n)} × 4.189 × ${pr(m.R)}³ / ${pr(V)} = <b>${pr(apf,3)}</b> <span class="mu">(${pr((1-apf)*100,3)} % empty)</span>`);
+  h+=step('5 · Density',`ρ = n·A / (V·N<sub>A</sub>) = ${pr(n)} × ${pr(m.A,5)} / (${sci(Vcm)} cm³ × 6.022×10²³) = <b>${pr(rho)} g/cm³</b>`+(Number.isFinite(diff)?`<br><span class="mu">measured ${pr(m.rho)} g/cm³ → difference ${diff>=0?'+':''}${pr(diff,2)} %</span>`:''));
   $('steps').innerHTML=h;
-  out('cres',[['Atoms per cell n',pr(n)],['Cell volume',pr(V)+' Å³'],['Mass of one cell',sci(mass)+' g'],['Atom number density',sci(n/Vcm)+' cm⁻³'],
-    ['Volume of atoms in cell',pr(vat)+' Å³'],['APF',pr(apf,4)],['Density',pr(rho)+' g/cm³'],['Nearest-neighbour distance',pr(2*m.R)+' Å']]);
-  // linear / planar
-  const an=m.a/10;let d='';
-  if(!hex){
-    const ld=[[1,0,0],[1,1,0],[1,1,1]].map(v=>{const q=linDens(m.st,v);return{l:`[${v.join('')}]`,q,nm:q/an}});
-    const pd=[[1,0,0],[1,1,0],[1,1,1]].map(v=>{const q=planeDens(m.st,v);return{l:`(${v.join('')})`,q,nm:q/(an*an)}});
-    const touch=1/(2*m.R/m.a),maxp=Math.max(...pd.map(p=>p.q));
-    d+='<table><tr><th>Direction</th><th>atoms per a</th><th>atoms per nm</th><th></th></tr>'+ld.map(r=>`<tr><td>${r.l}</td><td>${pr(r.q,4)} /a</td><td>${pr(r.nm,4)}</td><td>${Math.abs(r.q-touch)<1e-6?'close-packed (atoms touch)':''}</td></tr>`).join('')+'</table>';
-    d+='<table style="margin-top:14px"><tr><th>Plane</th><th>atoms per a²</th><th>atoms per nm²</th><th></th></tr>'+pd.map(r=>`<tr><td>${r.l}</td><td>${pr(r.q,4)} /a²</td><td>${pr(r.nm,4)}</td><td>${Math.abs(r.q-maxp)<1e-9?'densest of these planes':''}</td></tr>`).join('')+'</table>';
-    d+='<p class="note">Counted on the line / plane through an atom at the origin (atoms shared by a line end or a plane edge are counted by their share). Linear density = atoms per length, planar density = atoms per area.</p>';
-  }else{
-    const lp=1/m.a,pp=2/(S3*m.a*m.a);
-    d+=`<table><tr><th>Direction / plane</th><th>density</th></tr><tr><td>[11̄00] close-packed direction</td><td>${pr(lp/ (1/10))} atoms/nm</td></tr><tr><td>(0001) basal plane</td><td>${pr(pp*100)} atoms/nm² &nbsp;(= 2/(√3·a²))</td></tr></table><p class="note">The basal plane is a close-packed layer: each atom has 6 neighbours in the plane, 3 above and 3 below → CN = 12.</p>`;
-  }
-  $('dens').innerHTML=d;
-  const I={sc:[['Cubic hole (cube centre)',0.732]],bcc:[['Tetrahedral (face-centre sites)',0.291],['Octahedral (face / edge-centre sites)',0.155]],fcc:[['Octahedral (cell centre, edge centres)',0.414],['Tetrahedral (¼,¼,¼ sites)',0.225]],hcp:[['Octahedral',0.414],['Tetrahedral',0.225]],dia:[['Largest void (¾,¾,¾-type site)',0.225]]}[m.st];
-  $('inter').innerHTML='<table><tr><th>Site</th><th>r<sub>void</sub> / R</th><th>Largest atom that fits</th></tr>'+I.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${pr(r[1]*m.R,3)} Å</td></tr>`).join('')+'</table><p class="note">Radius of the biggest sphere that fits in the hole without pushing the host atoms apart (e.g. why C (0.77 Å) dissolves in FCC γ-iron much more than in BCC α-iron).</p>';
-  reverse(m,V);
-}
-function reverse(m,Vc){
-  const rho=+$('rv_rho').value,a=+$('rv_a').value,A=+$('rv_A').value;
-  const hex=m.st==='hcp',V=hex?1.5*S3*a*a*a*m.ca:a**3,mm=rho*V*1e-24*NA;
-  const it=[['Cell mass ρ·V·N<sub>A</sub>',pr(mm)+' g/mol per cell']];
-  if(rho>0&&a>0){it.push([`A if structure is ${m.g.name} (n = ${m.g.n})`,pr(mm/m.g.n)+' g/mol']);
-    if(A>0){const n=mm/A,r=Math.round(n),nm={1:'SC',2:'BCC',4:'FCC',6:'HCP',8:'diamond cubic'}[r];it.push(['n = ρ·V·N<sub>A</sub> / A',pr(n)],['Nearest whole number',r+(nm?` → ${nm}`:'')])}}
+  out('cres',[['Atoms per cell n',pr(n)],['Lattice parameter a',pr(m.a)+' Å'],['Cell volume',pr(V)+' Å³'],['Density ρ',pr(rho)+' g/cm³'],['APF',pr(apf,3)],['Nearest-neighbour distance',pr(2*m.R)+' Å']]);
+  const rho2=+$('rv_rho').value,a2=+$('rv_a').value,A2=+$('rv_A').value,V2=hex?1.5*S3*a2**3*m.ca:a2**3,mm=rho2*V2*1e-24*NA,it=[['Cell mass ρ·V·N<sub>A</sub>',pr(mm)+' g/mol per cell']];
+  if(rho2>0&&a2>0){it.push([`A if ${g.name} (n = ${g.n})`,pr(mm/g.n)+' g/mol']);if(A2>0){const q=mm/A2,r=Math.round(q);it.push(['n = ρ·V·N<sub>A</sub>/A',pr(q)],['Nearest whole number',r+({1:' → SC',2:' → BCC',4:' → FCC',6:' → HCP',8:' → diamond cubic'}[r]||'')])}}
   out('rvres',it);
 }
-['rv_rho','rv_a','rv_A'].forEach(i=>$(i).addEventListener('input',()=>calc()));
-$('useCell').onclick=()=>{
-  const m=readMat(),hex=m.st==='hcp';
-  $('sys').value=hex?'hexagonal':'cubic';$('a').value=+m.a.toPrecision(6);if(hex)$('c').value=+m.c.toPrecision(6);
-  $('cent').value={sc:'P',bcc:'I',fcc:'F',dia:'F',hcp:'P'}[m.st];
-  update();document.querySelector('[data-t=cell]').click();
+['rv_rho','rv_a','rv_A'].forEach(i=>$(i).addEventListener('input',calc));
+window.addEventListener('resize',()=>{VIEWERS.forEach(o=>o.V.dirty=true);draw2a();draw2b();drawPlot()});
+
+/* ============ TAB 2 : planes ============ */
+function lat2(){
+  const sys=$('sys2').value;let a=+$('a2').value,b=+$('b2').value,c=+$('c2').value;
+  if(sys!=='orthorhombic')b=a;if(sys==='cubic')c=a;
+  $('b2').disabled=sys!=='orthorhombic';$('c2').disabled=sys==='cubic';
+  if(sys!=='orthorhombic')$('b2').value=a;if(sys==='cubic')$('c2').value=a;
+  return{sys,a,b,c};
+}
+function dspacing(L,h,k,l){
+  switch(L.sys){case'cubic':return L.a/Math.sqrt(h*h+k*k+l*l);
+    case'tetragonal':return 1/Math.sqrt((h*h+k*k)/L.a**2+l*l/L.c**2);
+    case'orthorhombic':return 1/Math.sqrt(h*h/L.a**2+k*k/L.b**2+l*l/L.c**2);
+    case'hexagonal':return 1/Math.sqrt(4/3*(h*h+h*k+k*k)/L.a**2+l*l/L.c**2)}
+}
+function fracStr(t){for(const q of[1,2,3,4,6]){const n=Math.round(t*q);if(Math.abs(t*q-n)<1e-6){if(n===0)return'0';if(q===1)return String(n);const g=gcd(n,q);return(n/g)+'/'+(q/g)}}return t.toFixed(2)}
+function hkl2(){return[Math.round(+$('h2').value)||0,Math.round(+$('k2').value)||0,Math.round(+$('l2').value)||0]}
+function scene2(){
+  const L=lat2(),[h,k,l]=hkl2();if(L.sys==='hexagonal'||(!h&&!k&&!l))return null;
+  const M=Math.max(L.a,L.b,L.c),D=[L.a/M,L.b/M,L.c/M],tm=p=>[p[0]*D[0],p[1]*D[1],p[2]*D[2]];
+  const S={c:[D[0]/2,D[1]/2,D[2]/2],rb:Math.hypot(...D)/2*1.25,spheres:[],lines:[],polys:[],labels:[]};
+  const cor=[];for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k2=0;k2<2;k2++)cor.push([i,j,k2]);
+  cor.forEach(p=>S.spheres.push({p:tm(p),r:.025,c:'#c9d3ea'}));
+  for(let i=0;i<2;i++)for(let j=0;j<2;j++){[[[0,i,j],[1,i,j]],[[i,0,j],[i,1,j]],[[i,j,0],[i,j,1]]].forEach(e=>S.lines.push({a:tm(e[0]),b:tm(e[1]),c:'rgba(147,160,189,.7)',w:1.2}))}
+  [[1.35,0,0,'#ff8a8a','x (a)'],[0,1.35,0,'#6be3a0','y (b)'],[0,0,1.35,'#8fa8ff','z (c)']].forEach(a=>{S.lines.push({a:[0,0,0],b:tm(a.slice(0,3)),c:a[3],w:2});S.labels.push({p:tm(a.slice(0,3)),t:a[4],c:a[3]})});
+  S.labels.push({p:[0,0,0],t:'O',c:'#fff'});
+  const fv=cor.map(p=>h*p[0]+k*p[1]+l*p[2]),mn=Math.min(...fv),mx=Math.max(...fv);
+  const edges=[];for(let i=0;i<2;i++)for(let j=0;j<2;j++)edges.push([[0,i,j],[1,i,j]],[[i,0,j],[i,1,j]],[[i,j,0],[i,j,1]]);
+  const g=[h,k,l],u=nrm3(crs3(g,Math.abs(g[0])<.9*Math.hypot(...g)?[1,0,0]:[0,1,0])),vv=crs3(g,u);
+  for(let m=Math.ceil(mn-1e-9);m<=Math.floor(mx+1e-9);m++){
+    const P=[];edges.forEach(e=>{const f0=dot(g,e[0])-m,f1=dot(g,e[1])-m;if(Math.abs(f0)<1e-9)P.push(e[0]);else if(Math.abs(f1)<1e-9)P.push(e[1]);else if(f0*f1<0){const t=f0/(f0-f1);P.push(e[0].map((v,i)=>v+t*(e[1][i]-v)))}});
+    const U=[];P.forEach(p=>{if(!U.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<1e-6))U.push(p)});if(U.length<3)continue;
+    const c0=[0,1,2].map(i=>U.reduce((s,p)=>s+p[i],0)/U.length);U.sort((p,q)=>Math.atan2(dot(p.map((v,i)=>v-c0[i]),vv),dot(p.map((v,i)=>v-c0[i]),u))-Math.atan2(dot(q.map((v,i)=>v-c0[i]),vv),dot(q.map((v,i)=>v-c0[i]),u)));
+    const hi=m===1;S.polys.push({pts:U.map(tm),fill:hi?'rgba(255,214,102,.38)':'rgba(92,200,255,.16)',stroke:hi?'#ffd666':'rgba(92,200,255,.65)',w:hi?2.5:1.2});
+  }
+  [[h,0,0,0],[k,1,0,1],[l,2,0,2]].forEach(([v,ax])=>{if(!v)return;const t=1/v,p=[0,0,0];p[ax]=t;S.spheres.push({p:tm(p),r:.035,c:'#ffd666'});S.labels.push({p:tm(p),t:['x','y','z'][ax]+'='+fracStr(t),c:'#ffd666'})});
+  const gA=[h/L.a,k/L.b,l/L.c],gg=dot(gA,gA),foot=gA.map(v=>v/gg/M);
+  S.lines.push({a:[0,0,0],b:foot,c:'#ff7bd5',w:3.5});S.labels.push({p:foot.map(v=>v/2),t:'d',c:'#ff7bd5'});
+  return S;
+}
+const crs3=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],nrm3=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)};
+const V2=Viewer($('c3b'),scene2);
+function draw2b(){
+  const cv=$('c2b'),d=fit(cv),x=cv.getContext('2d'),W=cv.width,H=cv.height;if(!W)return;x.clearRect(0,0,W,H);
+  const L=lat2(),[h,k,l]=hkl2(),cap=$('cap2b');x.font=`${13*d}px system-ui`;x.textAlign='center';x.textBaseline='middle';
+  if(L.sys==='hexagonal'||(!h&&!k&&!l)){cap.textContent=L.sys==='hexagonal'?'Drawings are available for orthogonal cells; hexagonal d-spacing is still calculated.':'';return}
+  const NX=2,NY=2,wa=L.a*NX,hb=L.b*NY,s=Math.min(W*.86/wa,H*.86/hb),ox=(W-wa*s)/2,oy=(H+hb*s)/2,P=(fx,fy)=>[ox+fx*L.a*s,oy-fy*L.b*s];
+  x.strokeStyle='rgba(147,160,189,.45)';x.lineWidth=1*d;for(let i=0;i<=NX;i++){const p=P(i,0),q=P(i,NY);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
+  for(let j=0;j<=NY;j++){const p=P(0,j),q=P(NX,j);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
+  for(let i=0;i<=NX;i++)for(let j=0;j<=NY;j++){const p=P(i,j);x.fillStyle='#c9d3ea';x.beginPath();x.arc(p[0],p[1],4*d,0,6.2832);x.fill()}
+  const clip=(m)=>{const pts=[],add=(a,b)=>{if(a>=-1e-9&&a<=NX+1e-9&&b>=-1e-9&&b<=NY+1e-9&&!pts.some(q=>Math.hypot(q[0]-a,q[1]-b)<1e-6))pts.push([a,b])};
+    if(k){add(0,m/k);add(NX,(m-h*NX)/k)}if(h){add(m/h,0);add((m-k*NY)/h,NY)}return pts.length>=2?pts:null};
+  if(!h&&!k){cap.textContent='h = k = 0: the planes are parallel to this layer (they cut the z axis only), so nothing is drawn here.';return}
+  const mr=Math.abs(h)*NX+Math.abs(k)*NY;
+  for(let m=-mr;m<=mr;m++){const q=clip(m);if(!q)continue;const hi=m===1;x.strokeStyle=hi?'#ffd666':'rgba(92,200,255,.8)';x.lineWidth=(hi?3.5:1.6)*d;const p0=P(...q[0]),p1=P(...q[1]);x.beginPath();x.moveTo(p0[0],p0[1]);x.lineTo(p1[0],p1[1]);x.stroke()}
+  if(!l){const g=[h/L.a,k/L.b],gg=g[0]**2+g[1]**2,ft=[g[0]/gg/L.a,g[1]/gg/L.b],p0=P(0,0),p1=P(...ft);x.strokeStyle='#ff7bd5';x.lineWidth=3.5*d;x.beginPath();x.moveTo(p0[0],p0[1]);x.lineTo(p1[0],p1[1]);x.stroke();x.fillStyle='#ff7bd5';x.fillText('d',(p0[0]+p1[0])/2+10*d,(p0[1]+p1[1])/2-10*d)}
+  cap.innerHTML=`Looking down the c axis: traces of the (${h} ${k} ${l}) planes in the z = 0 layer. The gold line is the plane with intercepts 1/h, 1/k.`+(l?' (d is drawn only when l = 0.)':'');
+}
+const allowC=(c,h,k,l)=>c==='P'?true:c==='I'?(h+k+l)%2===0:(((h%2)+2)%2===((k%2)+2)%2&&((k%2)+2)%2===((l%2)+2)%2);
+function update2(){
+  const L=lat2(),[h,k,l]=hkl2(),lam=+$('wl2').value,n=Math.max(1,+$('n2').value||1),cen=$('cen2').value;
+  V2.dirty=true;draw2b();
+  if(!h&&!k&&!l){$('r2').innerHTML='<div class="err">(hkl) cannot be (0 0 0)</div>';$('r2t').innerHTML='';return}
+  const d=dspacing(L,h,k,l);
+  const f={cubic:`1/d² = (h²+k²+l²)/a²  →  d = ${pr(L.a)} / √(${h*h+k*k+l*l}) `,tetragonal:`1/d² = (h²+k²)/a² + l²/c²`,orthorhombic:`1/d² = h²/a² + k²/b² + l²/c²`,hexagonal:`1/d² = (4/3)(h²+hk+k²)/a² + l²/c²`}[L.sys];
+  let s=step('d-spacing',`${f}<br>d(${h} ${k} ${l}) = <b>${pr(d,5)} Å</b>`);
+  const sn=n*lam/(2*d);
+  s+=step('Bragg angle',`nλ = 2d·sinθ → sinθ = ${n} × ${pr(lam)} / (2 × ${pr(d,5)}) = ${pr(sn,5)}<br>`+(sn<=1?`θ = <b>${pr(deg(Math.asin(sn)),5)}°</b> → 2θ = <b>${pr(2*deg(Math.asin(sn)),5)}°</b>`:'<span class="err">not reachable: nλ > 2d (use a shorter wavelength)</span>'));
+  const ok=allowC(cen,h,k,l);s+=step('Reflection allowed?',`${cen==='P'?'P lattice: all (hkl) allowed':cen==='I'?'I lattice: needs h+k+l even':'F lattice: needs h, k, l all odd or all even'} → (${h} ${k} ${l}) is <b class="${ok?'ok':'err'}">${ok?'allowed':'forbidden (systematic absence)'}</b>`);
+  $('r2').innerHTML=s;
+  out('r2t',[['d',pr(d,5)+' Å'],['1/d',pr(1/d,5)+' Å⁻¹']].concat(sn<=1?[['2θ',pr(2*deg(Math.asin(sn)),4)+'°']]:[]));
+  $('ix').value=h?fracStr(1/h):'inf';$('iy').value=k?fracStr(1/k):'inf';$('iz').value=l?fracStr(1/l):'inf';
+}
+['sys2','a2','b2','c2','cen2','wl2','h2','k2','l2','n2'].forEach(i=>$(i).addEventListener('input',update2));
+/* intercept method */
+function parseRat(sv){sv=String(sv).trim().toLowerCase();if(/^(inf|∞|infinity)$/.test(sv))return null;
+  let m=sv.match(/^(-?\d+)\s*\/\s*(\d+)$/);if(m)return[+m[1],+m[2]];
+  const v=parseFloat(sv);if(!isFinite(v))return undefined;for(let q=1;q<=12;q++){if(Math.abs(v*q-Math.round(v*q))<1e-6)return[Math.round(v*q),q]}return undefined}
+$('getHKL').onclick=()=>{
+  const names=['x','y','z'],raw=['ix','iy','iz'].map(i=>$(i).value),rt=raw.map(parseRat);
+  if(rt.some(r=>r===undefined||(r&&r[0]===0))){$('steps2').innerHTML='<div class="err">Use fractions like 1/2, whole numbers, or “inf”. An intercept cannot be 0 (shift the origin).</div>';return}
+  const recip=rt.map(r=>r===null?[0,1]:[r[1]*Math.sign(r[0]||1),Math.abs(r[0])]);  // 1/(n/d)=d/n
+  const L=recip.reduce((a,r)=>lcm(a,r[1]),1),ints=recip.map(r=>r[0]*(L/r[1])),G=ints.reduce((a,b)=>gcd(a,b),0)||1,hkl=ints.map(v=>v/G);
+  const tx=r=>r===null?'∞':r[1]===1?String(r[0]):r[0]+'/'+r[1],tr=r=>r[1]===1?String(r[0]):r[0]+'/'+r[1];
+  $('steps2').innerHTML=step('1 · Intercepts (in units of a, b, c)',rt.map((r,i)=>`${names[i]} = ${tx(r)}`).join(' &nbsp; '))+
+    step('2 · Take the reciprocals',recip.map((r,i)=>`1/${rt[i]===null?'∞':tx(rt[i])} = ${rt[i]===null?'0':tr(r)}`).join(' &nbsp; '))+
+    step('3 · Clear the fractions (× '+L+(G>1?', ÷ '+G:'')+')',`<b>(${hkl.join(' ')})</b>`+(hkl.some(v=>v<0)?' <span class="mu">(a negative index is written with a bar on top)</span>':''));
+  $('h2').value=hkl[0];$('k2').value=hkl[1];$('l2').value=hkl[2];update2();
+  $('ix').value=raw[0];$('iy').value=raw[1];$('iz').value=raw[2];
 };
-function onTab(t){if(t==='explore'){V3.dirty=true;draw2D()}}
-$('mel').value='Cu';setPreset();
+
+/* ============ TAB 3 : XRD indexing ============ */
+const ALLOW={sc:()=>true,bcc:(h,k,l)=>(h+k+l)%2===0,fcc:(h,k,l)=>h%2===k%2&&k%2===l%2,dia:(h,k,l)=>h%2===k%2&&k%2===l%2&&(h%2===1||(h+k+l)%4===0)};
+const TNAME={sc:'Simple cubic',bcc:'BCC',fcc:'FCC',dia:'Diamond cubic'};
+const FAM={};for(let h=0;h<=9;h++)for(let k=0;k<=h;k++)for(let l=0;l<=k;l++){const N=h*h+k*k+l*l;if(N>0&&N<=90)(FAM[N]=FAM[N]||[]).push([h,k,l])}
+function allowedList(t){const o=[];Object.keys(FAM).map(Number).sort((a,b)=>a-b).forEach(N=>{const m=FAM[N].filter(f=>ALLOW[t](...f));if(m.length)o.push({N,hkl:m})});return o}
+const ALL={};Object.keys(ALLOW).forEach(t=>ALL[t]=allowedList(t));
+const mult=f=>{const[h,k,l]=f,s=new Set([[h,k,l],[h,l,k],[k,h,l],[k,l,h],[l,h,k],[l,k,h]].map(p=>p.join()));return s.size*Math.pow(2,f.filter(v=>v).length)};
+const hklName=f=>f.join('');
+let PEAKS=[],RES=null,SEL=0;
+function parsePeaks(){
+  const txt=$('pk').value,lines=txt.split(/\n/).map(s=>s.trim()).filter(Boolean),o=[];
+  lines.forEach(ln=>{const nums=ln.split(/[\s,;]+/).map(parseFloat).filter(isFinite);if(nums.length){if(lines.length>1||nums.length===1)o.push({tt:nums[0],I:nums[1]});else nums.forEach(v=>o.push({tt:v}))}});
+  return o.filter(p=>p.tt>0&&p.tt<180).sort((a,b)=>a.tt-b.tt);
+}
+function analyse(){
+  PEAKS=parsePeaks();const lam=+$('wl3').value,aK=parseFloat($('ak3').value),ty=$('ty3').value;
+  if(PEAKS.length<1||!(lam>0)){RES=null;return}
+  const rows=PEAKS.map(p=>{const s=Math.sin(rad(p.tt/2));return{tt:p.tt,I:p.I,s2:s*s,d:lam/(2*s)}});rows.forEach(r=>r.ratio=r.s2/rows[0].s2);
+  const types=ty==='auto'?['fcc','bcc','sc','dia']:[ty],cands=[];
+  types.forEach(t=>{const Ls=ALL[t],Ns=Ls.map(q=>q.N);
+    const starts=aK>0?[Ns.reduce((b,n)=>Math.abs(n-(aK/rows[0].d)**2)<Math.abs(b-(aK/rows[0].d)**2)?n:b,Ns[0])]:Ns.slice(0,8);
+    starts.forEach(N0=>{let ok=true,err=0;const as=[];
+      for(const r of rows){const xx=r.ratio*N0;let bn=Ns[0];Ns.forEach(n=>{if(Math.abs(n-xx)<Math.abs(bn-xx))bn=n});const rel=Math.abs(xx-bn)/bn;if(rel>.025){ok=false;break}as.push(bn);err+=rel*rel}
+      if(!ok)return;for(let i=1;i<as.length;i++)if(as[i]<=as[i-1]){ok=false;break}if(!ok)return;
+      const miss=Ns.filter(n=>n<=as[as.length-1]&&!as.includes(n)).length,ai=rows.map((r,i)=>r.d*Math.sqrt(as[i])),am=ai.reduce((a,b)=>a+b,0)/ai.length;
+      cands.push({t,N0,as,err:Math.sqrt(err/rows.length),miss,a:am,sd:Math.sqrt(ai.reduce((s,v)=>s+(v-am)**2,0)/ai.length)})})});
+  const PRI={fcc:0,bcc:1,dia:2,sc:3};
+  cands.sort((p,q)=>p.miss-q.miss||(Math.abs(p.err-q.err)>1e-3?p.err-q.err:PRI[p.t]-PRI[q.t]));
+  RES={rows,cands,lam,pick:0};
+}
+function renderRes(){
+  if(!RES||!RES.cands.length){
+    $('verdict').innerHTML=PEAKS.length?'<div class="err">No cubic lattice type fits these peaks within tolerance. Check the wavelength and the peak positions, or the crystal may not be cubic (tetragonal, hexagonal… need other formulas).</div>':'<div class="err">Enter at least one peak.</div>';
+    $('ptab').innerHTML=PEAKS.length&&RES?'<tr><th>#</th><th>2θ (°)</th><th>d (Å)</th><th>sin²θ</th><th>ratio to peak 1</th></tr>'+RES.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${pr(r.tt,5)}</td><td>${pr(r.d,5)}</td><td>${pr(r.s2,5)}</td><td>${pr(r.ratio,4)}</td></tr>`).join(''):'';
+    $('alts').innerHTML='';$('one').innerHTML='';drawPlot();return}
+  const C=RES.cands[RES.pick],L=ALL[C.t];
+  RES.C=C;RES.hk=C.as.map(N=>L.find(q=>q.N===N).hkl);
+  $('verdict').innerHTML=`<div class="res" style="margin-top:0"><div><small>Lattice type</small><b>${TNAME[C.t]}</b></div><div><small>Lattice parameter a</small><b>${pr(C.a,5)} Å</b></div><div><small>Scatter of a (±)</small><b>${pr(C.sd,2)} Å</b></div><div><small>Peaks indexed</small><b>${RES.rows.length}</b></div></div>`+
+    (RES.cands.length>1&&RES.cands[1].miss===C.miss&&RES.cands[1].t!==C.t&&RES.cands[1].err<.01?`<p class="err">⚠ Ambiguous: ${TNAME[RES.cands[1].t]} fits as well. SC and BCC both give ratios 1:2:3:4:5:6 — only a line at ratio 7 (BCC has it, SC has a gap at 7 and jumps to 8) or the density (n atoms per cell) can decide. Add more peaks or check the alternatives table.</p>`:'')+`<p class="note">sin²θ ratios ${RES.rows.map(r=>pr(r.ratio,3)).join(' : ')} ≈ N ratios ${C.as.map(n=>n).join(' : ')} (N = h²+k²+l²) → ${TNAME[C.t]}.</p>`;
+  $('ptab').innerHTML='<tr><th>#</th><th>2θ (°)</th><th>d (Å)</th><th>sin²θ</th><th>ratio</th><th>N=h²+k²+l²</th><th>(hkl)</th><th>a = d·√N (Å)</th></tr>'+
+    RES.rows.map((r,i)=>`<tr class="clk ${i===SEL?'sel':''}" data-i="${i}"><td>${i+1}</td><td>${pr(r.tt,5)}</td><td>${pr(r.d,5)}</td><td>${pr(r.s2,5)}</td><td>${pr(r.ratio,4)}</td><td>${C.as[i]}</td><td><b class="gold">${RES.hk[i].map(f=>'('+hklName(f)+')').join(' / ')}</b></td><td>${pr(r.d*Math.sqrt(C.as[i]),5)}</td></tr>`).join('');
+  document.querySelectorAll('#ptab tr.clk').forEach(tr=>tr.onclick=()=>{SEL=+tr.dataset.i;renderRes()});
+  $('alts').innerHTML='<table><tr><th>Type</th><th>first N</th><th>missing allowed peaks</th><th>a (Å)</th><th></th></tr>'+RES.cands.slice(0,6).map((c,i)=>`<tr class="clk ${i===RES.pick?'sel':''}" data-c="${i}"><td>${TNAME[c.t]}</td><td>${c.N0}</td><td>${c.miss}</td><td>${pr(c.a,4)}</td><td>${i===0?'best':''}</td></tr>`).join('')+'</table><p class="note">“Missing allowed peaks” = reflections the lattice type should show in this range but that are not in your list. Fewer is better. Click a row to test another interpretation.</p>';
+  document.querySelectorAll('#alts tr.clk').forEach(tr=>tr.onclick=()=>{RES.pick=+tr.dataset.c;renderRes()});
+  if(SEL>=RES.rows.length)SEL=0;
+  const r=RES.rows[SEL],N=C.as[SEL],hk=RES.hk[SEL];
+  $('one').innerHTML=step('Peak '+(SEL+1)+': 2θ = '+pr(r.tt,5)+'°',`θ = ${pr(r.tt/2,5)}°, sinθ = ${pr(Math.sqrt(r.s2),5)}`)+
+    step('1 · Bragg’s law → d',`d = λ / (2·sinθ) = ${pr(RES.lam)} / (2 × ${pr(Math.sqrt(r.s2),5)}) = <b>${pr(r.d,5)} Å</b>`)+
+    step('2 · N from the ratio',`sin²θ / sin²θ₁ = ${pr(r.s2,5)} / ${pr(RES.rows[0].s2,5)} = ${pr(r.ratio,4)}<br>N = ratio × N₁ = ${pr(r.ratio,4)} × ${C.N0} = ${pr(r.ratio*C.N0,4)} ≈ <b>${N}</b> <span class="mu">(N₁ = ${C.N0}: first allowed line of ${TNAME[C.t]})</span>`)+
+    step('3 · Read hkl from N = h²+k²+l²',`${N} = ${hk.map(f=>f.map(v=>v+'²').join(' + ')).join('  or  ')} → <b class="gold">${hk.map(f=>'{'+hklName(f)+'}').join(' / ')}</b>`+
+      `<br><span class="mu">${TNAME[C.t]} rule: ${{sc:'all hkl allowed',bcc:'h+k+l even',fcc:'h,k,l all odd or all even',dia:'FCC rule and (all odd, or h+k+l = 4n)'}[C.t]}</span>`)+
+    step('4 · Check with a',`a = d·√N = ${pr(r.d,5)} × √${N} = <b>${pr(r.d*Math.sqrt(N),5)} Å</b>`);
+  drawPlot();
+}
+function drawPlot(){
+  const cv=$('c3p'),d=fit(cv),x=cv.getContext('2d'),W=cv.width,H=cv.height;if(!W)return;x.clearRect(0,0,W,H);if(!RES)return;
+  const rows=RES.rows,t0=Math.max(0,Math.floor(rows[0].tt/10)*10-10),t1=Math.min(180,Math.ceil(rows[rows.length-1].tt/10)*10+10),L=44*d,R=W-14*d,T=34*d,B=H-30*d,X=t=>L+(R-L)*(t-t0)/(t1-t0);
+  x.font=`${12*d}px system-ui`;x.textAlign='center';x.fillStyle='#93a0bd';x.strokeStyle='#2a3550';x.lineWidth=d;
+  x.beginPath();x.moveTo(L,B);x.lineTo(R,B);x.stroke();for(let t=t0;t<=t1;t+=10){x.fillText(t,X(t),B+14*d);x.beginPath();x.moveTo(X(t),B);x.lineTo(X(t),B+4*d);x.stroke()}x.fillText('2θ (°)',R-20*d,B+14*d);
+  const mx=Math.max(...rows.map(r=>r.I||0))||1;
+  rows.forEach((r,i)=>{const h=(B-T)*(r.I?(.25+.75*r.I/mx):.7),px=X(r.tt);x.strokeStyle=i===SEL?'#ffd666':'#5cc8ff';x.lineWidth=(i===SEL?4:3)*d;x.beginPath();x.moveTo(px,B);x.lineTo(px,B-h);x.stroke();
+    x.fillStyle=i===SEL?'#ffd666':'#e6ebf5';x.fillText(RES.hk?'('+hklName(RES.hk[i][0])+')':'',px,B-h-10*d);r.px=px});
+}
+$('c3p').addEventListener('click',e=>{if(!RES)return;const rc=e.target.getBoundingClientRect(),px=(e.clientX-rc.left)*(e.target.width/rc.width);let b=0,bd=1e9;RES.rows.forEach((r,i)=>{const dd=Math.abs(r.px-px);if(dd<bd){bd=dd;b=i}});SEL=b;renderRes()});
+function runAnalysis(){analyse();SEL=0;renderRes()}
+['pk','wl3','ty3','ak3'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='wl3')$('wls3').value='';runAnalysis()}));
+$('wls3').innerHTML='<option value="">Custom</option>'+Object.keys(WL).map(k=>`<option>${k}</option>`).join('');$('wls3').onchange=()=>{if(WL[$('wls3').value]){$('wl3').value=WL[$('wls3').value];runAnalysis()}};
+const EX={cu:['43.30\n50.43\n74.13\n89.93\n95.14',1.5406],fe:['44.67\n65.02\n82.33\n98.94\n116.4',1.5406],si:['28.44\n47.30\n56.12\n69.13\n76.38\n88.03',1.5406],po:['26.51\n37.85\n46.81\n54.60\n61.70\n68.35\n80.88',1.5406]};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const e=EX[b.dataset.ex];$('pk').value=e[0];$('wl3').value=e[1];$('ak3').value='';$('ty3').value='auto';runAnalysis()});
+$('show3d').onclick=()=>{if(!RES||!RES.C)return;const hk=RES.hk[SEL][0],a=RES.C.a;$('sys2').value='cubic';$('a2').value=+a.toPrecision(6);$('cen2').value={sc:'P',bcc:'I',fcc:'F',dia:'F'}[RES.C.t];$('h2').value=hk[0];$('k2').value=hk[1];$('l2').value=hk[2];$('wl2').value=$('wl3').value;update2();go('t2')};
+/* prediction */
+function predict(){
+  const t=$('pt').value,a=+$('pa').value,mx=+$('pm').value,lam=+$('wl3').value,rows=[];
+  ALL[t].forEach(q=>{const d=a/Math.sqrt(q.N),s=lam/(2*d);if(s<=1){const tt=2*deg(Math.asin(s));if(tt<=mx)rows.push({N:q.N,hkl:q.hkl,d,tt,m:q.hkl.reduce((z,f)=>z+mult(f),0)})}});
+  $('ptab2').innerHTML='<tr><th>N</th><th>{hkl}</th><th>d (Å)</th><th>2θ (°)</th><th>multiplicity</th></tr>'+rows.map(r=>`<tr><td>${r.N}</td><td>${r.hkl.map(f=>'{'+hklName(f)+'}').join(' / ')}</td><td>${pr(r.d,5)}</td><td>${pr(r.tt,5)}</td><td>${r.m}</td></tr>`).join('');
+  return rows;
+}
+['pt','pa','pm','wl3'].forEach(i=>$(i).addEventListener('input',predict));
+$('sendPk').onclick=()=>{const r=predict();$('pk').value=r.map(q=>pr(q.tt,5)+','+q.m).join('\n');$('ak3').value='';$('ty3').value='auto';runAnalysis();window.scrollTo({top:0,behavior:'smooth'})};
+/* tabs */
+function go(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  VIEWERS.forEach(o=>o.V.dirty=true);setTimeout(()=>{draw2a();draw2b();drawPlot();VIEWERS.forEach(o=>o.V.dirty=true)},30)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+$('mel').value='Cu';setPreset();update2();runAnalysis();predict();
 </script>
 </body>
 </html>
