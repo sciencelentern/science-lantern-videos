@@ -53,3 +53,24 @@ Sur le CO₂, nucléaire (12 g/kWh) et éolien (11 g) sont presque à égalité.
 Sources : GIEC AR5 (2014) Annexe III ; GIEC SR1.5 (2018) ; Posiva (Onkalo) ; Cour des comptes (2020), « La filière EPR » ; Markandya & Wilkinson, The Lancet 370, 979 (2007)
 Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
 #shorts #nucleaire #energie #ecologie #debat
+
+## fr-10_tgv-voiture-avion-co2_FR_9x16.mp4
+**Titre :** TGV, voiture ou avion : qui émet le plus de CO₂ ? 🚄✈️🚗
+En g de CO₂e par km et par passager : voiture essence (seul) ≈ 220 g, avion court-courrier ≈ 125 à 260 g (selon qu'on compte les traînées), TGV ≈ 3,5 g. Des dizaines de fois moins ! Rails, centaines de passagers, électricité peu carbonée.
+Sources : SNCF Voyageurs, comparateur modal (Base Empreinte ADEME) ; ADEME (voiture, avion avec traînées)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #train #climat #co2 #ecologie
+
+## fr-11_pourquoi-on-voit-son-souffle-en-hiver_FR_9x16.mp4
+**Titre :** Pourquoi on voit son souffle en hiver ? 🥶☁️
+Ton souffle (≈ 35 °C) est chargé de vapeur d'eau invisible. L'air froid en contient beaucoup moins : la vapeur se condense en milliards de gouttelettes. Un mini-nuage !
+Sources : pression de vapeur saturante (Clausius-Clapeyron) ; Météo-France, formation des nuages et du brouillard
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #hiver #science #physique
+
+## fr-12_pourquoi-le-chocolat-blanchit_FR_9x16.mp4
+**Titre :** Chocolat tout blanc : pas moisi ! 🍫
+Deux causes : le beurre de cacao qui fond puis recristallise en surface, ou l'humidité (frigo) qui dissout le sucre, qui recristallise. Il reste comestible. Garde-le au sec, vers 15–18 °C.
+Source : Lonchampt & Hartel, Eur. J. Lipid Sci. Technol. 106, 241 (2004)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #chocolat #noel #science #astuce

@@ -21,6 +21,9 @@ GREEN_ = "#2ED573"
 
 
 class FrShort(YouthShort):
+    def T(self, s, size=60, color=WHITE, weight=HEAVY):
+        return self.fit(super().T(s, size, color, weight), 8.4)
+
     CAP_LEN = 28
 
     def setup_lecture(self):
