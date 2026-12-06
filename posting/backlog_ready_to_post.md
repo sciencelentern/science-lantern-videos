@@ -74,3 +74,9 @@ Deux causes : le beurre de cacao qui fond puis recristallise en surface, ou l'hu
 Source : Lonchampt & Hartel, Eur. J. Lipid Sci. Technol. 106, 241 (2004)
 Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
 #shorts #chocolat #noel #science #astuce
+
+---
+## Status (Dec 6)
+Scheduled in Buffer (YT 18:00 / TikTok 18:30 Paris): Dec 6 fr-05 · Dec 7 fr-07 · Dec 8 fr-10 · Dec 9 fr-08 · Dec 10 fr-09 · Dec 11 fr-12 · Dec 12 fr-01 · Dec 13 fr-02.
+Still unscheduled: fr-03, fr-04, fr-06, fr-11.
+English moved back to stock: youth-03 onion, youth-04 popcorn, youth-05 brain freeze, youth-06 knuckles, youth-07 voice, youth-18 Geminids (time-sensitive: peak 13–14 Dec).
