@@ -80,3 +80,19 @@ Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O.
 Scheduled in Buffer (YT 18:00 / TikTok 18:30 Paris): Dec 6 fr-05 · Dec 7 fr-07 · Dec 8 fr-10 · Dec 9 fr-08 · Dec 10 fr-09 · Dec 11 fr-12 · Dec 12 fr-01 · Dec 13 fr-02.
 Still unscheduled: fr-03, fr-04, fr-06, fr-11.
 English moved back to stock: youth-03 onion, youth-04 popcorn, youth-05 brain freeze, youth-06 knuckles, youth-07 voice, youth-18 Geminids (time-sensitive: peak 13–14 Dec).
+
+## fr-13_pourquoi-du-sel-sur-les-routes_FR_9x16.mp4
+**Titre :** Pourquoi on met du sel sur les routes ? 🧂❄️
+Le sel ne chauffe rien : il se dissout dans la fine couche d'eau sur la glace, et l'eau salée gèle beaucoup plus bas (jusqu'à −21 °C en théorie, efficace jusqu'à ≈ −10 °C en pratique). Le prix : corrosion des voitures et des ponts, plantes abîmées.
+Sources : diagramme de phases NaCl–H₂O (eutectique −21,1 °C, 23,3 % NaCl) ; cryoscopie ; corrosion par les chlorures
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #hiver #chimie #science #route
+
+## fr-14_baisser-le-chauffage-de-1-degre_FR_9x16.mp4
+**Titre :** −1 °C de chauffage = −7 % d'énergie 🌡️
+La maison perd sa chaleur par les murs, fenêtres et toit, d'autant plus que l'écart avec l'extérieur est grand. L'ADEME conseille 19 °C dans les pièces à vivre, 16–17 °C la nuit. Le chauffage ≈ 2/3 de l'énergie d'un foyer.
+Sources : ADEME / info.gouv.fr (−1 °C ≈ −7 % par an ; 19 °C ; chauffage ≈ 2/3)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #chauffage #economiesdenergie #ecologie #hiver
+
+Dec 7: fr-04 scheduled for Dec 14 (YT 18:30, TikTok 19:00 Paris).
