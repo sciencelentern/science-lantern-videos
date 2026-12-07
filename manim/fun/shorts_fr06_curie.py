@@ -98,7 +98,7 @@ class ShortFrCurie(FrShort):
         self.scene("decouverte", "04", (210, 330), 1.45, 1.65, "1898",
                    extra=[(0.35, self.chip("polonium (Po)", SKY, BLACK, 46, DOWN * 3.6)),
                           (0.65, self.chip("radium (Ra)", "#2ED573", BLACK, 46, DOWN * 4.8))])
-        self.scene("nobel", "03", (300, 300), 2.0, 2.2, None,
+        self.scene("nobel", "03", (350, 365), 2.5, 2.7, None,
                    extra=[(0.05, self.chip("1903 · Nobel de physique", SUN, BLACK, 42, UP * 5.4)),
                           (0.62, self.chip("1911 · Nobel de chimie", SUN, BLACK, 42, UP * 4.2))])
         self.scene("sorbonne", "08", (256, 330), 1.1, 1.25, "1906 · 1re femme prof à la Sorbonne")
