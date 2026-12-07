@@ -96,3 +96,10 @@ Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O.
 #shorts #chauffage #economiesdenergie #ecologie #hiver
 
 Dec 7: fr-04 scheduled for Dec 14 (YT 18:30, TikTok 19:00 Paris).
+
+## fr-15_marie-curie-du-hangar-au-pantheon_FR_9x16.mp4
+**Titre :** Marie Curie : du hangar au Panthéon ⚛️
+Ses cahiers sont encore radioactifs aujourd'hui ! 1891 : de Varsovie à Paris. 1898 : polonium et radium, découverts dans un hangar. 1903 : 1re femme prix Nobel ; 1911 : un 2e Nobel, seule. 1906 : 1re femme à enseigner à la Sorbonne. 1914 : les « petites Curies ». 1995 : le Panthéon.
+Sources : Musée Curie ; nobelprize.org ; BnF (manuscrits Curie) ; Centre des monuments nationaux
+Illustrations et voix générées par IA (Perchance). · The Science Lantern · O. Dabou, PhD
+#shorts #mariecurie #histoire #science #femmesdesciences
