@@ -74,7 +74,7 @@ class ShortFrSapin(FrShort):
             self.sfx("pop_long", -8)
             self.pop(v, sound=None); self.pop(l, sound=None)
             self.until(tr, 0.7)
-            self.pop(self.chip("plastique issu du pétrole", SUN, BLACK, 38, UP * 1.6 + RIGHT * 1.25), sound="pop_bubble")
+            self.pop(self.chip("plastique issu du pétrole", SUN, BLACK, 36, UP * 4.38), sound="pop_bubble")
         with self.say("real") as tr:
             b2, v2, l2 = bar(2, 3.5, G_, "naturel", "broyé")
             self.play(GrowFromEdge(b2, DOWN), run_time=0.6)
