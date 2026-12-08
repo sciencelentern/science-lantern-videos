@@ -103,3 +103,10 @@ Ses cahiers sont encore radioactifs aujourd'hui ! 1891 : de Varsovie à Paris. 1
 Sources : Musée Curie ; nobelprize.org ; BnF (manuscrits Curie) ; Centre des monuments nationaux
 Illustrations et voix générées par IA (Perchance). · The Science Lantern · O. Dabou, PhD
 #shorts #mariecurie #histoire #science #femmesdesciences
+
+## fr-16_comment-les-francais-ont-invente-le-metre_FR_9x16.mp4
+**Titre :** Comment les Français ont inventé le mètre 📏
+Avant 1789 : des centaines d'unités différentes en France. 1791 : l'Académie définit le mètre comme 1/10 000 000 de la distance du pôle Nord à l'équateur. 1792–1798 : Delambre et Méchain mesurent la méridienne Dunkerque–Barcelone par triangulation. 1799 : le mètre étalon en platine. 1875 : Convention du Mètre, 17 pays. Depuis 1983 : défini par la vitesse de la lumière (1/299 792 458 s).
+Sources : Ken Alder, « Mesurer le monde » ; BIPM ; Archives nationales ; mètre étalon du 36 rue de Vaugirard (Paris)
+Illustrations et voix générées par IA (Perchance). · The Science Lantern · O. Dabou, PhD
+#shorts #histoire #science #paris #metre
