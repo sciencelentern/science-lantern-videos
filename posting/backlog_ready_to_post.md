@@ -110,3 +110,19 @@ Avant 1789 : des centaines d'unités différentes en France. 1791 : l'Académie 
 Sources : Ken Alder, « Mesurer le monde » ; BIPM ; Archives nationales ; mètre étalon du 36 rue de Vaugirard (Paris)
 Illustrations et voix générées par IA (Perchance). · The Science Lantern · O. Dabou, PhD
 #shorts #histoire #science #paris #metre
+
+## fr-17_sapin-naturel-ou-artificiel_FR_9x16.mp4
+**Titre :** Sapin naturel ou artificiel : lequel est le plus écolo ? 🎄
+Pour un sapin de 2 m : artificiel ≈ 40 kg CO₂e (surtout la fabrication) ; vrai sapin ≈ 3,5 kg s'il est broyé, replanté ou brûlé, mais ≈ 16 kg en décharge (méthane). 40 kg ÷ 10 ans ≈ 4 kg/an : il faut garder le sapin en plastique au moins 10 ans pour faire jeu égal ; l'ADEME conseille même 20 ans. Le bon réflexe : un sapin cultivé en France, près de chez soi, déposé en point de collecte.
+Sources : Carbon Trust (empreinte d'un sapin de 2 m) ; ADEME, agirpourlatransition.ademe.fr (Noël écologique)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #noel #sapin #ecologie #climat
+TikTok : Sapin naturel ou en plastique : lequel pollue le plus ? 🎄 La réponse dépend de combien d'années tu le gardes ! Team naturel ou team plastique ? 👇 #noel #sapin #ecologie #lesavaistu #apprendresurtiktok
+
+## fr-18_pourquoi-les-lunettes-font-de-la-buee_FR_9x16.mp4
+**Titre :** Pourquoi tes lunettes font de la buée en hiver ? 👓
+L'air contient de la vapeur d'eau invisible ; plus il est froid, moins il peut en garder. Quand l'air chaud touche un verre froid, il se refroidit sous son point de rosée et la vapeur se condense en gouttelettes : la buée. À 20 °C et 50 % d'humidité, le point de rosée est d'environ 9 °C. Même chose pour les vitres en hiver et le miroir après la douche.
+Sources : thermodynamique de l'air humide (point de rosée) ; formule de Magnus (20 °C, 50 % HR → ≈ 9,3 °C)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #science #physique #hiver #lunettes
+TikTok : Tu rentres du froid et tes lunettes deviennent toutes blanches 👓😶‍🌫️ Voilà pourquoi ! Toi aussi ça t'arrive ? 👇 #lunettes #hiver #science #physique #lesavaistu #apprendresurtiktok
