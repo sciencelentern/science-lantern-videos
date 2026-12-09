@@ -41,7 +41,16 @@ class EdgeTTSService(SpeechService):
         comm = edge_tts.Communicate(input_text, self.voice, rate=self.rate, pitch=self.pitch, proxy=proxy)
         out = Path(cache_dir) / audio_path
         raw = out.with_suffix(".raw.mp3")
-        asyncio.run(comm.save(str(raw)))
+        for attempt in range(4):           # the free endpoint sometimes drops a voice for a moment
+            try:
+                asyncio.run(comm.save(str(raw)))
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                import time
+                time.sleep(4 * (attempt + 1))
+                comm = edge_tts.Communicate(input_text, self.voice, rate=self.rate, pitch=self.pitch, proxy=proxy)
         # Edge pads clips with silence; trim both ends so scenes stay tight.
         trim = "silenceremove=start_periods=1:start_threshold=-50dB"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",

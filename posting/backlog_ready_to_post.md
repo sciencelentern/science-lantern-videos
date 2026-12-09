@@ -142,3 +142,33 @@ Sources : ADEME (citée par La Poste, « Consofute ») ; fiches produits relevé
 Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
 #shorts #noel #energie #led #ecologie
 TikTok : Ta guirlande allumée tout décembre, ça consomme combien ? 🎄💡 LED vs ampoules classiques : 6 à 7 fois moins ! Team LED ou old school ? 👇 #noel #guirlande #energie #lesavaistu #apprendresurtiktok
+
+## Story Shorts (style minimaliste, personnages en bâtons)
+
+### story-01_le-sourire-est-contagieux_FR_9x16.mp4
+**Titre :** La chose la moins chère du monde 🙂
+Quand quelqu'un te sourit, les muscles de ton visage imitent son sourire automatiquement, sans que tu t'en rendes compte, en moins d'une seconde. Un sourire, ça se transmet. Essaie aujourd'hui !
+Sources : Dimberg, Thunberg & Elmehed, Psychological Science 11, 86–89 (2000) ; Dimberg & Thunberg, Scand. J. Psychol. 39, 39–45 (1998)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #sourire #psychologie #science #bienetre
+
+### story-01_al-ibtisama-sadaqa_AR_9x16.mp4
+**العنوان:** أرخص حاجة في الدنيا 🙂
+لما حد يبتسملك، عضلات وشّك بتقلّد ابتسامته من غير ما تاخد بالك، في أقل من ثانية. والنبي ﷺ قال: «تبسُّمك في وجه أخيك لك صدقة». جرّبها النهارده!
+المصادر: Dimberg et al., Psychological Science (2000) ؛ Dimberg & Thunberg (1998) ؛ سنن الترمذي 1956
+رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
+#shorts #ابتسامة #صدقة #علم #علم_النفس
+
+### story-02_dormir-avant-un-examen_FR_9x16.mp4
+**Titre :** Nuit blanche avant l'examen ? Mauvaise idée 😴
+Pendant le sommeil, le cerveau rejoue ce qu'on a appris et le consolide dans la mémoire. Ceux qui dorment après avoir révisé se souviennent mieux. Recommandation : 7 à 9 h pour les jeunes adultes.
+Sources : Diekelmann & Born, Nature Reviews Neuroscience 11, 114–126 (2010) ; Hirshkowitz et al., Sleep Health 1, 40–43 (2015)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #examen #sommeil #etudiant #memoire
+
+### story-02_al-nawm-qabl-al-imtihan_AR_9x16.mp4
+**العنوان:** بتسهر قبل الامتحان؟ 😴
+وانت نايم، مخك بيراجع اللي ذاكرته وبيثبّته في الذاكرة. اللي بينام بعد المذاكرة بيفتكر أحسن. نام من 7 لـ 9 ساعات.
+المصادر: Diekelmann & Born, Nature Reviews Neuroscience (2010) ؛ Hirshkowitz et al., Sleep Health (2015)
+رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
+#shorts #امتحانات #نوم #مذاكرة #طلاب
