@@ -146,10 +146,11 @@ class ShortFrGuirlandes(FrShort):
 
         with self.say("hours") as tr:
             self.pop(self.emo("calendar", 2.2).move_to(UP * 3.6), sound="pop_bubble")
-            num = DecimalNumber(0, num_decimal_places=0, font_size=150, color=SUN).move_to(UP * 0.6)
-            unit = self.T("heures", 60, WHITE).next_to(num, DOWN, buff=0.3)
+            vt = ValueTracker(0)
+            num = always_redraw(lambda: self.T(str(int(round(vt.get_value()))), 150, SUN).move_to(UP * 0.6))
+            unit = self.T("heures", 60, WHITE).move_to(DOWN * 0.9)
             self.add(num, unit)
-            self.play(ChangeDecimalToValue(num, 178), run_time=1.6, rate_func=smooth)
+            self.play(vt.animate.set_value(178), run_time=1.6, rate_func=smooth)
             self.sfx("pop_hard", -8)
             self.until(tr, 0.6)
             self.pop(self.chip("pendant les fêtes (ADEME)", SKY, BLACK, 42, DOWN * 2.8), sound="pop_bubble")
@@ -182,7 +183,7 @@ class ShortFrGuirlandes(FrShort):
             self.pop(self.T("≈ 0,9 kWh", 48, G_).next_to(b2, UP, buff=0.2), sound=None)
             self.pop(self.T("LED 5 W", 38, WHITE).next_to(b2, DOWN, buff=0.25), sound=None)
             self.until(tr, 0.8)
-            self.pop(self.chip("6 à 7 fois moins !", SUN, BLACK, 46, RIGHT * 1.95 + UP * 1.2), sound="pop_hard")
+            self.pop(self.chip("6 à 7× moins !", SUN, BLACK, 40, RIGHT * 1.95 + UP * 0.8), sound="pop_hard")
         self.wipe()
 
         with self.say("why") as tr:

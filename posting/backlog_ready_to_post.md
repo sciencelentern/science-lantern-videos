@@ -126,3 +126,19 @@ Sources : thermodynamique de l'air humide (point de rosée) ; formule de Magnus 
 Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
 #shorts #science #physique #hiver #lunettes
 TikTok : Tu rentres du froid et tes lunettes deviennent toutes blanches 👓😶‍🌫️ Voilà pourquoi ! Toi aussi ça t'arrive ? 👇 #lunettes #hiver #science #physique #lesavaistu #apprendresurtiktok
+
+## fr-19_douche-ou-bain_FR_9x16.mp4
+**Titre :** Douche ou bain : lequel consomme le plus d'eau ? 🚿🛁
+Un bain : au moins 150 L, souvent jusqu'à 200 L. Une douche = débit × durée : 5 min avec un pommeau économe (≈ 7 L/min) ≈ 35 L ; avec un pommeau classique (≈ 12 L/min) ≈ 60 L. Mais 15 min sous un pommeau classique = 180 L, autant qu'un bain ! Le bon combo : 5 minutes + pommeau économe (et moins d'eau chaude = moins d'énergie).
+Sources : ADEME, agirpourlatransition.ademe.fr (bain ≥ 150 L, jusqu'à 200 L ; douche rapide ≈ 35 L avec pommeau économe) ; débits typiques des pommeaux
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #eau #ecologie #astuce #science
+TikTok : Douche ou bain ? 🚿🛁 Le bain consomme plus… sauf si tu restes 15 minutes sous la douche 😳 Tu restes combien de temps ? 👇 #eau #ecologie #astuce #lesavaistu #apprendresurtiktok
+
+## fr-20_guirlandes-led-ou-classiques_FR_9x16.mp4
+**Titre :** Guirlande de Noël : LED ou ampoules classiques ? 🎄💡
+Selon une étude de l'ADEME, les guirlandes restent allumées ≈ 178 h pendant les fêtes. 100 ampoules à incandescence ≈ 33 W ; 100 LED ≈ 3 à 9 W. Sur la saison : 33 W × 178 h ≈ 5,9 kWh, contre ≈ 0,9 kWh pour une LED de 5 W : 6 à 7 fois moins. L'incandescence perd l'essentiel de son énergie en chaleur.
+Sources : ADEME (citée par La Poste, « Consofute ») ; fiches produits relevées par JeChange ; calcul énergie = puissance × durée
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #noel #energie #led #ecologie
+TikTok : Ta guirlande allumée tout décembre, ça consomme combien ? 🎄💡 LED vs ampoules classiques : 6 à 7 fois moins ! Team LED ou old school ? 👇 #noel #guirlande #energie #lesavaistu #apprendresurtiktok
