@@ -172,3 +172,31 @@ Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O.
 المصادر: Diekelmann & Born, Nature Reviews Neuroscience (2010) ؛ Hirshkowitz et al., Sleep Health (2015)
 رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
 #shorts #امتحانات #نوم #مذاكرة #طلاب
+
+### story-03_un-verre-d-eau_FR_9x16.mp4
+**Titre :** Fatigué et pas concentré ? 💧
+Perdre environ 2 % de l'eau de ton corps peut déjà diminuer ton attention et ta mémoire immédiate, surtout quand il fait chaud ou après le sport. Le réflexe : un verre d'eau, sans attendre d'avoir très soif.
+Sources : Adan, J. Am. Coll. Nutr. 31, 71–78 (2012) ; Lieberman, J. Am. Coll. Nutr. 26, 555S–561S (2007)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #eau #concentration #sante #science
+
+### story-03_kobayet-maya_AR_9x16.mp4
+**العنوان:** تعبان ومش مركز؟ 💧
+لو جسمك خسر حوالي 2٪ من المية اللي فيه، تركيزك وذاكرتك القصيرة ممكن يقلوا، خصوصًا في الحر أو بعد الرياضة. الحل: كباية مية، ومتستناش لحد ما تعطش أوي.
+المصادر: Adan, J. Am. Coll. Nutr. (2012) ؛ Lieberman, J. Am. Coll. Nutr. (2007)
+رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
+#shorts #مية #تركيز #صحة #علم
+
+### story-04_marcher-apres-manger_FR_9x16.mp4
+**Titre :** Après manger, direction le canapé ? 🚶
+Après un repas, le sucre dans le sang monte. Une marche légère fait baisser ce pic par rapport à rester assis : les muscles utilisent ce sucre comme carburant. Le mieux : juste après le repas, même quelques minutes comptent.
+Sources : Buffey et al., Sports Medicine 52, 1765–1787 (2022) ; méta-analyse Sports Medicine (2023), PMID 36715875
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #sante #marche #glycemie #science
+
+### story-04_el-mashy-baad-el-akl_AR_9x16.mp4
+**العنوان:** بعد الأكل على الكنبة على طول؟ 🚶
+بعد الوجبة السكر في الدم بيعلى. مشية خفيفة بتقلل الارتفاع ده مقارنة بالقعدة، لأن العضلات بتستعمل السكر كوقود. والأحسن تتمشى بعد الأكل على طول، حتى كام دقيقة بيفرقوا.
+المصادر: Buffey et al., Sports Medicine (2022) ؛ Sports Medicine (2023), PMID 36715875
+رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
+#shorts #صحة #مشي #سكر #علم
