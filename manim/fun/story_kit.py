@@ -13,6 +13,14 @@ from lecture_kit import LectureScene  # noqa: E402
 from edge_service import EdgeTTSService  # noqa: E402
 from halal_audio import halal_sfx  # noqa: E402
 from branding import play_outro  # noqa: E402
+import re  # noqa: E402
+
+TASHKEEL = re.compile("[\u064B-\u0652\u0670]")
+
+
+def plain(s):
+    """On-screen Arabic is written without tashkeel; only the narration text carries it."""
+    return TASHKEEL.sub("", s)
 
 SFX = Path(__file__).resolve().parents[2] / "assets" / "sfx"
 
@@ -138,6 +146,7 @@ class StoryShort(LectureScene):
         """lines: list of strings; wrap the key word in *stars* to colour it orange."""
         rows = VGroup()
         for ln in lines:
+            ln = plain(ln)
             markup = ""
             for k, part in enumerate(ln.split("*")):
                 part = part.replace("&", "&amp;").replace("<", "&lt;")
@@ -203,5 +212,5 @@ class StoryShort(LectureScene):
         for m in self.mobjects:
             m.clear_updaters()
         rtl = self.LANG == "ar"
-        play_outro(self, self.SOURCES, portrait=True, hold=hold,
+        play_outro(self, [plain(x) for x in self.SOURCES], portrait=True, hold=hold,
                    heading="المصادر" if rtl else "Sources", font=self.FONT if rtl else "Inter", rtl=rtl)
