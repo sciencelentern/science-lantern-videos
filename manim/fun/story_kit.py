@@ -147,6 +147,8 @@ class StoryShort(LectureScene):
         rows = VGroup()
         for ln in lines:
             ln = plain(ln)
+            if self.LANG == "ar":
+                ln = "\u200f" + ln          # RLM: keep the line right-to-left even when it starts with a number
             markup = ""
             for k, part in enumerate(ln.split("*")):
                 part = part.replace("&", "&amp;").replace("<", "&lt;")
