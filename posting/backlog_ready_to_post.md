@@ -200,3 +200,17 @@ Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O.
 المصادر: Buffey et al., Sports Medicine (2022) ؛ Sports Medicine (2023), PMID 36715875
 رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
 #shorts #صحة #مشي #سكر #علم
+
+### story-05_reviser-en-se-testant_FR_9x16.mp4
+**Titre :** Tu relis ton cours 3 fois… et tu oublies tout ? 📚
+Relire donne l'impression de savoir, mais c'est une illusion. Te tester (fermer le cahier et écrire ce dont tu te souviens) fixe beaucoup mieux : une semaine plus tard, environ 61 % retenus contre 40 % en relisant seulement.
+Sources : Roediger & Karpicke, « Test-enhanced learning », Psychological Science 17, 249–255 (2006)
+Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O. Dabou, PhD
+#shorts #revisions #examen #etudiant #memoire
+
+### story-05_ikhtabir-nafsak_AR_9x16.mp4
+**العنوان:** بتقرا الدرس 3 مرات… وبتنسى كل حاجة؟ 📚
+القراية بتديك إحساس إنك فاهم، بس ده خداع. اختبر نفسك: اقفل الكشكول واكتب كل اللي فاكره. بعد أسبوع، اللي اختبروا نفسهم افتكروا حوالي 61٪ مقابل 40٪ للي قروا بس.
+المصادر: Roediger & Karpicke, Psychological Science 17, 249–255 (2006)
+رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
+#shorts #مذاكرة #امتحانات #طلاب #ذاكرة
