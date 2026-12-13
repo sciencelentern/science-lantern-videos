@@ -25,6 +25,6 @@ for name in (sys.argv[1:] or tr):
         st=ss[a][0]; en=ss[b][1]+0.25
         ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},AR,,0,0,0,,{txt}")
     ass=os.path.dirname(__file__)+f'/{name}.ass'; open(ass,'w').write(hdr+'\n'.join(ev)+'\n')
-    src=f"{R}/videos/fun/shorts/{name}_EN_9x16.mp4"; out=f"{R}/videos/fun/shorts/{name}_EN-ARsub_9x16.mp4"
+    dd=v.get("dir","videos/fun/shorts"); src=f"{R}/{dd}/{name}_EN_9x16.mp4"; out=f"{R}/{dd}/{name}_EN-ARsub_9x16.mp4"
     subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-vf',f"ass={ass}",'-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',out],check=True)
     print('OK',out.split('/')[-1])

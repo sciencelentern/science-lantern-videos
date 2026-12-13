@@ -149,3 +149,30 @@ class StoryRecallAR(_Recall):
     SOURCES = ["Roediger & Karpicke، Psychological Science 17، 249–255 (2006)",
                "Washington University in St. Louis (2006): ٦١٪ مقابل ٤٠٪ بعد أسبوع",
                "رسوم متحركة وصوت بأدوات الذكاء الاصطناعي"]
+
+
+class StoryRecallEN(_Recall):
+    LANG = "en"
+    VOICE = "en-US-AndrewMultilingualNeural"
+    RATE = "-4%"
+    LAB = ("re-read", "self-test")
+    PCT = ("40%", "61%")
+    N = {
+        "hook": "You re-read your notes three times… and on exam day, it's all gone?",
+        "illusion": "Re-reading makes you feel like you know it. But that's an illusion: your brain recognises the text… "
+                    "it can't pull it out on its own.",
+        "test": "The secret is to test yourself. Close the notebook, grab a blank page, and write down everything you remember.",
+        "data": "In a famous experiment, one week later, students who tested themselves remembered about sixty-one percent "
+                "of the text. Students who only re-read it: forty percent.",
+        "end": "Tonight, close your notes… and recite. It's harder, but that's how it sticks.",
+    }
+    LINES = {
+        "hook": ["re-*reading*", "3 times…"],
+        "illusion": ["an *illusion*"],
+        "test": ["*test* yourself"],
+        "data0": ["1 week later"],
+        "end": ["close your notes", "*recite*"],
+    }
+    SOURCES = ["Roediger & Karpicke, \"Test-enhanced learning\", Psychological Science 17, 249–255 (2006)",
+               "Washington University in St. Louis (2006): 61% vs 40% remembered after one week",
+               "Animation and voice made with AI tools"]

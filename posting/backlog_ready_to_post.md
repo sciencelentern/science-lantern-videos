@@ -214,3 +214,17 @@ Animation et voix réalisées avec des outils d'IA. · The Science Lantern · O.
 المصادر: Roediger & Karpicke, Psychological Science 17, 249–255 (2006)
 رسوم متحركة وصوت بأدوات الذكاء الاصطناعي · The Science Lantern · O. Dabou, PhD
 #shorts #مذاكرة #امتحانات #طلاب #ذاكرة
+
+### youth-19_earth-is-closest-to-the-sun-in-winter_EN_9x16.mp4 (+ _EN-ARsub for TikTok)
+**Title:** In winter, Earth is CLOSER to the Sun ☀️❄️
+Earth reaches its closest point to the Sun in early January (3 Jan 2027: ≈147.1 million km) and its farthest in early July (≈152 million km), only ~3% different. Seasons come from the ~23.4° tilt of Earth's axis: in December the north leans away, sunlight arrives low and days are short. Australia has summer right now.
+Sources: EarthSky (perihelion 2027); timeanddate.com (perihelion/aphelion); NASA Space Place, "What causes the seasons?"
+Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
+#shorts #space #seasons #winter #science
+
+### story-05_test-yourself_EN_9x16.mp4 (+ _EN-ARsub for TikTok)
+**Title:** You re-read 3 times… and forget everything? 📚
+Re-reading feels like knowing, but it's an illusion. Testing yourself (close the notes, write what you remember) works better: one week later, ~61% remembered vs 40% for re-reading only.
+Sources: Roediger & Karpicke, "Test-enhanced learning", Psychological Science 17, 249–255 (2006)
+Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
+#shorts #study #exam #students #memory
