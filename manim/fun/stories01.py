@@ -151,6 +151,33 @@ class StorySmileFR(_Smile):
                "Animation et voix réalisées avec des outils d'IA"]
 
 
+class StorySmileEN(_Smile):
+    LANG = "en"
+    VOICE = "en-US-AndrewMultilingualNeural"
+    RATE = "-4%"
+    N = {
+        "hook": "What's the cheapest thing in the world?",
+        "free": "It costs nothing. Not a penny… and no effort at all.",
+        "mimic": "When someone smiles at you, the muscles of your face copy their smile on their own… "
+                 "without you even noticing, in less than a second.",
+        "spread": "A smile passes from one person to the next. Like something contagious… but a good one.",
+        "value": "It may be the simplest gift you can give today. And it never wears out.",
+        "end": "Try it today: smile at the first person you meet.",
+    }
+    LINES = {
+        "hook": ["The *cheapest*", "thing?"],
+        "free": ["*0* cost"],
+        "mimic": ["your face", "*copies*"],
+        "spread": ["it", "*spreads*"],
+        "value1": ["maybe"],
+        "value2": ["the *simplest*"],
+        "end": ["Try it", "*today*"],
+    }
+    SOURCES = ["Dimberg, Thunberg & Elmehed, Psychological Science 11, 86–89 (2000)",
+               "Dimberg & Thunberg, Scand. J. Psychol. 39, 39–45 (1998): reaction in under one second",
+               "Animation and voice made with AI tools"]
+
+
 def desk(ink):
     top = Line(LEFT * 1.1, RIGHT * 1.1, stroke_width=6, color=ink).move_to(UP * (GROUND + 1.05))
     legs = VGroup(Line(top.get_left(), [top.get_left()[0], GROUND, 0]), Line(top.get_right(), [top.get_right()[0], GROUND, 0]))

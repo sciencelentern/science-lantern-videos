@@ -123,3 +123,96 @@ class ShortCloserInWinter(YouthShort):
             self.until(tr, 0.6)
             self.pop(self.follow(DOWN * 2.0), sound="pop_long")
         self.outro(hold=1.8)
+
+
+class ShortRunnyNose(YouthShort):
+    ACCENT = SKY
+    N = {
+        "hook": "Step outside in winter, and within minutes your nose starts running. But you're not sick!",
+        "job": "Your nose has a job: it warms and moistens every breath before it reaches your lungs.",
+        "reflex": "Cold, dry air is hard work. So nerves in your nose switch on extra blood flow and extra mucus, "
+                  "to add water to the air. Sometimes it makes more than it can hold… and it drips.",
+        "drip": "There's a second reason. The warm, wet air you breathe out hits the cold tip of your nose, "
+                "and some of that vapour turns back into water.",
+        "stat": "It's so common it has a name: skier's nose. In one study of skiers, almost all of them had it.",
+        "end": "Pro tip: a scarf loosely over your nose warms the air before you breathe it in. Follow for more winter science!",
+    }
+    CAPS = {}
+    SOURCES = [
+        "Silvers, \"The skier's nose: a model of cold-induced rhinorrhea\", Ann. Allergy 67, 32–36 (1991): 96% of 90 subjects",
+        "NPR, \"Why does cold weather cause runny noses?\" (2009), interview with a Johns Hopkins sinus specialist",
+        "Northwestern Medicine HealthBeat, \"Why does the cold weather make my nose run?\"",
+    ]
+
+    def construct(self):
+        self.setup_lecture()
+        with self.say("hook") as tr:
+            f = self.emo("cold_face", 2.8).move_to(UP * 0.8)
+            self.pop(f, sound="pop_hard")
+            self.slam("RUNNY NOSE?", SKY, UP * 4.4, 92, sound="whoosh_air")
+            self.until(tr, 0.6)
+            ok = self.chip("not sick!", LIME, BLACK, 56, DOWN * 2.4)
+            self.pop(ok, sound="pop_bubble")
+        self.wipe()
+
+        with self.say("job") as tr:
+            w = self.emo("wind_face", 2.0).move_to(UP * 2.8 + LEFT * 2.2)
+            l = self.emo("lungs", 2.0).move_to(UP * 2.8 + RIGHT * 2.2)
+            self.pop(w, sound="pop_long")
+            ar = Arrow(LEFT * 0.9 + UP * 2.8, RIGHT * 0.9 + UP * 2.8, buff=0, stroke_width=8, color=SKY)
+            self.play(GrowArrow(ar), run_time=0.4)
+            self.pop(l, sound="pop_long")
+            self.until(tr, 0.5)
+            c1 = self.chip("warms", HOT, BLACK, 52, DOWN * 0.4)
+            c2 = self.chip("moistens", SKY, BLACK, 52, DOWN * 1.8)
+            self.pop(c1, sound="pop_bubble")
+            self.pop(c2, sound="pop_bubble")
+        self.wipe()
+
+        with self.say("reflex") as tr:
+            s = self.emo("snowflake", 1.6).move_to(UP * 3.0 + LEFT * 2.2)
+            t = self.T("cold + dry", 60, SKY).move_to(UP * 3.0 + RIGHT * 1.0)
+            self.pop(s, sound="pop_long")
+            self.play(FadeIn(t), run_time=0.3)
+            self.until(tr, 0.3)
+            m1 = self.chip("+ blood flow", HOT, BLACK, 48, UP * 0.9)
+            m2 = self.chip("+ mucus", LIME, BLACK, 48, DOWN * 0.4)
+            self.pop(m1, sound="pop_bubble")
+            self.pop(m2, sound="pop_bubble")
+            self.until(tr, 0.7)
+            d = self.emo("droplet", 1.4).move_to(DOWN * 2.0)
+            self.pop(d, sound="liquid_bubble")
+            self.play(d.animate.shift(DOWN * 1.2), run_time=0.6, rate_func=rate_functions.ease_in_quad)
+        self.wipe()
+
+        with self.say("drip") as tr:
+            f = self.emo("face_exhaling", 2.4).move_to(UP * 1.8)
+            self.pop(f, sound="pop_long")
+            v = self.chip("warm wet breath", HOT, BLACK, 44, DOWN * 0.4)
+            self.pop(v, sound=None)
+            self.until(tr, 0.55)
+            n = self.chip("cold nose tip → water", SKY, BLACK, 44, DOWN * 1.7)
+            self.pop(n, sound="pop_bubble")
+            drops = Group(*[self.emo("droplet", 0.6).move_to(DOWN * 3.0 + RIGHT * x) for x in (-1.2, 0, 1.2)])
+            self.play(LaggedStart(*[FadeIn(d, shift=DOWN * 0.4) for d in drops], lag_ratio=0.2), run_time=0.6)
+        self.wipe()
+
+        with self.say("stat") as tr:
+            t = self.chip("\"skier's nose\"", SUN, BLACK, 64, UP * 2.4)
+            self.pop(t, sound="pop_hard")
+            self.until(tr, 0.55)
+            n = self.T("96%", 160, SKY).move_to(DOWN * 0.2)
+            self.sfx("whoosh_fast", -8)
+            self.play(FadeIn(n, scale=1.5), run_time=0.35)
+            s = self.T("of skiers in one study", 44, WHITE, BOLD).move_to(DOWN * 1.8)
+            self.play(FadeIn(s), run_time=0.3)
+        self.wipe()
+
+        with self.say("end") as tr:
+            c = self.emo("cold_face", 2.0).move_to(UP * 2.6)
+            self.pop(c, sound="pop_long")
+            t = self.chip("scarf over your nose", SKY, BLACK, 52, UP * 0.6)
+            self.pop(t, sound="pop_bubble")
+            self.until(tr, 0.55)
+            self.pop(self.follow(DOWN * 2.0), sound="pop_long")
+        self.outro(hold=1.8)

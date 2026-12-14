@@ -228,3 +228,17 @@ Re-reading feels like knowing, but it's an illusion. Testing yourself (close the
 Sources: Roediger & Karpicke, "Test-enhanced learning", Psychological Science 17, 249–255 (2006)
 Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
 #shorts #study #exam #students #memory
+
+### youth-20_why-your-nose-runs-in-the-cold_EN_9x16.mp4 (+ _EN-ARsub for TikTok)
+**Title:** Why does your nose run in the cold? 🥶👃
+Your nose warms and moistens every breath. Cold, dry air makes it switch on extra blood flow and mucus, sometimes more than it can hold. And warm breath condenses on the cold tip of your nose. "Skier's nose": 96% of 90 people in one study.
+Sources: Silvers, Ann. Allergy 67, 32–36 (1991); NPR (2009), Johns Hopkins sinus specialist; Northwestern Medicine HealthBeat
+Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
+#shorts #winter #body #science #health
+
+### story-01_the-cheapest-thing-in-the-world_EN_9x16.mp4 (+ _EN-ARsub for TikTok)
+**Title:** The cheapest thing in the world 🙂
+When someone smiles at you, your face muscles copy the smile automatically, in under a second. A smile spreads. Try it today!
+Sources: Dimberg, Thunberg & Elmehed, Psychological Science 11, 86–89 (2000); Dimberg & Thunberg, Scand. J. Psychol. 39, 39–45 (1998)
+Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
+#shorts #smile #psychology #kindness #science
