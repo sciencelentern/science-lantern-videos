@@ -242,3 +242,19 @@ When someone smiles at you, your face muscles copy the smile automatically, in u
 Sources: Dimberg, Thunberg & Elmehed, Psychological Science 11, 86–89 (2000); Dimberg & Thunberg, Scand. J. Psychol. 39, 39–45 (1998)
 Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
 #shorts #smile #psychology #kindness #science
+
+## youth-21_the-hot-chocolate-effect_EN_9x16.mp4 (+ _EN-ARsub for TikTok)
+**Title:** Tap your hot chocolate… the sound goes UP ☕🔊
+Stir hot chocolate powder into hot milk, then tap the cup with a spoon: the tone starts low and keeps rising. The powder traps tiny air bubbles, which make sound travel much more slowly through the liquid, so the tone is lower. As the bubbles rise and pop, the sound speeds up again. About one octave in a mug, nearly three in a tall glass.
+Sources: F. S. Crawford, "The hot chocolate effect", Am. J. Phys. 50, 398–404 (1982); Crawford preprint, OSTI 1090455
+Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
+#shorts #science #physics #kitchen #sound
+**TikTok (AR+EN):** انقر كوب الشوكولاتة الساخنة… والصوت يرتفع! ☕ / Tap your hot chocolate… the sound goes UP! Try it tonight 👇
+
+## youth-22_why-do-we-shiver_EN_9x16.mp4 (+ _EN-ARsub for TikTok)
+**Title:** Why do we shiver? 🥶 (your built-in heater)
+Your hypothalamus works like a thermostat. When your body cools, it first narrows the blood vessels in your skin (and you get goosebumps), then switches on shivering: fast, automatic muscle contractions. At full power, shivering makes about 4–5 times more heat than your body makes at rest.
+Sources: Eyolfson et al., Eur. J. Appl. Physiol. 84, 100–106 (2001); National Academies, Nutritional Needs in Cold and in High-Altitude Environments, ch. 9 (1996); Haman & Blondin, Temperature 4, 217–226 (2017)
+Animation and voice made with AI tools. · The Science Lantern · O. Dabou, PhD
+#shorts #science #body #winter #health
+**TikTok (AR+EN):** لماذا نرتجف من البرد؟ 🥶 / Why do we shiver? It's your built-in heater! 🔥

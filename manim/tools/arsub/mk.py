@@ -21,8 +21,10 @@ for name in (sys.argv[1:] or tr):
     # sentence groups from sent.sentences
     from sent import sentences
     ss=sentences(M+v['srt']); ev=[]
-    for (a,b),txt in v['seg']:
+    segs=v['seg']
+    for k,((a,b),txt) in enumerate(segs):
         st=ss[a][0]; en=ss[b][1]+0.25
+        if k+1<len(segs): en=min(en, ss[segs[k+1][0][0]][0]-0.02)   # never overlap the next line
         ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},AR,,0,0,0,,{txt}")
     ass=os.path.dirname(__file__)+f'/{name}.ass'; open(ass,'w').write(hdr+'\n'.join(ev)+'\n')
     dd=v.get("dir","videos/fun/shorts"); src=f"{R}/{dd}/{name}_EN_9x16.mp4"; out=f"{R}/{dd}/{name}_EN-ARsub_9x16.mp4"
