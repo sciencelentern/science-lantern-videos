@@ -147,6 +147,7 @@ SOURCES = [
 
 
 class MineralPassportAR(VoiceoverScene):
+    NARR = N
     def setup(self):
         super().setup()
         self.camera.background_color = BG
@@ -166,7 +167,8 @@ class MineralPassportAR(VoiceoverScene):
 
     def say(self, key):
         self._t0 = self.renderer.time
-        return self.voiceover(text=N[key], subcaption=plain(N[key]), max_subcaption_len=70)
+        txt = self.NARR[key]
+        return self.voiceover(text=txt, subcaption=plain(txt), max_subcaption_len=70)
 
     def until(self, tr, frac):
         target = self._t0 + frac * tr.duration
@@ -875,3 +877,399 @@ class MineralPassportAR(VoiceoverScene):
         b.scale_to_fit_width(min(b.width, 12.5)).to_edge(DOWN, buff=0.45)
         self.play(FadeIn(h), LaggedStart(*[FadeIn(x) for x in ls], lag_ratio=0.1), FadeIn(b), run_time=1.2)
         self.wait(7)
+
+
+# ---------------------------------------------------------------------------------------------
+# SHORT VERSION (~5 min): one worked example, then fraud attempts and real-world evidence.
+#     manim -qh mineral_passport.py MineralPassportShortAR
+# The example (mine "A", tag DZ-0473, 20 big bags of zinc-lead concentrate) is ILLUSTRATIVE,
+# built on the Rwanda tag-and-logbook chain and the pilot design in the brief.
+# ---------------------------------------------------------------------------------------------
+N2 = {
+    "hook": "كَيْفَ يَعْرِفُ المُشْتَرِي أَنَّ شُحْنَةً مِنَ المَعْدِنِ جَاءَتْ فِعْلًا مِنَ المَنْجَمِ المُصَرَّحِ بِهِ، وَلَيْسَتْ خَامًا مُهَرَّبًا؟ "
+            "الجَوَابُ: جَوَازُ السَّفَرِ المَعْدِنِيُّ. وَأَفْضَلُ طَرِيقَةٍ لِفَهْمِهِ أَنْ نَتْبَعَ كِيسًا وَاحِدًا، مِنَ المَنْجَمِ إِلَى المَصْهَرِ.",
+    "idea": "لَكِنْ قَبْلَ ذَلِكَ، ثَلَاثُ كَلِمَاتٍ. الوَسْمُ: خَتْمٌ مُرَقَّمٌ عَلَيْهِ رَمْزُ اسْتِجَابَةٍ سَرِيعَةٍ، يُغْلَقُ عَلَى الكِيسِ، وَيَقُولُ: أَيُّ دُفْعَةٍ هَذِهِ. "
+            "وَالجَوَازُ: مَلَفٌّ رَقْمِيٌّ يُسَجِّلُ كُلَّ مَا حَدَثَ لِهَذَا الرَّقْمِ. "
+            "وَالبَصْمَةُ: كِيمْيَاءُ المَعْدِنِ نَفْسِهِ، تُقَاسُ فِي المُخْتَبَرِ، وَتَقُولُ: مِنْ أَيِّ مَنْجَمٍ جَاءَ.",
+    "ex": "مِثَالُنَا فَرْضِيٌّ، لَكِنَّهُ مَبْنِيٌّ عَلَى أَنْظِمَةٍ تَعْمَلُ فِعْلًا: كِيسٌ كَبِيرٌ مِنْ مُرَكَّزِ الزِّنْكِ وَالرَّصَاصِ، "
+          "يَخْرُجُ مِنْ مَنْجَمٍ جَزَائِرِيٍّ، نُسَمِّيهِ: المَنْجَمَ أَلِف.",
+    "e1": "المَحَطَّةُ الأُولَى: المَنْجَمُ. عَوْنٌ مُسْتَقِلٌّ، يَعْمَلُ لِلدَّوْلَةِ لَا لِلْبَائِعِ، يَزِنُ الكِيسَ: أَلْفُ كِيلُوغْرَامٍ. "
+          "ثُمَّ يُغْلِقُ عَلَيْهِ الخَتْمَ رَقْمَ: دِي زَد، صِفْر، أَرْبَعَة، سَبْعَة، ثَلَاثَة، وَيَمْسَحُهُ بِهَاتِفِهِ. "
+          "فَيُسَجِّلُ التَّطْبِيقُ الوَزْنَ، وَالمَوْقِعَ، وَالتَّارِيخَ، وَصُورَةً. هَذَا هُوَ السَّطْرُ الأَوَّلُ فِي الجَوَازِ.",
+    "e2": "المَحَطَّةُ الثَّانِيَةُ: النَّقْلُ. تَحْمِلُ الشَّاحِنَةُ الكِيسَ فِي طَرِيقٍ مَعْرُوفٍ. عِنْدَ الوُصُولِ، يُمْسَحُ الخَتْمُ مِنْ جَدِيدٍ: "
+          "الخَتْمُ سَلِيمٌ، وَالوَزْنُ أَلْفُ كِيلُوغْرَامٍ. لَا شَيْءَ تَغَيَّرَ. سَطْرٌ ثَانٍ فِي الجَوَازِ.",
+    "e3": "المَحَطَّةُ الثَّالِثَةُ: المُصَدِّرُ. يَجْمَعُ عِشْرِينَ كِيسًا مِثْلَهُ فِي دُفْعَةِ تَصْدِيرٍ وَاحِدَةٍ، وَيَضَعُ عَلَيْهَا وَسْمًا جَدِيدًا. "
+          "وَالسِّجِلُّ يَرْبِطُ الأَوْسَامَ العِشْرِينَ القَدِيمَةَ بِالوَسْمِ الجَدِيدِ، وَيُقَارِنُ: عِشْرُونَ طُنًّا دَخَلَتْ، وَعِشْرُونَ طُنًّا خَرَجَتْ. الحِسَابُ صَحِيحٌ.",
+    "e4": "المَحَطَّةُ الرَّابِعَةُ: الفَحْصُ المُخْتَبَرِيُّ. النِّظَامُ يَخْتَارُ عَشْوَائِيًّا دُفْعَةً مِنْ كُلِّ عِشْرِينَ، وَهَذِهِ المَرَّةَ وَقَعَ الاخْتِيَارُ عَلَى دُفْعَتِنَا. "
+          "تُؤْخَذُ عَيِّنَةٌ صَغِيرَةٌ، وَتُحَلَّلُ بِالأَشِعَّةِ السِّينِيَّةِ الفَلُورِيَّةِ فِي دَقَائِقَ، ثُمَّ تُقَارَنُ بِبَصْمَةِ المَنْجَمِ أَلِف، المَحْفُوظَةِ مُسْبَقًا. "
+          "النَّتِيجَةُ: مُطَابِقَةٌ. وَلَوْ كَانَتْ غَيْرَ وَاضِحَةٍ، لَانْتَقَلْنَا إِلَى تَحْلِيلِ النَّظَائِرِ، وَهُوَ أَدَقُّ وَأَغْلَى.",
+    "e5": "المَحَطَّةُ الأَخِيرَةُ: المَصْهَرُ. يَزِنُ الشُّحْنَةَ عِنْدَ وُصُولِهَا، وَيَمْسَحُ الوَسْمَ، فَيَرَى القِصَّةَ كُلَّهَا: مِنْ أَيِّ مَنْجَمٍ، وَمَنْ وَزَنَهَا، "
+          "وَأَيْنَ مَرَّتْ، وَنَتِيجَةَ المُخْتَبَرِ. هَذِهِ الشُّحْنَةُ لَهَا جَوَازُ سَفَرٍ كَامِلٌ.",
+    "f0": "وَالآنَ، مَاذَا لَوْ حَاوَلَ أَحَدٌ الغِشَّ؟",
+    "f1": "الحِيلَةُ الأُولَى: عِنْدَ المُصَدِّرِ، تُخْلَطُ ثَلَاثَةُ أَطْنَانٍ مِنْ خَامٍ مُهَرَّبٍ بِالدُّفْعَةِ. لَكِنَّ الحِسَابَ لَا يَكْذِبُ: "
+          "عِشْرُونَ طُنًّا دَخَلَتْ، وَثَلَاثَةٌ وَعِشْرُونَ طُنًّا خَرَجَتْ. يَظْهَرُ التَّنْبِيهُ فَوْرًا، وَيَزُورُ فَرِيقٌ مَيْدَانِيٌّ المَوْقِعَ.",
+    "f2": "الحِيلَةُ الثَّانِيَةُ: يُنْسَخُ الخَتْمُ، وَيُوضَعُ عَلَى كِيسٍ آخَرَ. لَكِنَّ كُلَّ رَقْمٍ يُسْتَعْمَلُ مَرَّةً وَاحِدَةً فَقَطْ؛ "
+          "فَحِينَ يُمْسَحُ لِلْمَرَّةِ الثَّانِيَةِ، تَرْفُضُهُ قَاعِدَةُ البَيَانَاتِ.",
+    "f3": "وَالحِيلَةُ الأَخْطَرُ: أَنْ يُوسَمَ خَامٌ مُهَرَّبٌ فِي مَنْجَمٍ قَانُونِيٍّ مِنَ البِدَايَةِ. هُنَا لَا يَكْفِي الوَسْمُ، وَنَحْتَاجُ إِلَى أَمْرَيْنِ: "
+          "مُقَارَنَةِ إِنْتَاجِ كُلِّ مَنْجَمٍ بِطَاقَتِهِ الحَقِيقِيَّةِ، وَالبَصْمَةِ المُخْتَبَرِيَّةِ، لِأَنَّ كِيمْيَاءَ الخَامِ تَكْشِفُ مَصْدَرَهُ.",
+    "real": "وَهَلْ هَذَا يَعْمَلُ فِي الوَاقِعِ؟ فِي رُوَانْدَا، غَطَّى نِظَامُ الأَوْسَامِ أَكْثَرَ مِنْ أَلْفِ مَوْقِعِ تَعْدِينٍ سَنَةَ أَلْفَيْنِ وَوَاحِدٍ وَعِشْرِينَ. "
+            "وَفِي سُوِيسْرَا، اخْتَبَرَتْ مِصْفَاةُ مِيتَالُورْ البَصْمَةَ الكِيمْيَائِيَّةَ عَلَى مِئَةِ سَبِيكَةِ ذَهَبٍ: تَأَكَّدَ مَصْدَرُ ثَمَانٍ وَتِسْعِينَ، "
+            "وَأَمْكَنَ كَشْفُ خَلْطٍ لَا يَتَجَاوَزُ عَشَرَةً فِي المِئَةِ. لَكِنْ فِي شَرْقِ الكُونْغُو، حِينَ كَانَتِ الرَّقَابَةُ ضَعِيفَةً، "
+            "وُسِمَتْ مَعَادِنُ مُهَرَّبَةٌ فِي مَنَاجِمَ قَانُونِيَّةٍ. وَالدَّرْسُ: الأَوْسَامُ وَحْدَهَا لَا تَكْفِي.",
+    "end": "الخُلَاصَةُ: الوَسْمُ يَقُولُ: مَنْ أَنْتَ؟ وَالبَصْمَةُ تَقُولُ: مِنْ أَيْنَ جِئْتَ؟ وَالجَوَازُ يَحْفَظُ القِصَّةَ كُلَّهَا.",
+}
+
+
+class MineralPassportShortAR(MineralPassportAR):
+    NARR = N2
+    ST_X = [5.4, 2.7, 0.0, -2.7, -5.4]
+    ST_Y = 1.95
+
+    def construct(self):
+        self.s_hook()
+        self.s_idea()
+        self.s_example()
+        self.s_fraud()
+        self.s_real()
+        self.s_end()
+
+    # ---- pieces ----
+    def badge(self, name):
+        t = self.A(name, 28, WHITE)
+        bar = Rectangle(width=0.12, height=0.55, fill_color=GOLD, fill_opacity=1, stroke_width=0)
+        g = VGroup(t, bar).arrange(RIGHT, buff=0.2).to_corner(UR, buff=0.35)
+        if self.chap is None:
+            self.play(FadeIn(g, shift=LEFT * 0.3), run_time=0.5)
+        else:
+            self.play(FadeOut(self.chap), FadeIn(g, shift=LEFT * 0.3), run_time=0.5)
+        self.chap = g
+
+    def scale_display(self, txt, color=GREEN):
+        box = RoundedRectangle(width=2.6, height=1.0, corner_radius=0.12, fill_color="#0B1220", fill_opacity=1,
+                               stroke_color=GREY, stroke_width=3)
+        t = self.L(txt, 36, color, HEAVY).move_to(box)
+        base = Rectangle(width=3.0, height=0.25, fill_color=GREY, fill_opacity=1, stroke_width=0).next_to(box, DOWN, buff=0.08)
+        return VGroup(box, t, base)
+
+    def mini_bars(self, vals, color, w=2.4):
+        bars = VGroup(*[Rectangle(width=0.28, height=v, fill_color=color, fill_opacity=1, stroke_width=0) for v in vals])
+        bars.arrange(RIGHT, buff=0.1, aligned_edge=DOWN)
+        base = Line(bars.get_corner(DL) + LEFT * 0.1, bars.get_corner(DR) + RIGHT * 0.1, color=GREY, stroke_width=2)
+        return VGroup(bars, base)
+
+    # ---- scenes ----
+    def s_hook(self):
+        with self.say("hook") as tr:
+            ship = self.emo("ship", 1.4).move_to(RIGHT * 3.2 + UP * 1.2)
+            q = self.emo("red_question_mark", 1.1).move_to(RIGHT * 1.6 + UP * 1.9)
+            self.play(FadeIn(ship, shift=LEFT * 0.4), FadeIn(q, scale=0.6), run_time=0.8)
+            m = self.emo("pick", 1.2).move_to(LEFT * 3.2 + UP * 1.2)
+            x = self.emo("prohibited", 1.0).move_to(LEFT * 1.4 + UP * 1.2)
+            self.play(FadeIn(m), FadeIn(x), run_time=0.6)
+            self.until(tr, 0.42)
+            title = self.A("جواز السفر المعدني", 70, GOLD, HEAVY).move_to(DOWN * 1.0)
+            self.play(Write(title), run_time=1.2)
+            self.until(tr, 0.7)
+            sub = self.A("مثال: نتبع كيسا واحدا من المنجم إلى المصهر", 34, WHITE, NORMAL).next_to(title, DOWN, buff=0.4)
+            self.play(FadeIn(sub, shift=UP * 0.2), run_time=0.6)
+        self.clear(keep_chapter=False)
+
+    def s_idea(self):
+        with self.say("idea") as tr:
+            cards = []
+            data = [(self.qr(1.1), "الوسم", "أي دفعة هذه؟", TEAL), (None, "الجواز", "ملف رقمي لكل الأحداث", SKY),
+                    (self.fingerprint(0.65), "البصمة", "من أي منجم جاء؟", GOLD)]
+            g = Group()
+            for icon, name, q, col in data:
+                c = self.card(4.0, 3.9, col)
+                if icon is None:
+                    icon = self.emo("passport_control", 1.2)
+                icon.move_to(c.get_center() + UP * 0.75)
+                n = self.A(name, 36, col).move_to(c.get_center() + DOWN * 0.55)
+                qq = self.A(q, 26, WHITE, NORMAL).move_to(c.get_center() + DOWN * 1.25)
+                g.add(Group(c, icon, n, qq))
+            g.arrange(LEFT, buff=0.4).move_to(DOWN * 0.1)
+            for k, frac in enumerate((0.1, 0.42, 0.62)):
+                self.until(tr, frac)
+                self.play(FadeIn(g[k], shift=UP * 0.2), run_time=0.6)
+        self.wait(0.3)
+        self.clear(keep_chapter=False)
+
+    def s_example(self):
+        self.badge("مثال: كيس واحد من المنجم إلى المصهر")
+        with self.say("ex") as tr:
+            t = self.chip("مثال توضيحي، مبني على أنظمة تعمل فعلا", PANEL, 28, CREAM).move_to(UP * 1.6)
+            self.play(FadeIn(t), run_time=0.5)
+            bag = self.bag("DZ-0473").scale(1.2).move_to(DOWN * 0.6)
+            self.play(FadeIn(bag, shift=UP * 0.3), run_time=0.6)
+            self.until(tr, 0.45)
+            c1 = self.chip("مركز الزنك والرصاص · 1 طن", GOLD, 28).move_to(DOWN * 2.6 + RIGHT * 2.8)
+            c2 = self.chip("المنجم أ (الجزائر)", TEAL, 28).move_to(DOWN * 2.6 + LEFT * 2.8)
+            self.play(FadeIn(c1), run_time=0.4)
+            self.until(tr, 0.75)
+            self.play(FadeIn(c2), run_time=0.4)
+        self.clear()
+
+        # journey row + passport + action area
+        icons = ["pick", "delivery_truck", "factory", "test_tube", "fire"]
+        names = ["المنجم", "النقل", "المصدر", "المختبر", "المصهر"]
+        road = Line([self.ST_X[0], self.ST_Y - 0.05, 0], [self.ST_X[-1], self.ST_Y - 0.05, 0], color=GREY, stroke_width=3)
+        sts = Group()
+        for x, ic, nm in zip(self.ST_X, icons, names):
+            e = self.emo(ic, 0.75).move_to([x, self.ST_Y + 0.15, 0])
+            d = Dot([x, self.ST_Y - 0.05, 0], radius=0.09, color=GREY)
+            l = self.A(nm, 22, GREY).move_to([x, self.ST_Y - 0.45, 0])
+            sts.add(Group(e, d, l))
+        pc = self.card(6.4, 4.3, SKY).move_to(LEFT * 3.45 + DOWN * 1.5)
+        ph = Group(self.emo("passport_control", 0.55), self.A("جواز الدفعة", 28, SKY)).arrange(LEFT, buff=0.2)
+        ph.move_to(pc.get_top() + DOWN * 0.45).align_to(pc, RIGHT).shift(LEFT * 0.3)
+        pid = self.L("DZ-0473", 24, WHITE, HEAVY).move_to(pc.get_top() + DOWN * 0.45).align_to(pc, LEFT).shift(RIGHT * 0.3)
+        self.play(Create(road), LaggedStart(*[FadeIn(s) for s in sts], lag_ratio=0.1), run_time=1.0)
+        self.play(FadeIn(pc), FadeIn(ph), FadeIn(pid), run_time=0.5)
+        token = self.bag("").scale(0.32).move_to([self.ST_X[0], self.ST_Y + 0.85, 0])
+        self.play(FadeIn(token), run_time=0.3)
+        self.entries = VGroup()
+        self.pc = pc
+
+        def entry(txt, color=GREEN):
+            d = Dot(radius=0.08, color=color)
+            t = self.A(txt, 22, WHITE, NORMAL)
+            if t.width > 5.4:
+                t.scale_to_fit_width(5.4)
+            row = VGroup(t, d).arrange(RIGHT, buff=0.2)
+            y = pc.get_top()[1] - 1.05 - 0.6 * len(self.entries)
+            row.move_to([0, y, 0]).align_to(pc, RIGHT).shift(LEFT * 0.35)
+            self.entries.add(row)
+            self.play(FadeIn(row, shift=LEFT * 0.2), Indicate(pc, color=SKY, scale_factor=1.02), run_time=0.6)
+
+        def go(i):
+            anims = [token.animate.move_to([self.ST_X[i], self.ST_Y + 0.85, 0])]
+            anims.append(sts[i][2].animate.set_color(GOLD))
+            if i > 0:
+                anims.append(sts[i - 1][2].animate.set_color(WHITE))
+            self.play(*anims, run_time=0.8)
+
+        AX = RIGHT * 3.6 + DOWN * 1.5   # action area centre
+        act = None
+
+        def swap(new):
+            nonlocal act
+            if act is not None:
+                self.play(FadeOut(act), run_time=0.3)
+            act = new
+
+        # 1. mine
+        with self.say("e1") as tr:
+            go(0)
+            b = self.bag("").scale(0.9).move_to(AX + RIGHT * 1.6 + UP * 0.3)
+            sc = self.scale_display("1000 kg").scale(0.8).move_to(AX + LEFT * 1.2 + UP * 0.6)
+            ag = self.chip("عون مستقل (الدولة)", TEAL, 22).move_to(AX + DOWN * 1.6)
+            self.play(FadeIn(b), FadeIn(ag), run_time=0.5)
+            self.until(tr, 0.2)
+            self.play(FadeIn(sc, shift=DOWN * 0.2), run_time=0.5)
+            self.until(tr, 0.38)
+            tag = self.L("DZ-0473", 22, BLACK, HEAVY)
+            tg = VGroup(RoundedRectangle(width=1.6, height=0.45, corner_radius=0.08, fill_color=CREAM, fill_opacity=1,
+                                         stroke_color=GOLD, stroke_width=2), tag)
+            tag.move_to(tg[0])
+            tg.move_to(b.get_center() + UP * 0.1)
+            self.play(FadeIn(tg, scale=1.4), run_time=0.5)
+            self.until(tr, 0.6)
+            phone = self.emo("mobile_phone", 1.0).move_to(AX + LEFT * 1.2 + DOWN * 0.6)
+            beam = DashedLine(phone.get_right(), tg.get_left(), color=TEAL, stroke_width=3)
+            info = self.A("الوزن · الموقع GPS · التاريخ · صورة", 20, CREAM, NORMAL).next_to(ag, UP, buff=0.15)
+            self.play(FadeIn(phone), Create(beam), run_time=0.5)
+            self.play(FadeIn(info), run_time=0.4)
+            self.until(tr, 0.85)
+            entry("المنجم أ · 1000 كغ · GPS · صورة · عون مستقل")
+            swap(Group(b, sc, ag, tg, phone, beam, info))
+        # 2. transport
+        with self.say("e2") as tr:
+            self.play(FadeOut(act), run_time=0.3)
+            act = None
+            go(1)
+            tk = self.emo("delivery_truck", 1.4).move_to(AX + RIGHT * 2.0 + UP * 0.4)
+            self.play(FadeIn(tk), tk.animate.shift(LEFT * 1.4), run_time=1.0)
+            self.until(tr, 0.45)
+            c1 = self.chip("الختم سليم", GREEN, 26).move_to(AX + RIGHT * 1.3 + DOWN * 1.2)
+            c2 = self.chip("1000 كغ = 1000 كغ", GREEN, 26).move_to(AX + LEFT * 1.4 + DOWN * 1.2)
+            self.play(FadeIn(c1, scale=1.2), run_time=0.4)
+            self.play(FadeIn(c2, scale=1.2), run_time=0.4)
+            self.until(tr, 0.82)
+            entry("النقل: الختم سليم · 1000 كغ عند الوصول")
+            act = Group(tk, c1, c2)
+        # 3. exporter
+        with self.say("e3") as tr:
+            self.play(FadeOut(act), run_time=0.3)
+            act = None
+            go(2)
+            small = VGroup(*[self.bag("").scale(0.2) for _ in range(20)]).arrange_in_grid(rows=4, cols=5, buff=0.12)
+            small.move_to(AX + RIGHT * 1.4 + UP * 0.3)
+            self.play(LaggedStart(*[FadeIn(s, scale=0.5) for s in small], lag_ratio=0.04), run_time=1.0)
+            self.until(tr, 0.3)
+            box = RoundedRectangle(width=2.2, height=1.4, corner_radius=0.12, fill_color="#5D6D7E", fill_opacity=1,
+                                   stroke_color=WHITE, stroke_width=2).move_to(AX + LEFT * 1.4 + UP * 0.3)
+            bl = self.L("EXP-12", 26, WHITE, HEAVY).move_to(box)
+            arr = Arrow(small.get_left(), box.get_right(), buff=0.15, stroke_width=5, color=GREY)
+            self.play(GrowArrow(arr), FadeIn(box), FadeIn(bl), run_time=0.6)
+            lk = self.A("20 وسما قديما ← وسم جديد", 22, CREAM, NORMAL).move_to(AX + DOWN * 0.85)
+            self.play(FadeIn(lk), run_time=0.4)
+            self.until(tr, 0.62)
+            bal = self.chip("دخل 20 طنا = خرج 20 طنا", GREEN, 28).move_to(AX + DOWN * 1.75)
+            self.play(FadeIn(bal, scale=1.2), run_time=0.5)
+            self.until(tr, 0.86)
+            entry("المصدر: دمج 20 كيسا · الوزن متوازن (20 طنا)")
+            act = Group(small, box, bl, arr, lk, bal)
+        # 4. lab
+        with self.say("e4") as tr:
+            self.play(FadeOut(act), run_time=0.3)
+            act = None
+            go(3)
+            dice = self.chip("اختيار عشوائي: 1 من 20", SKY, 26).move_to(AX + UP * 0.7)
+            self.play(FadeIn(dice, scale=1.2), run_time=0.5)
+            self.until(tr, 0.3)
+            vals = [0.9, 0.4, 1.3, 0.6, 0.25, 0.8]
+            s1 = self.mini_bars(vals, TEAL).move_to(AX + RIGHT * 1.4 + DOWN * 0.7)
+            s2 = self.mini_bars(vals, GOLD).move_to(AX + LEFT * 1.4 + DOWN * 0.7)
+            l1 = self.A("العينة (XRF)", 22, TEAL).next_to(s1, DOWN, buff=0.15)
+            l2 = self.A("بصمة المنجم أ", 22, GOLD).next_to(s2, DOWN, buff=0.15)
+            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in s1[0]], lag_ratio=0.1), FadeIn(s1[1]), FadeIn(l1), run_time=1.0)
+            self.until(tr, 0.55)
+            self.play(LaggedStart(*[GrowFromEdge(b, DOWN) for b in s2[0]], lag_ratio=0.1), FadeIn(s2[1]), FadeIn(l2), run_time=1.0)
+            eq = self.L("=", 48, WHITE, HEAVY).move_to(AX + DOWN * 0.7)
+            self.play(FadeIn(eq), run_time=0.3)
+            self.until(tr, 0.7)
+            ok = self.chip("مطابقة", GREEN, 30).move_to(AX + UP * 0.7)
+            self.play(FadeOut(dice), FadeIn(ok, scale=1.3), run_time=0.5)
+            entry("فحص مخبري (XRF): البصمة مطابقة للمنجم أ")
+            self.until(tr, 0.82)
+            nb = self.A("غير واضحة؟ ← تحليل النظائر", 22, CREAM, NORMAL).move_to(AX + DOWN * 2.05)
+            self.play(FadeIn(nb), run_time=0.4)
+            act = Group(ok, s1, s2, l1, l2, eq, nb)
+        # 5. smelter
+        with self.say("e5") as tr:
+            self.play(FadeOut(act), run_time=0.3)
+            act = None
+            go(4)
+            sc = self.scale_display("20 t").scale(0.8).move_to(AX + RIGHT * 1.3 + UP * 0.4)
+            ph = self.emo("mobile_phone", 1.0).move_to(AX + LEFT * 1.4 + UP * 0.4)
+            self.play(FadeIn(sc), FadeIn(ph), run_time=0.5)
+            self.until(tr, 0.28)
+            beam = Arrow(ph.get_left(), self.pc.get_right() + UP * 0.6, buff=0.15, stroke_width=4, color=SKY)
+            self.play(GrowArrow(beam), run_time=0.5)
+            for k, r in enumerate(self.entries):
+                self.play(Indicate(r, color=GOLD, scale_factor=1.05), run_time=0.45)
+            entry("المصهر: 20 طنا عند الوصول · القصة كاملة")
+            self.until(tr, 0.8)
+            done = self.chip("جواز سفر كامل", GOLD, 32).move_to(AX + DOWN * 1.5)
+            self.play(FadeIn(done, scale=1.3), run_time=0.5)
+        self.wait(0.6)
+        self.clear()
+
+    def s_fraud(self):
+        self.badge("ماذا لو حاول أحد الغش؟")
+        with self.say("f0") as tr:
+            t = self.A("ماذا لو حاول أحد الغش؟", 60, CORAL).move_to(ORIGIN)
+            self.play(Write(t), run_time=1.0)
+        self.clear()
+        col = [RIGHT * 4.6, ORIGIN, LEFT * 4.6]
+        heads = ["خلط خام مهرب", "وسم منسوخ", "وسم في منجم قانوني"]
+        hs = VGroup()
+        for k in range(3):
+            c = self.card(4.2, 5.4, CORAL).move_to(col[k] + DOWN * 0.45)
+            h = self.A(heads[k], 27, CORAL).move_to(c.get_top() + DOWN * 0.45)
+            hs.add(VGroup(c, h))
+        with self.say("f1") as tr:
+            self.play(FadeIn(hs[0]), run_time=0.5)
+            c = col[0]
+            smug = self.chip("+ 3 طن مهربة", CORAL, 26, WHITE).move_to(c + UP * 1.0)
+            self.play(FadeIn(smug, shift=DOWN * 0.2), run_time=0.5)
+            self.until(tr, 0.4)
+            i1 = self.chip("دخل: 20 طنا", GREEN, 26).move_to(c + UP * 0.0)
+            i2 = self.chip("خرج: 23 طنا", CORAL, 26, WHITE).move_to(c + DOWN * 0.8)
+            self.play(FadeIn(i1), run_time=0.4)
+            self.play(FadeIn(i2, scale=1.2), run_time=0.4)
+            self.until(tr, 0.72)
+            al = Group(self.emo("warning", 0.6), self.A("تنبيه + زيارة ميدانية", 22, WHITE)).arrange(DOWN, buff=0.1).move_to(c + DOWN * 2.1)
+            self.play(FadeIn(al, scale=1.2), run_time=0.5)
+        with self.say("f2") as tr:
+            self.play(FadeIn(hs[1]), run_time=0.5)
+            c = col[1]
+            b1 = self.bag("DZ-0473").scale(0.55).move_to(c + UP * 0.6 + RIGHT * 0.95)
+            b2 = self.bag("DZ-0473").scale(0.55).move_to(c + UP * 0.6 + LEFT * 0.95)
+            self.play(FadeIn(b1), run_time=0.4)
+            self.until(tr, 0.25)
+            self.play(FadeIn(b2, shift=LEFT * 0.3), run_time=0.4)
+            self.until(tr, 0.55)
+            u1 = self.chip("مسح 1: مقبول", GREEN, 24).move_to(c + DOWN * 0.9)
+            u2 = self.chip("مسح 2: مرفوض", CORAL, 24, WHITE).move_to(c + DOWN * 1.75)
+            self.play(FadeIn(u1), run_time=0.4)
+            self.play(FadeIn(u2, scale=1.2), Create(Cross(b2, stroke_color=CORAL, stroke_width=6)), run_time=0.5)
+        with self.say("f3") as tr:
+            self.play(FadeIn(hs[2]), run_time=0.5)
+            c = col[2]
+            self.until(tr, 0.4)
+            ax = Axes(x_range=[0, 4], y_range=[0, 4], x_length=3.2, y_length=1.8, tips=False,
+                      axis_config={"color": GREY, "stroke_width": 2}).move_to(c + UP * 0.6)
+            cap = DashedLine(ax.c2p(0, 1.2), ax.c2p(4, 1.2), color=GOLD, stroke_width=3)
+            bars = VGroup(*[Rectangle(width=0.4, height=v * 1.8 / 4, fill_color=SKY if v < 1.5 else CORAL, fill_opacity=1, stroke_width=0)
+                            .move_to(ax.c2p(k + 0.8, 0), aligned_edge=DOWN) for k, v in enumerate((1.0, 1.1, 3.6))])
+            cl = self.A("طاقة المنجم", 20, GOLD, NORMAL).next_to(cap, UP, buff=0.05).align_to(cap, LEFT)
+            self.play(Create(ax), Create(cap), FadeIn(cl), LaggedStart(*[GrowFromEdge(b, DOWN) for b in bars], lag_ratio=0.2), run_time=1.2)
+            self.until(tr, 0.75)
+            fp = self.fingerprint(0.45, CORAL).move_to(c + DOWN * 1.2 + RIGHT * 0.9)
+            ft = self.A("البصمة لا تطابق", 22, WHITE).next_to(fp, LEFT, buff=0.25)
+            self.play(Create(fp), FadeIn(ft), run_time=0.7)
+        self.wait(0.4)
+        self.clear(keep_chapter=False)
+        self.chap = None
+
+    def s_real(self):
+        with self.say("real") as tr:
+            t = self.A("هل يعمل هذا في الواقع؟", 46, WHITE).move_to(UP * 2.7)
+            self.play(FadeIn(t), run_time=0.5)
+            specs = [("رواندا (ITSCI)", TEAL, ["أكثر من 1000 موقع تعدين", "سنة 2021", "ختم مرقم على كل كيس"]),
+                     ("سويسرا (Metalor)", GOLD, ["98 من 100 سبيكة: مصدر مؤكد", "خلط 10% فقط يكشف", "بصمة كيميائية"]),
+                     ("شرق الكونغو", CORAL, ["رقابة ضعيفة", "خام مهرب وسم في مناجم قانونية", "الأوسام وحدها لا تكفي"])]
+            g = VGroup()
+            for name, colr, lines in specs:
+                c = self.card(4.1, 3.9, colr)
+                h = self.A(name, 30, colr).move_to(c.get_top() + DOWN * 0.5)
+                ls = VGroup(*[self.A(s, 22, WHITE, NORMAL) for s in lines]).arrange(DOWN, buff=0.3)
+                if ls.width > 3.7:
+                    ls.scale_to_fit_width(3.7)
+                ls.next_to(h, DOWN, buff=0.45)
+                g.add(VGroup(c, h, ls))
+            g.arrange(LEFT, buff=0.35).move_to(DOWN * 0.5)
+            for k, frac in enumerate((0.08, 0.36, 0.72)):
+                self.until(tr, frac)
+                self.play(FadeIn(g[k], shift=UP * 0.2), run_time=0.6)
+        self.wait(0.4)
+        self.clear(keep_chapter=False)
+
+    def s_end(self):
+        with self.say("end") as tr:
+            items = [(self.qr(1.2), "الوسم", "من أنت؟", TEAL), (self.fingerprint(0.7), "البصمة", "من أين جئت؟", GOLD),
+                     (None, "الجواز", "يحفظ القصة كلها", SKY)]
+            g = Group()
+            for icon, name, q, col in items:
+                c = self.card(4.0, 3.8, col)
+                if icon is None:
+                    icon = self.emo("passport_control", 1.3)
+                icon.move_to(c.get_center() + UP * 0.7)
+                n = self.A(name, 34, col).move_to(c.get_center() + DOWN * 0.55)
+                qq = self.A(q, 28, WHITE, NORMAL).move_to(c.get_center() + DOWN * 1.25)
+                g.add(Group(c, icon, n, qq))
+            g.arrange(LEFT, buff=0.4).move_to(DOWN * 0.3)
+            for k, it in enumerate(g):
+                self.until(tr, 0.08 + 0.3 * k)
+                self.play(FadeIn(it, shift=UP * 0.2), run_time=0.6)
+        self.wait(1.5)
+        self.clear(keep_chapter=False)
+        h = self.A("المصادر", 44, GOLD).move_to(UP * 2.8)
+        ls = VGroup(*[self.L("•  " + s, 22, WHITE, NORMAL) for s in SOURCES]).arrange(DOWN, aligned_edge=LEFT, buff=0.28)
+        ls.next_to(h, DOWN, buff=0.5)
+        b = self.A("المثال (المنجم أ، الوسم DZ-0473) توضيحي، مبني على سلسلة رواندا وتصميم المشروع التجريبي. الصوت والرسوم منجزة بأدوات الذكاء الاصطناعي.", 20, GREY, NORMAL)
+        b.scale_to_fit_width(min(b.width, 12.5)).to_edge(DOWN, buff=0.45)
+        self.play(FadeIn(h), LaggedStart(*[FadeIn(x) for x in ls], lag_ratio=0.1), FadeIn(b), run_time=1.2)
+        self.wait(6)
